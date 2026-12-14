@@ -331,6 +331,39 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 </section>
 
 <style>
+#marker{position:relative;padding:clamp(48px,7vh,84px) max(4vw,16px) clamp(44px,6vh,72px);background:radial-gradient(ellipse at 50% 0,#17140f,#0c0b09 70%);color:#e8e2d6}
+.mkpage{position:relative;max-width:860px;margin:0 auto;padding:22px clamp(18px,3vw,40px) 26px;background:var(--paper);color:var(--ink);box-shadow:0 18px 50px rgba(0,0,0,.7);cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath d='M4 28l3-9L22 4l6 6-15 15z' fill='%23111' stroke='%23fff' stroke-width='1.5'/%3E%3Cpath d='M4 28l3-9 6 6z' fill='%23000'/%3E%3C/svg%3E") 4 28,crosshair}
+.mkh{display:flex;justify-content:space-between;gap:16px;margin:0 0 10px;padding-bottom:8px;border-bottom:2px solid #4a453e;font-size:14px;color:#4a453e}
+.ml{display:block;width:100%;padding:8px 2px;border:0;border-bottom:1px dashed #cfc6b4;background:none;text-align:left;font:17px/1.45 "Special Elite","Courier New",monospace;color:inherit;cursor:inherit}
+.ml span{padding:1px 3px;-webkit-box-decoration-break:clone;box-decoration-break:clone;background:linear-gradient(#0a0a0a,#0a0a0a) 0 0/0% 100% no-repeat;transition:background-size .45s cubic-bezier(.6,0,.2,1),color .15s ease .1s}
+.ml[aria-pressed=true] span{background-size:100% 100%;color:transparent}
+.mkpage.done .ml[aria-pressed=false]{cursor:default}
+.mkst{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;max-width:860px;margin:16px auto 0;font-size:16px;color:#d0c7b7}
+.mkst b{font-size:24px;font-weight:400;color:#fff}
+.mkstamp{position:absolute;right:18px;top:46px;margin:0;padding:2px 14px 0;border:4px solid var(--hot);color:var(--hot);background:rgba(232,225,211,.75);font-size:clamp(26px,4vw,40px);transform:rotate(7deg);pointer-events:none}
+.mkstamp.in{animation:mks .24s cubic-bezier(.2,1.6,.5,1)}
+@keyframes mks{from{opacity:0;transform:rotate(7deg) scale(1.9)}}
+#mkres{max-width:860px;margin:22px auto 0;text-align:center}
+#mkres .mkbig{margin:0 0 8px;font-size:clamp(26px,3.6vw,40px);line-height:1.1;color:#f1eadd}
+#mkres p{margin:0 0 16px;color:#d0c7b7}
+#mklift,#mkskip{min-height:44px;padding:10px 20px;border:1px solid #5a554c;border-radius:999px;background:#1b1916;color:#efe8dc;font-size:16px}
+</style>
+<section id="marker" aria-labelledby="mkt">
+  <div class="pilehead"><h2 id="mkt" class="st" data-decode>Your turn</h2><p class="tw">Here are <span id="mkn">12</span> facts from this site, and a black marker. Pick <span id="mkq">5</span> lines to withhold.</p></div>
+  <div class="mkpage" id="mkpage">
+    <p class="mkh tw"><span>Under Seal: your copy</span><span>Page 1 of about 6,000,000</span></p>
+    <div id="mklines"></div>
+    <p id="mkstamp" class="mkstamp st" hidden>Withheld</p>
+  </div>
+  <p class="mkst tw"><span aria-live="polite">Withheld <b id="mkc">0</b> of <span id="mkq2">5</span> lines</span><button id="mkskip" type="button" data-go="pile">Skip this</button></p>
+  <div id="mkres" hidden>
+    <p class="mkbig st" id="mkbig"></p>
+    <p class="tw" id="mksub"></p>
+    <button id="mklift" class="tw" type="button">Lift the bars</button>
+  </div>
+</section>
+
+<style>
 #pile{position:relative;padding:clamp(48px,7vh,84px) max(4vw,16px) clamp(44px,6vh,72px);background:radial-gradient(ellipse at 50% 0,#1b1813,#0c0b09 70%);color:#e8e2d6}
 .pilehead{max-width:760px;margin:0 auto 24px;text-align:center}
 .pilehead h2{font-size:clamp(34px,5vw,52px);color:#f1eadd}
@@ -549,6 +582,7 @@ body.day #rail button::before{border-color:#6b6359}
   <button type="button" data-go="dark"><span class="tw">The Dark Room</span></button>
   <button type="button" data-go="wall"><span class="tw">The Evidence Wall</span></button>
   <button type="button" data-go="docket"><span class="tw">The Docket</span></button>
+  <button type="button" data-go="marker"><span class="tw">Your turn</span></button>
   <button type="button" data-go="pile"><span class="tw">The Pile</span></button>
   <button type="button" data-go="light"><span class="tw">Into the Light</span></button>
   <button type="button" data-go="sources"><span class="tw">Sources and help</span></button>
@@ -2123,6 +2157,46 @@ const Docket = (() => {
   return { layout, update };
 })();
 
+/* ---------- Your turn: the visitor holds the marker and withholds the same share of a page that DOJ withholds of the files ---------- */
+const Marker = (() => {
+  const page = $('#mkpage'), box = $('#mklines'), res = $('#mkres'), stamp = $('#mkstamp');
+  const PICK = [1, 2, 5, 6, 7, 8, 9, 10, 16, 19, 21, 24].map(n => FACTS[n - 1]);
+  const QUOTA = Math.round(SHARE * PICK.length);
+  let n = 0, done = false, painting = false;
+  $('#mkn').textContent = PICK.length; $('#mkq').textContent = QUOTA; $('#mkq2').textContent = QUOTA;
+  box.innerHTML = PICK.map(f => '<button type="button" class="ml" aria-pressed="false"><span>' + esc(f.n + ' — ' + f.t + '.') + '</span></button>').join('');
+  const lines = [...box.children];
+  function finish(){
+    done = true; page.classList.add('done');
+    stamp.hidden = false; stamp.classList.remove('in'); void stamp.offsetWidth; stamp.classList.add('in');
+    Sound.buzz(); Sound.stamp();
+    $('#mkbig').textContent = 'You withheld ' + QUOTA + ' of ' + PICK.length + ' lines: about ' + Math.round(QUOTA / PICK.length * 100) + '%.';
+    $('#mksub').textContent = 'That is the share of the Epstein files DOJ still withholds: about ' + (PAGES.withheld * 1e6).toLocaleString('en-US') + ' pages, per its July 2, 2026 court filing.';
+    res.hidden = false; $('#mkskip').hidden = true;
+  }
+  function set(b, on){
+    if ((b.getAttribute('aria-pressed') === 'true') === on) return;
+    if (on && (done || n >= QUOTA)) return;
+    if (!on && done) return;
+    b.setAttribute('aria-pressed', String(on)); n += on ? 1 : -1;
+    $('#mkc').textContent = n;
+    if (on) Sound.marker(); else Sound.rip();
+    if (n >= QUOTA) setTimeout(finish, RM ? 0 : 500);
+  }
+  lines.forEach(b => {
+    b.addEventListener('click', e => { if (e.detail === 0) set(b, b.getAttribute('aria-pressed') !== 'true'); });
+    b.addEventListener('pointerdown', e => { painting = b.getAttribute('aria-pressed') !== 'true'; set(b, painting); if (b.releasePointerCapture) try { b.releasePointerCapture(e.pointerId); } catch (_){ } });
+    b.addEventListener('pointerenter', e => { if (painting && e.buttons) set(b, true); });
+  });
+  addEventListener('pointerup', () => { painting = false; });
+  $('#mklift').addEventListener('click', () => {
+    done = false; n = 0; page.classList.remove('done'); stamp.hidden = true; res.hidden = true; $('#mkskip').hidden = false; $('#mkc').textContent = 0;
+    lines.forEach((b, i) => setTimeout(() => b.setAttribute('aria-pressed', 'false'), RM ? 0 : i * 60));
+    Sound.rustle(0.8);
+  });
+  return {};
+})();
+
 /* ---------- The Pile: Matter.js rigid bodies, one sheet per 20,000 pages ---------- */
 const Pile = (() => {
   const cv = $('#pilecv'), g = cv.getContext('2d'), MJ = window.Matter;
@@ -2483,7 +2557,7 @@ const Pre = (() => {
   return { get on(){ return on; } };
 })();
 
-const ROOMS = ['dark', 'wall', 'docket', 'pile', 'light', 'sources'];
+const ROOMS = ['dark', 'wall', 'docket', 'marker', 'pile', 'light', 'sources'];
 let room = 'dark', isDay = false, ticking = false, lastY = scrollY;
 function go(id){ const el = document.getElementById(id); Skim.hold(1800); if (el) el.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' }); }
 $$('[data-go]').forEach(b => b.addEventListener('click', () => go(b.dataset.go)));
