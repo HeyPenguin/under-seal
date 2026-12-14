@@ -29,6 +29,14 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 #exitw{position:fixed;top:16px;left:50%;z-index:47;margin:0;transform:translateX(-50%);font-size:18px;color:rgba(255,72,80,.92);text-shadow:0 0 12px rgba(255,0,20,.55);white-space:nowrap;opacity:0;transition:opacity .8s ease;pointer-events:none}
 #exitw.on{opacity:1}
 @keyframes fin{to{opacity:1}}
+.rw{position:relative;display:inline-block;white-space:nowrap}
+.rw::after{content:"";position:absolute;inset:.06em -.05em .04em;background:#040404;box-shadow:0 0 0 1px rgba(255,255,255,.1);transform-origin:100% 50%;transition:transform .55s cubic-bezier(.7,0,.2,1)}
+.rw.up::after{transform:scaleX(0)}
+#light .rw::after{background:var(--ink);box-shadow:none}
+.rx{-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-color .7s ease,color .7s ease}
+.rxed .rx{background-color:#060606;color:transparent;transition-duration:.12s}
+.rxed .rx *{color:transparent!important;background:none!important}
+#light .rxed .rx{background-color:var(--ink)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -1862,21 +1870,57 @@ const Panel = (() => {
   return { open, close, isOpen: () => !el.hidden };
 })();
 
-/* Headings arrive scrambled, like a decoder settling on the words. */
+/* Headings start as black redaction bars. The bars peel off word by word and the letters settle underneath. */
+function sealHead(el){
+  if (RM || el.dataset.sealed) return;
+  el.dataset.sealed = '1';
+  const txt = el.textContent.trim();
+  el.setAttribute('aria-label', txt);
+  el.innerHTML = txt.split(/\s+/).map(w => '<span class="rw" aria-hidden="true">' + esc(w) + '</span>').join(' ');
+}
 function decode(el){
   if (el.dataset.done) return;
   el.dataset.done = '1';
   if (RM) return;
-  const txt = el.textContent, glyphs = '█▓▒░#%&@$';
-  el.setAttribute('aria-label', txt);
-  const t0 = performance.now(), dur = 1100;
-  const step = t => {
-    const p = clamp((t - t0) / dur, 0, 1), n = Math.floor(p * txt.length);
-    el.textContent = txt.slice(0, n) + txt.slice(n).replace(/\S/g, () => glyphs[Math.floor(Math.random() * glyphs.length)]);
-    if (p < 1) requestAnimationFrame(step); else el.textContent = txt;
-  };
-  requestAnimationFrame(step);
+  const glyphs = 'ABCDEFGHKLMNPRSTUVXYZ0123456789';
+  [...el.querySelectorAll('.rw')].forEach((s, i) => setTimeout(() => {
+    const word = s.textContent, t0 = performance.now();
+    s.style.width = s.offsetWidth + 'px'; s.classList.add('up'); Sound.key();
+    const step = t => {
+      const p = clamp((t - t0) / 420, 0, 1), n = Math.floor(p * word.length);
+      s.textContent = word.slice(0, n) + word.slice(n).replace(/[A-Za-z0-9]/g, () => glyphs[Math.floor(Math.random() * glyphs.length)]);
+      if (p < 1) requestAnimationFrame(step); else { s.textContent = word; s.style.width = ''; }
+    };
+    requestAnimationFrame(step);
+  }, 200 + i * 170));
 }
+
+/* Race through a room and the text you skipped is redacted. Hold still and it unseals. */
+const Skim = (() => {
+  const els = RM || !FINE ? [] : $$('.wallhead p, .pilehead p, .lcap p, .so li > p, .mine p');
+  els.forEach(el => { const s = document.createElement('span'); s.className = 'rx'; while (el.firstChild) s.appendChild(el.firstChild); el.appendChild(s); });
+  const note = $('#exitw');
+  let lastT = 0, idle = 0, until = 0;
+  const inView = el => { const r = el.getBoundingClientRect(); return r.top < innerHeight - 30 && r.bottom > 30; };
+  function clear(){
+    let k = 0;
+    for (const el of els) if (el.classList.contains('rxed') && inView(el)) setTimeout(() => el.classList.remove('rxed'), 350 + 140 * k++);
+    if (k) setTimeout(() => { Sound.rustle(0.5); note.classList.remove('on'); }, 350);
+    else note.classList.remove('on');
+  }
+  return {
+    hold(ms){ until = performance.now() + ms; },
+    feed(dy, now){
+      if (!els.length) return;
+      const dt = Math.max(8, now - lastT); lastT = now;
+      clearTimeout(idle); idle = setTimeout(clear, 380);
+      if (now < until || dt > 120 || Math.abs(dy) / dt * 1000 < 4500) return;
+      let hit = false;
+      for (const el of els) if (!el.classList.contains('rxed') && inView(el)){ el.classList.add('rxed'); hit = true; }
+      if (hit){ note.textContent = 'You skipped that. Hold still and it unseals.'; note.classList.add('on'); Sound.marker(); }
+    }
+  };
+})();
 
 /* ---------- The Pile: Matter.js rigid bodies, one sheet per 20,000 pages ---------- */
 const Pile = (() => {
@@ -2240,7 +2284,7 @@ const Pre = (() => {
 
 const ROOMS = ['dark', 'wall', 'pile', 'light', 'sources'];
 let room = 'dark', isDay = false, ticking = false, lastY = scrollY;
-function go(id){ const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' }); }
+function go(id){ const el = document.getElementById(id); Skim.hold(1800); if (el) el.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' }); }
 $$('[data-go]').forEach(b => b.addEventListener('click', () => go(b.dataset.go)));
 function onScroll(){
   if (ticking) return;
@@ -2258,6 +2302,7 @@ function onScroll(){
     Ash.kick();
     const dy = scrollY - lastY; lastY = scrollY;
     Wall.nudge(dy);
+    Skim.feed(dy, performance.now());
     const d = $('.lcap').getBoundingClientRect().top < mid;
     if (d !== isDay){ isDay = d; document.body.classList.toggle('day', d); Sound.light(d); }
   });
@@ -2419,7 +2464,7 @@ const io = new IntersectionObserver(entries => entries.forEach(e => {
   else if (t.hasAttribute('data-decode') && e.isIntersecting && Vault.done) decode(t);
 }), { threshold: [0, 0.2, 0.3, 0.5] });
 ['#dark', '#board', '#pilecv', '.lband'].forEach(s => io.observe($(s)));
-$$('[data-decode]').forEach(h => io.observe(h));
+$$('[data-decode]').forEach(h => { sealHead(h); io.observe(h); });
 
 function rebuild(){ Face.build(); Wall.layout(); Pile.build(); Light.build(); Portrait.build(); Ash.size(); }
 rebuild();
