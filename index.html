@@ -279,6 +279,56 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 </div>
 
 <style>
+#docket{position:relative;background:linear-gradient(#20160e,#0f0d0a 14%,#0c0b09);color:#e8e2d6}
+.dkpin{position:sticky;top:0;display:flex;flex-direction:column;height:100vh;height:100svh;min-height:560px;overflow:hidden}
+.dkhead{flex:none;display:flex;align-items:flex-end;justify-content:space-between;gap:20px 40px;flex-wrap:wrap;padding:clamp(22px,4vh,46px) max(4vw,16px) 0}
+.dkhead h2{font-size:clamp(34px,5vw,52px);color:#f1eadd}
+.dkhead p{margin:10px 0 0;max-width:560px;color:#d0c7b7}
+.flap{display:flex;gap:4px;margin-right:52px;perspective:600px}
+.flap span{display:grid;place-items:center;width:clamp(24px,2.5vw,38px);height:clamp(38px,3.9vw,58px);border-radius:4px;background:linear-gradient(#211e1a 49%,#050505 50%,#17140f 51%);color:#f4eee2;font-size:clamp(22px,2.4vw,36px);line-height:1;box-shadow:inset 0 0 0 1px #2f2b25,0 4px 10px rgba(0,0,0,.6)}
+.flap span.fl{animation:flp .26s ease-in-out}
+@keyframes flp{50%{transform:rotateX(-88deg)}}
+#dktrack{flex:1;display:flex;align-items:center;gap:clamp(44px,6vw,92px);width:max-content;padding:0 46vw 0 max(9vw,70px);will-change:transform}
+.dk{position:relative;flex:none;width:min(470px,82vw);padding:24px 26px 18px;border-radius:3px;background:var(--paper);color:var(--ink);box-shadow:0 18px 40px rgba(0,0,0,.65);transform:rotate(var(--rot,0deg));opacity:.45;transition:opacity .5s}
+.dk:nth-child(odd){--rot:-1.1deg;margin-top:-5vh}.dk:nth-child(even){--rot:1deg;margin-top:6vh}
+.dk.in{opacity:1;animation:dkin .38s cubic-bezier(.2,1.3,.4,1)}
+@keyframes dkin{from{opacity:.3;transform:rotate(var(--rot,0deg)) translateY(-46px) scale(1.14)}}
+.dk h3{margin-bottom:12px;font-size:clamp(34px,3.4vw,48px);color:var(--red)}
+.dk p{margin:0 0 12px;font-size:clamp(17px,1.45vw,20px);line-height:1.4}
+#dkyear{position:absolute;right:5vw;bottom:1vh;margin:0;font-size:min(30vh,24vw);line-height:1;color:rgba(255,244,225,.05);pointer-events:none;transition:opacity .25s}
+#docket.flat #dkyear{display:none}
+.dk .rx{transition:background-color .8s ease .25s,color .8s ease .25s}
+.dk:not(.in) .rx{background-color:#16120d;color:transparent}
+.dksrc{margin:0;font-size:14px;color:#5b544a}
+.dksrc a{margin-right:12px;white-space:nowrap}
+.hemi{display:block;width:100%;height:auto;margin:2px 0 6px}
+.hemi circle{fill:none;stroke:#a79d8b;stroke-width:1;transition:fill .3s,stroke .3s}
+.dk.in .hemi .y{fill:var(--ink);stroke:var(--ink)}.dk.in .hemi .n{fill:var(--hot);stroke:var(--hot)}
+.hkey{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0 0 10px;font-size:15px}
+.hkey i{display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:50%;background:var(--ink)}.hkey i.n{background:var(--hot)}
+.dkend{flex:none;width:min(420px,80vw);margin:0;font-size:clamp(30px,3.6vw,48px);line-height:1.05;color:#f1eadd}
+.dkend small{display:block;margin-top:12px;font:400 16px/1.4 "Special Elite","Courier New",monospace;color:#d0c7b7}
+.dkhint{position:absolute;left:max(4vw,16px);bottom:18px;margin:0;font-size:14px;color:#9b9386}
+#dkbar{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--hot);transform:scaleX(0);transform-origin:0 50%}
+#docket.flat .dkpin{position:static;height:auto;min-height:0;overflow:visible;padding-bottom:56px}
+#docket.flat #dktrack{flex-direction:column;align-items:center;gap:26px;width:auto;padding:34px 16px 0}
+#docket.flat .dk{margin-top:0}
+#docket.flat .flap,#docket.flat #dkbar,#docket.flat .dkhint{display:none}
+</style>
+<section id="docket" aria-labelledby="dkt">
+  <div class="dkpin">
+    <div class="dkhead">
+      <div><h2 id="dkt" class="st" data-decode>The Docket</h2><p class="tw">The case in order, from 1985 to this month. Keep scrolling to move through it. Every entry is a fact from this site, with its source.</p></div>
+      <div class="flap tw" id="flap" aria-hidden="true"></div>
+    </div>
+    <p id="dkyear" class="st" aria-hidden="true"></p>
+    <div id="dktrack"></div>
+    <p class="dkhint tw">Scroll to file the next entry.</p>
+    <div id="dkbar" aria-hidden="true"></div>
+  </div>
+</section>
+
+<style>
 #pile{position:relative;padding:clamp(48px,7vh,84px) max(4vw,16px) clamp(44px,6vh,72px);background:radial-gradient(ellipse at 50% 0,#1b1813,#0c0b09 70%);color:#e8e2d6}
 .pilehead{max-width:760px;margin:0 auto 24px;text-align:center}
 .pilehead h2{font-size:clamp(34px,5vw,52px);color:#f1eadd}
@@ -447,6 +497,7 @@ body.day #rail button::before{border-color:#6b6359}
 <nav id="rail" aria-label="Rooms" hidden>
   <button type="button" data-go="dark"><span class="tw">The Dark Room</span></button>
   <button type="button" data-go="wall"><span class="tw">The Evidence Wall</span></button>
+  <button type="button" data-go="docket"><span class="tw">The Docket</span></button>
   <button type="button" data-go="pile"><span class="tw">The Pile</span></button>
   <button type="button" data-go="light"><span class="tw">Into the Light</span></button>
   <button type="button" data-go="sources"><span class="tw">Sources and help</span></button>
@@ -1922,6 +1973,88 @@ const Skim = (() => {
   };
 })();
 
+/* ---------- The Docket: the case in order. Scrolling moves a pinned timeline sideways and files each entry. ---------- */
+const Docket = (() => {
+  const sec = $('#docket'), track = $('#dktrack'), bar = $('#dkbar'), flapEl = $('#flap');
+  const F = n => FACTS[n - 1], X = (k, i) => EXTRA[k][i];
+  const HOUSE = { s: 'Jurist', u: 'https://www.jurist.org/news/2025/11/trump-signs-epstein-files-transparency-act-into-law/' };
+  /* Every sentence restates a fact from FACTS or EXTRA, or a line already in the folders and the government table. */
+  const DATA = [
+    { d: '1985', t: ['The abuse began, according to a 2019 lawsuit by survivors.'], src: [F(3)] },
+    { d: '2005', t: ['Palm Beach police open the first investigation after a parent reports abuse of a 14-year-old.'], src: [F(5)] },
+    { d: '2008', t: ['He pleads guilty to two state charges and is sentenced to 18 months. He serves 13, with work release that lets him out 12 hours a day, six days a week.', 'A sealed federal deal shields him, four co-conspirators and "any potential co-conspirators".'], src: [F(6), F(8), F(9)] },
+    { d: '2019', t: ["A federal judge rules the secret deal broke the Crime Victims' Rights Act."], src: [F(10)] },
+    { d: 'Jul 2019', t: ['He is arrested on federal sex-trafficking charges.'], src: [X('j', 0)] },
+    { d: 'Aug 10 2019', t: ['He is found dead in a Manhattan jail at 66, before trial. It is ruled a suicide.'], src: [F(16)] },
+    { d: '2020', t: ['New York fines Deutsche Bank $150M for failing to flag his transactions.'], src: [F(14)] },
+    { d: '2021', t: ['A jury convicts Ghislaine Maxwell on 5 of 6 counts. Her sentence is 20 years.'], src: [F(23)] },
+    { d: '2023', t: ['JPMorgan settles with survivors for $290M, and Deutsche Bank for $75M.', 'The DOJ inspector general flags 4 jail employees for potential crimes and makes 8 recommendations.'], src: [F(12), F(17), F(18)] },
+    { d: '2025', t: ['A DOJ and FBI review says he harmed more than 1,000 victims. It finds no "client list" and no evidence to open cases against anyone else.'], src: [F(1)] },
+    { d: 'Nov 18 2025', t: ['The House passes the Epstein Files Transparency Act. It becomes law the next day.'], vote: [427, 1], src: [F(19), HOUSE] },
+    { d: 'Jul 2 2026', t: ['In a court filing, DOJ says it has released about 3.5M pages and still withholds about 2.5M.'], src: [F(21)] },
+    { d: 'Aug 25 2026', t: ["A judge rejects Maxwell's bid to overturn her conviction."], src: [X('a', 1)] },
+    { d: 'Dec 1 2026', t: ['The House passes the Transparency Act II.'], vote: [419, 4], senate: 1, src: [F(22)] },
+    { d: 'Dec 2 2026', t: ['A $35M estate settlement is approved, over claims his former lawyer and accountant aided him. Both reject the claims.'], src: [F(15)] },
+    { d: 'Dec 4 2026', t: ['The Transparency Act II reaches the president. It was still unsigned as of Dec 11.'], src: [X('f', 1)] }
+  ];
+  /* One dot for each yes or no vote, seated in a half circle. */
+  function hemi(yes, no){
+    const n = yes + no, radii = [70, 84, 98, 112, 126, 140, 154, 168, 182], sum = radii.reduce((a, b) => a + b, 0), seats = [];
+    let left = n;
+    radii.forEach((r, k) => { const c = k === radii.length - 1 ? left : Math.round(n * r / sum); left -= c; for (let i = 0; i < c; i++) seats.push({ a: Math.PI * (i + 0.5) / c, r }); });
+    seats.sort((p, q) => p.a - q.a || p.r - q.r);
+    return '<svg class="hemi" viewBox="0 0 400 200" role="img" aria-label="' + yes + ' yes and ' + no + ' no">' + seats.map((s, i) => '<circle class="' + (i < yes ? 'y' : 'n') + '" cx="' + (200 - s.r * Math.cos(s.a)).toFixed(1) + '" cy="' + (194 - s.r * Math.sin(s.a)).toFixed(1) + '" r="' + (i < yes ? 3 : 4.2) + '" style="transition-delay:' + (400 + i * 3) + 'ms"/>').join('') + '</svg>';
+  }
+  track.innerHTML = DATA.map(e => {
+    const seen = new Set(), src = e.src.filter(s => !seen.has(s.u) && seen.add(s.u));
+    return '<article class="dk"><h3 class="st">' + esc(e.d) + '</h3>' + e.t.map(t => '<p class="tw"><span class="rx">' + esc(t) + '</span></p>').join('') +
+      (e.vote ? hemi(e.vote[0], e.vote[1]) + '<p class="hkey tw"><span><i></i>' + e.vote[0] + ' yes</span><span><i class="n"></i>' + e.vote[1] + ' no</span>' + (e.senate ? '<span>Senate: unanimous</span>' : '') + '</p>' : '') +
+      '<p class="dksrc tw">' + src.map(s => '<a href="' + esc(s.u) + '" rel="noopener">' + esc(s.s) + '</a>').join('') + '</p></article>';
+  }).join('') + '<p class="dkend st">The docket is still open.<small>About ' + (PAGES.withheld * 1e6).toLocaleString('en-US') + ' pages are still withheld.</small></p>';
+  const cards = $$('.dk'), CELLS = 11, yearEl = $('#dkyear');
+  flapEl.innerHTML = '<span></span>'.repeat(CELLS);
+  const cells = [...flapEl.children];
+  let flat = false, max = 0, mids = [], cur = -1, shown = '';
+  function flap(text){
+    if (text === shown) return;
+    shown = text;
+    const s = text.padEnd(CELLS, ' ');
+    let k = 0;
+    cells.forEach((c, i) => {
+      if (c.textContent === s[i] || (s[i] === ' ' && !c.textContent)) return;
+      setTimeout(() => { c.classList.remove('fl'); void c.offsetWidth; c.classList.add('fl'); setTimeout(() => { c.textContent = s[i] === ' ' ? '' : s[i]; }, 130); }, 34 * k++);
+    });
+    if (k) Sound.notch();
+  }
+  function update(){
+    if (flat) return;
+    const r = sec.getBoundingClientRect();
+    if (r.top > innerHeight || r.bottom < 0) return;
+    const p = clamp(-r.top / Math.max(1, r.height - innerHeight), 0, 1), x = p * max;
+    track.style.transform = 'translate3d(' + (-x).toFixed(1) + 'px,0,0)';
+    bar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+    if (r.top > innerHeight * 0.3) return;
+    let now = -1;
+    cards.forEach((c, i) => {
+      const cx = mids[i] - x;
+      if (cx < innerWidth * 0.74 && !c.classList.contains('in')){ c.classList.add('in'); Sound.clack(); Sound.stamp(); }
+      if (cx < innerWidth * 0.6) now = i;
+    });
+    if (now !== cur){ cur = now; if (now >= 0){ flap(DATA[now].d); yearEl.textContent = DATA[now].d.slice(-4); } }
+  }
+  function layout(){
+    flat = RM || innerWidth < 900;
+    sec.classList.toggle('flat', flat);
+    if (flat){ sec.style.height = ''; track.style.transform = ''; cards.forEach(c => c.classList.add('in')); return; }
+    track.style.transform = 'none';
+    max = Math.max(0, track.scrollWidth - innerWidth);
+    mids = cards.map(c => c.offsetLeft + c.offsetWidth / 2);
+    sec.style.height = Math.round(innerHeight + max * 0.8) + 'px';
+    update();
+  }
+  return { layout, update };
+})();
+
 /* ---------- The Pile: Matter.js rigid bodies, one sheet per 20,000 pages ---------- */
 const Pile = (() => {
   const cv = $('#pilecv'), g = cv.getContext('2d'), MJ = window.Matter;
@@ -2282,7 +2415,7 @@ const Pre = (() => {
   return { get on(){ return on; } };
 })();
 
-const ROOMS = ['dark', 'wall', 'pile', 'light', 'sources'];
+const ROOMS = ['dark', 'wall', 'docket', 'pile', 'light', 'sources'];
 let room = 'dark', isDay = false, ticking = false, lastY = scrollY;
 function go(id){ const el = document.getElementById(id); Skim.hold(1800); if (el) el.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' }); }
 $$('[data-go]').forEach(b => b.addEventListener('click', () => go(b.dataset.go)));
@@ -2303,6 +2436,7 @@ function onScroll(){
     const dy = scrollY - lastY; lastY = scrollY;
     Wall.nudge(dy);
     Skim.feed(dy, performance.now());
+    Docket.update();
     const d = $('.lcap').getBoundingClientRect().top < mid;
     if (d !== isDay){ isDay = d; document.body.classList.toggle('day', d); Sound.light(d); }
   });
@@ -2466,9 +2600,9 @@ const io = new IntersectionObserver(entries => entries.forEach(e => {
 ['#dark', '#board', '#pilecv', '.lband'].forEach(s => io.observe($(s)));
 $$('[data-decode]').forEach(h => { sealHead(h); io.observe(h); });
 
-function rebuild(){ Face.build(); Wall.layout(); Pile.build(); Light.build(); Portrait.build(); Ash.size(); }
+function rebuild(){ Face.build(); Wall.layout(); Docket.layout(); Pile.build(); Light.build(); Portrait.build(); Ash.size(); }
 rebuild();
-if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { Face.build(); Wall.layout(); });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { Face.build(); Wall.layout(); Docket.layout(); });
 let rz = 0;
 addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(rebuild, 160); });
 }
