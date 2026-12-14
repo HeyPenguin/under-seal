@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Under Seal</title>
+<meta name="theme-color" content="#070707">
+<meta name="description" content="An interactive, sourced look at the Epstein case and the files still under seal.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23070707'/%3E%3Cpath d='M11 15v-4a5 5 0 0 1 10 0v4' fill='none' stroke='%23e8e1d3' stroke-width='2.6'/%3E%3Crect x='8' y='14.5' width='16' height='12' rx='2' fill='%23b3121b'/%3E%3Ccircle cx='16' cy='20' r='1.9' fill='%23070707'/%3E%3C/svg%3E">
 <meta name="claude:search" content="An interactive, physics-driven school-project website about the Epstein case and its sealed files. Visitors spin open a steel vault, search a face built from redaction bars with a flashlight while its eyes follow them, watch the page burn away, swing case folders on ropes, throw sheets in a pile of released and withheld pages, and end among drifting lantern lights with solutions and help lines. Eerie, cryptic, redacted case-file look.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -33,6 +36,34 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 <div id="grain" aria-hidden="true"></div>
 <canvas id="ash" aria-hidden="true"></canvas>
 <p id="exitw" class="tw" aria-hidden="true"></p>
+
+<style>
+@property --pr{syntax:"<length>";inherits:false;initial-value:-60px}
+#pre{--pr:-60px;position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:24px;background:#030303;color:#d9d2c4;-webkit-mask:radial-gradient(circle at 50% 44%,transparent var(--pr),#000 calc(var(--pr) + 60px));mask:radial-gradient(circle at 50% 44%,transparent var(--pr),#000 calc(var(--pr) + 60px));transition:--pr 1.25s cubic-bezier(.6,0,.2,1)}
+#pre.out{--pr:150vmax;pointer-events:none}
+.prebox{width:min(680px,100%);font-size:clamp(19px,2.4vw,25px);line-height:1.5}
+#pre.thud .prebox{animation:shake .26s linear}
+.pl{min-height:1.5em;margin:0 0 6px;opacity:0;transition:opacity .25s}.pl.on{opacity:1}
+.pl b{font-weight:400;color:#fff;font-variant-numeric:tabular-nums}
+.pl.hotl,.pl.hotl b{color:#ff4a52}
+#pstamp{display:inline-block;margin:26px 0 30px;padding:6px 24px 2px;border:5px solid var(--hot);color:var(--hot);font-size:clamp(44px,8vw,84px);line-height:1;transform:rotate(-6deg);opacity:0}
+#pstamp.on{opacity:1;animation:pst .28s cubic-bezier(.2,1.5,.5,1)}
+@keyframes pst{from{opacity:0;transform:rotate(-6deg) scale(2.6)}}
+#pbtns{display:flex;flex-wrap:wrap;gap:12px;opacity:0;pointer-events:none;transition:opacity .5s}#pbtns.on{opacity:1;pointer-events:auto}
+#pbtns .enter{font-size:17px;padding:10px 22px}
+.pnote{margin:16px 0 0;font-size:14px;color:#8a847a;opacity:0;transition:opacity .5s}.pnote.on{opacity:1}
+</style>
+<div id="pre" role="dialog" aria-modal="true" aria-label="Opening the case file">
+  <div class="prebox tw">
+    <p class="pl" id="pl1"></p>
+    <p class="pl" id="pl2">Pages on file: about <b id="pn">0</b></p>
+    <p class="pl" id="pl3">Released: about <b id="pnr"></b></p>
+    <p class="pl hotl" id="pl4">Withheld: about <b id="pnw"></b></p>
+    <p id="pstamp" class="st" aria-hidden="true">Under Seal</p>
+    <div id="pbtns"><button id="pres" class="enter tw" type="button"><span class="led" aria-hidden="true"></span>Enter with sound</button><button id="preq" class="enter tw" type="button">Enter in silence</button></div>
+    <p class="pnote" id="pnote">Headphones are best. Page counts are from DOJ&rsquo;s July 2, 2026 court filing.</p>
+  </div>
+</div>
 
 <style>
 #vault{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,2vh,20px);padding:64px 16px 20px;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#231f1a 0,#0b0a09 55%,#030303 100%);transition:opacity .6s ease}
@@ -87,7 +118,7 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
     </div>
   </div>
   <p id="ycap" class="tw" aria-live="polite"></p>
-  <button id="enter" class="enter tw" type="button" autofocus><span class="led" aria-hidden="true"></span>Enter</button>
+  <button id="enter" class="enter tw" type="button"><span class="led" aria-hidden="true"></span>Enter</button>
   <p class="skip tw">Spin the door two full turns, or press Enter. Sound on is best.</p>
   <p class="warn">This site discusses the sexual abuse of minors. There is no graphic detail, and every fact is sourced. Help lines are at the bottom of the page.</p>
 </div>
@@ -2106,6 +2137,54 @@ const Ctrl = (() => {
   return { toggleMute: () => setMute(!Sound.muted), toggleLights: () => setLights(!Face.lightsOn), showLamp(v){ lb.hidden = !v; } };
 })();
 
+/* ---------- The opening: the case file is retrieved before the vault appears ---------- */
+const Pre = (() => {
+  const el = $('#pre'), vault = $('#vault'), l1 = $('#pl1'), pn = $('#pn'), tm = [];
+  const total = (PAGES.released + PAGES.withheld) * 1e6, fmt = n => Math.round(n).toLocaleString('en-US');
+  const TITLE = 'Retrieving case file';
+  let on = true, shown = false, raf = 0;
+  $('#pnr').textContent = fmt(PAGES.released * 1e6); $('#pnw').textContent = fmt(PAGES.withheld * 1e6);
+  vault.inert = true;
+  const at = (ms, fn) => tm.push(setTimeout(fn, ms));
+  const show = id => $(id).classList.add('on');
+  function end(){
+    if (shown) return;
+    shown = true; tm.forEach(clearTimeout); cancelAnimationFrame(raf);
+    l1.textContent = TITLE; pn.textContent = fmt(total);
+    ['#pl1', '#pl2', '#pl3', '#pl4', '#pstamp', '#pbtns', '#pnote'].forEach(show);
+    $('#pres').focus({ preventScroll: true });
+  }
+  function choose(sound){
+    if (!on) return;
+    on = false; end();
+    Sound.init(); Voice.prime();
+    if (!sound) Ctrl.toggleMute(); else Sound.thunk();
+    vault.inert = false;
+    el.classList.add('out');
+    setTimeout(() => { el.hidden = true; }, RM ? 0 : 1350);
+    $('#enter').focus({ preventScroll: true });
+  }
+  if (RM) end();
+  else {
+    show('#pl1');
+    [...TITLE].forEach((ch, i) => at(350 + i * 38, () => { l1.textContent = TITLE.slice(0, i + 1); }));
+    at(1300, () => {
+      show('#pl2');
+      const t0 = performance.now(), step = t => { const p = clamp((t - t0) / 1500, 0, 1); pn.textContent = fmt(total * (1 - Math.pow(1 - p, 3))); if (p < 1) raf = requestAnimationFrame(step); };
+      raf = requestAnimationFrame(step);
+    });
+    at(3000, () => show('#pl3'));
+    at(3500, () => show('#pl4'));
+    at(4300, () => { show('#pstamp'); el.classList.add('thud'); });
+    at(4900, end);
+  }
+  el.addEventListener('pointerdown', e => { if (!shown){ e.preventDefault(); end(); } });
+  addEventListener('keydown', e => { if (on && !shown && !e.metaKey && !e.ctrlKey && !e.altKey && e.key !== 'Tab'){ e.preventDefault(); end(); } });
+  $('#pres').addEventListener('click', () => choose(true));
+  $('#preq').addEventListener('click', () => choose(false));
+  return { get on(){ return on; } };
+})();
+
 const ROOMS = ['dark', 'wall', 'pile', 'light', 'sources'];
 let room = 'dark', isDay = false, ticking = false, lastY = scrollY;
 function go(id){ const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' }); }
@@ -2250,7 +2329,7 @@ const Vault = (() => {
   door.addEventListener('pointerup', release); door.addEventListener('pointercancel', release);
   btn.addEventListener('click', open);
   addEventListener('keydown', e => {
-    if (done) return;
+    if (done || Pre.on) return;
     if (e.key === 'Enter' && e.target !== btn){ e.preventDefault(); open(); }
     else if (e.key === 'Escape'){ Sound.init(); running = true; finish(); }
   });
