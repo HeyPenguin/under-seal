@@ -280,6 +280,8 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 .r.hot .tr i{background:var(--red)}
 .r.pen .tr i{background:repeating-linear-gradient(45deg,var(--ash) 0 4px,#ddd5c5 4px 8px)}
 .r b{font-variant-numeric:tabular-nums}
+.coinsv{display:block;width:100%;height:300px;margin-top:18px}
+.coincap{margin:8px 0 0;font-size:14px;line-height:1.35;color:#5b544a}
 .clock{display:grid;place-items:center;width:150px;height:150px;margin:0 auto;border-radius:50%;background:conic-gradient(var(--red) 0 50%,#cfc6b4 50% 100%)}
 .clock span{display:grid;place-items:center;width:96px;height:96px;border-radius:50%;background:#f3eee4;font-size:15px;line-height:1.2;text-align:center}
 .split{display:flex;min-height:76px;font-size:15px}
@@ -2421,7 +2423,8 @@ const CHARTS = {
   d(){ return { title: 'Out of jail half of every day, six days a week', html: '<div class="clock" role="img" aria-label="12 of 24 hours out of jail"><span>12 of 24<br>hours out</span></div>' }; },
   m(){
     const banks = 290 + 75, estate = 121 + 49 + 35, pen = 150, mx = Math.max(banks, estate, pen);
-    return { title: 'Banks paid survivors more than his estate did', html: '<div class="rows">' + row('Banks to survivors: JPMorgan and Deutsche Bank', banks, mx, '$' + banks + 'M', 'hot') + row('Estate to survivors: fund and settlements', estate, mx, '$' + estate + 'M', '') + row('Penalty paid to New York by Deutsche Bank', pen, mx, '$' + pen + 'M', 'pen') + '</div>' };
+    return { title: 'Banks paid survivors more than his estate did', html: '<div class="rows">' + row('Banks to survivors: JPMorgan and Deutsche Bank', banks, mx, '$' + banks + 'M', 'hot') + row('Estate to survivors: fund and settlements', estate, mx, '$' + estate + 'M', '') + row('Penalty paid to New York by Deutsche Bank', pen, mx, '$' + pen + 'M', 'pen') + '</div>' +
+      '<canvas class="coinsv" data-v="' + banks + ',' + estate + ',' + pen + '" role="img" aria-label="One coin for each million dollars: ' + banks + ' from banks to survivors, ' + estate + ' from the estate to survivors, ' + pen + ' paid to New York as a penalty"></canvas><p class="coincap">One coin stands for $1M. Left to right: banks to survivors, estate to survivors, penalty to New York.</p>' };
   },
   j(){
     const ticks = [2019, 2020, 2021, 2022, 2023, 2024].map((y, i) => '<span class="tk" style="left:' + i * 20 + '%">' + y + '</span>').join('');
@@ -2436,6 +2439,46 @@ const CHARTS = {
     return { title: 'Maxwell is serving 20 years; banks and the estate settled', html: '<table class="ledger"><thead><tr><th>Who</th><th>Outcome</th></tr></thead><tbody>' + rs.map(r => '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>').join('') + '</tbody></table>' };
   }
 };
+
+/* The Money folder, counted out: one coin drops for every $1M, in three stacks. The numbers are the same ones as the bars above. */
+const Coins = (() => {
+  let raf = 0;
+  function run(cv){
+    cancelAnimationFrame(raf);
+    if (!cv) return;
+    const vals = cv.dataset.v.split(',').map(Number), dpr = Math.min(2, devicePixelRatio || 1), W = cv.clientWidth, H = cv.clientHeight;
+    if (!W || !H) return;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    const g = cv.getContext('2d'), colW = W / vals.length, base = H - 26, most = Math.max(...vals);
+    let step = 11, per = 1;
+    for (; step > 3; step -= 0.5){ per = Math.floor((colW - 16) / step); if (Math.ceil(most / per) * step <= base - 14) break; }
+    const r = step * 0.44;
+    const coins = [];
+    vals.forEach((n, c) => { for (let i = 0; i < n; i++) coins.push({ x: c * colW + 8 + (i % per + 0.5) * step, y: base - (Math.floor(i / per) + 0.5) * step, d: coins.length * 5 + c * 260 }); });
+    const t0 = performance.now(), end = coins[coins.length - 1].d + 600;
+    let last = -1;
+    const draw = t => {
+      const e = RM ? end : t - t0;
+      g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+      let landed = 0;
+      for (const k of coins){
+        const a = e - k.d;
+        if (a < 0) continue;
+        const p = Math.min(1, a / 420), y = -10 + (k.y + 10) * p * p;
+        if (p >= 1) landed++;
+        g.fillStyle = '#b8902a'; g.beginPath(); g.arc(k.x, y, r, 0, 6.283); g.fill();
+        g.fillStyle = '#e9cf7a'; g.beginPath(); g.arc(k.x - r * 0.2, y - r * 0.2, r * 0.55, 0, 6.283); g.fill();
+      }
+      g.fillStyle = '#1d1a17'; g.font = '600 15px "Source Serif 4",Georgia,serif'; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+      vals.forEach((n, c) => g.fillText('$' + n + 'M', c * colW + colW / 2, H - 6));
+      if (!RM && landed > last && landed % 14 === 0) Sound.tick();
+      last = landed;
+      if (e < end) raf = requestAnimationFrame(draw);
+    };
+    raf = requestAnimationFrame(draw);
+  }
+  return { run };
+})();
 
 const Panel = (() => {
   const el = $('#panel'), scrim = $('#scrim');
@@ -2453,6 +2496,7 @@ const Panel = (() => {
     $('#pextra').innerHTML = ex.map(x => '<li>' + esc(x.t) + '. <a href="' + esc(x.u) + '" rel="noopener">' + esc(x.s) + '</a></li>').join('');
     $('#pmore').hidden = !ex.length;
     el.hidden = false; scrim.hidden = false; el.scrollTop = 0;
+    Coins.run($('#pchart .coinsv'));
     document.body.classList.add('modal');
     $('#pclose').focus();
     Sound.rip();

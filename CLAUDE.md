@@ -85,6 +85,7 @@ Version 4 notes:
 - The same eyes appear outside the Dark Room through the shared `paintEye` and `paintPair` helpers: in the vault doorway as the door swings open, on Exhibit A, at the edge of later rooms, and behind the closing door at the end.
 - The Docket draws a dashed stretch labelled "N years later" wherever two entries are two or more years apart, longer for a longer gap.
 - The Pile opens with one page alone in the bin (`pileIntro`), which shrinks to the size of a sheet before the sheets fall.
+- The Money folder also counts its totals out as coins (`Coins`): one coin per $1M, in three stacks, from the same numbers as the bars.
 - Presenting: the screen is kept awake (`stayAwake`), and K calms everything at once (sound off, scares off, lights on).
 - `preview.jpg` is the link preview image named in the Open Graph tags. Regenerate it if the vault's look changes.
 - `?debug` exposes `window.__us = { Face, MODE }` for tests only, for example `__us.Face.flashNow()`.
