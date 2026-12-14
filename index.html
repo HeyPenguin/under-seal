@@ -6,6 +6,12 @@
 <title>Under Seal</title>
 <meta name="theme-color" content="#070707">
 <meta name="description" content="An interactive, sourced look at the Epstein case and the files still under seal.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Under Seal">
+<meta property="og:description" content="The Epstein files, and the system that kept them shut. An interactive, sourced look at what is still sealed.">
+<meta property="og:url" content="https://heypenguin.github.io/under-seal/">
+<meta property="og:image" content="https://heypenguin.github.io/under-seal/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23070707'/%3E%3Cpath d='M11 15v-4a5 5 0 0 1 10 0v4' fill='none' stroke='%23e8e1d3' stroke-width='2.6'/%3E%3Crect x='8' y='14.5' width='16' height='12' rx='2' fill='%23b3121b'/%3E%3Ccircle cx='16' cy='20' r='1.9' fill='%23070707'/%3E%3C/svg%3E">
 <meta name="claude:search" content="An interactive, physics-driven school-project website about the Epstein case and its sealed files. Visitors spin open a steel vault, search a face built from redaction bars with a flashlight while its eyes follow them, watch the page burn away, swing case folders on ropes, throw sheets in a pile of released and withheld pages, and end among drifting lantern lights with solutions and help lines. Eerie, cryptic, redacted case-file look.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -349,6 +355,9 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 .dkend{flex:none;width:min(420px,80vw);margin:0;font-size:clamp(30px,3.6vw,48px);line-height:1.05;color:#f1eadd}
 .dkend small{display:block;margin-top:12px;font:400 16px/1.4 "Special Elite","Courier New",monospace;color:#d0c7b7}
 .dkhint{position:absolute;left:max(4vw,16px);bottom:18px;margin:0;font-size:14px;color:#9b9386}
+.dkgap{position:relative;flex:none;align-self:center;height:0;border-top:2px dashed #5a554c;font-size:15px;color:#9b9386}
+.dkgap span{position:absolute;left:50%;top:10px;transform:translateX(-50%);white-space:nowrap}
+#docket.flat .dkgap{width:auto!important;border:0;height:auto}#docket.flat .dkgap span{position:static;transform:none}
 .dkskip{min-height:36px;margin-left:10px;padding:4px 12px;border:1px solid #5a554c;border-radius:999px;background:none;color:#d0c7b7;font:inherit}
 #dkbar{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--hot);transform:scaleX(0);transform-origin:0 50%}
 #docket.flat .dkpin{position:static;height:auto;min-height:0;overflow:visible;padding-bottom:56px}
@@ -670,7 +679,7 @@ body.cls #status,body.cls #intro{font-size:20px}body.cls .whisper{font-size:19px
 <div id="ctrl" class="tw" hidden>
   <button id="mute" type="button" aria-pressed="false" title="Sound (M)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9c1.5 1.6 1.5 4.4 0 6M19 6c3 3.2 3 8.8 0 12"/></svg><span class="lbl">Sound on</span></button>
   <button id="lamp" type="button" aria-pressed="false" title="Lights (L)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.8.6 1.5 1.6 1.5 2.6V17h4v-.5c0-1 .7-2 1.5-2.6A6 6 0 0 0 12 3z"/></svg><span class="lbl">Lights off</span></button>
-  <button id="clsb" type="button" aria-pressed="false" title="Class mode (C). Presenter view: P"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M12 16v4M8 20h8"/></svg><span class="lbl">Class mode off</span></button>
+  <button id="clsb" type="button" aria-pressed="false" title="Class mode (C). Presenter view: P. Scares off: S. Calm everything: K"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M12 16v4M8 20h8"/></svg><span class="lbl">Class mode off</span></button>
   <button id="tiltb" type="button" aria-pressed="false" title="Tilt" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2" transform="rotate(-14 12 12)"/><path d="M11.2 17.6h2"/></svg><span class="lbl">Tilt off</span></button>
 </div>
 
@@ -694,7 +703,7 @@ if (/[?&]presenter\b/.test(location.search)){
   document.body.innerHTML = '<style>body{margin:0;overflow:auto;background:#0c0b09;color:#ebe6dc;font:18px/1.5 "Source Serif 4",Georgia,serif}#pv{max-width:640px;margin:0 auto;padding:20px}#pv h1{margin:0;font:700 34px/1.1 "Stardos Stencil","Arial Black",sans-serif;color:#f1eadd}#pvk{margin:0 0 4px;font:14px "Special Elite",monospace;color:#9b9386}#pvt{font:700 44px/1 "Special Elite",monospace;color:#ff5a62;font-variant-numeric:tabular-nums}#pvn{margin:16px 0;padding:0 0 0 22px;font-size:21px;line-height:1.45}#pvn li{margin-bottom:10px}#pv .row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}#pv button{min-height:48px;padding:10px 16px;border:1px solid #4a4640;border-radius:10px;background:#1b1916;color:#efe8dc;font:16px "Special Elite",monospace;cursor:pointer}#pv button.big{flex:1;min-width:140px;font-size:20px;border-color:#e0202b}#pv button:disabled{opacity:.4}#pvs{font:14px "Special Elite",monospace;color:#9b9386}#pvnx{color:#d0c7b7}.top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px}</style>' +
     '<div id="pv"><div class="top"><div><p id="pvk"></p><h1 id="pvh"></h1></div><div id="pvt">0:00</div></div><ol id="pvn"></ol><p id="pvnx"></p>' +
     '<div class="row"><button id="pvp">&larr; Back</button><button id="pvx" class="big">Next &rarr;</button></div>' +
-    '<div class="row"><button data-m="fact">Unseal a fact</button><button data-m="flash">Flash now</button><button data-m="lights">Room lights</button><button data-m="close">Close card or folder</button><button data-m="mute">Sound</button><button data-m="cls">Class mode</button><button data-m="calm">Scares</button><button id="pvr">Reset timer</button></div>' +
+    '<div class="row"><button data-m="fact">Unseal a fact</button><button data-m="flash">Flash now</button><button data-m="lights">Room lights</button><button data-m="close">Close card or folder</button><button data-m="mute">Sound</button><button data-m="cls">Class mode</button><button data-m="calm">Scares</button><button data-m="panic">Calm everything</button><button id="pvr">Reset timer</button></div>' +
     '<p id="pvs"></p></div>';
   const q = s => document.querySelector(s);
   let cur = 0, t0 = 0, got = 0, lastMove = 0;
@@ -2537,9 +2546,12 @@ const Docket = (() => {
     seats.sort((p, q) => p.a - q.a || p.r - q.r);
     return '<svg class="hemi" viewBox="0 0 400 200" role="img" aria-label="' + yes + ' yes and ' + no + ' no">' + seats.map((s, i) => '<circle class="' + (i < yes ? 'y' : 'n') + '" cx="' + (200 - s.r * Math.cos(s.a)).toFixed(1) + '" cy="' + (194 - s.r * Math.sin(s.a)).toFixed(1) + '" r="' + (i < yes ? 3 : 4.2) + '" style="transition-delay:' + (400 + i * 3) + 'ms"/>').join('') + '</svg>';
   }
-  track.innerHTML = DATA.map(e => {
+  track.innerHTML = DATA.map((e, i) => {
     const seen = new Set(), src = e.src.filter(s => !seen.has(s.u) && seen.add(s.u));
-    return '<article class="dk"><h3 class="st">' + esc(e.d) + '</h3>' + e.t.map(t => '<p class="tw"><span class="rx">' + esc(t) + '</span></p>').join('') +
+    /* Where two entries are two or more years apart, the empty stretch between them is drawn, longer for a longer gap. */
+    const yrs = i ? Number(e.d.slice(-4)) - Number(DATA[i - 1].d.slice(-4)) : 0;
+    const gap = yrs >= 2 ? '<div class="dkgap" style="width:' + Math.min(70 + yrs * 24, 560) + 'px"><span class="tw">' + yrs + ' years later</span></div>' : '';
+    return gap + '<article class="dk"><h3 class="st">' + esc(e.d) + '</h3>' + e.t.map(t => '<p class="tw"><span class="rx">' + esc(t) + '</span></p>').join('') +
       (e.vote ? hemi(e.vote[0], e.vote[1]) + '<p class="hkey tw"><span><i></i>' + e.vote[0] + ' yes</span><span><i class="n"></i>' + e.vote[1] + ' no</span>' + (e.senate ? '<span>Senate: unanimous</span>' : '') + '</p>' : '') +
       '<p class="dksrc tw">' + src.map(s => '<a href="' + esc(s.u) + '" rel="noopener">' + esc(s.s) + '</a>').join('') + '</p></article>';
   }).join('') + '<p class="dkend st">The docket is still open.<small>About ' + (PAGES.withheld * 1e6).toLocaleString('en-US') + ' pages are still withheld.</small><small>The 2025 law gave DOJ 30 days to release the records. That deadline was ' + Math.max(0, Math.floor((Date.now() - Date.UTC(2025, 11, 19)) / 864e5)).toLocaleString('en-US') + ' days ago.</small></p>';
@@ -3016,8 +3028,10 @@ function onScroll(){
   });
 }
 addEventListener('scroll', onScroll, { passive: true });
+/* Keep the screen awake during a visit, where the browser allows it, so a projector does not dim mid-presentation. */
+function stayAwake(){ if (navigator.wakeLock && !document.hidden) navigator.wakeLock.request('screen').catch(() => {}); }
 const ICON = $('link[rel=icon]'), ICON0 = ICON.href, EYE = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23070707'/%3E%3Cpath d='M3 16c4-7 9-9 13-9s9 2 13 9c-4 7-9 9-13 9s-9-2-13-9z' fill='%231d1a17' stroke='%23e8e1d3' stroke-width='1.6'/%3E%3Ccircle cx='16' cy='16' r='5.5' fill='%23e0202b'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23070707'/%3E%3C/svg%3E";
-document.addEventListener('visibilitychange', () => { const away = document.hidden && !MODE.calm; document.title = away ? 'Come back.' : 'Under Seal'; ICON.href = away ? EYE : ICON0; });
+document.addEventListener('visibilitychange', () => { const away = document.hidden && !MODE.calm; document.title = away ? 'Come back.' : 'Under Seal'; ICON.href = away ? EYE : ICON0; if (!document.hidden && Vault.done) stayAwake(); });
 let exitAt = -1e9;
 document.addEventListener('mouseout', e => {
   if (e.relatedTarget || e.clientY > 6 || !Vault.done || MODE.calm) return;
@@ -3071,7 +3085,7 @@ const Vault = (() => {
     calm(); timers.forEach(clearTimeout); cancelAnimationFrame(sp.raf);
     v.classList.add('gone');
     document.body.classList.remove('locked');
-    document.body.classList.add('started'); STATS.t0 = performance.now();
+    document.body.classList.add('started'); STATS.t0 = performance.now(); stayAwake();
     Sound.drone();
     setTimeout(() => { v.hidden = true; }, RM ? 0 : 650);
     $('#rail').hidden = false; $('#ctrl').hidden = false;
@@ -3360,6 +3374,13 @@ const Stage = (() => {
     say(v ? 'Class mode on: larger text. S turns the scares off. P opens presenter view.' : 'Class mode off.');
   }
   function calm(v){ MODE.calm = v; if (v) Voice.stop(); say(v ? 'Scares off.' : 'Scares on.'); }
+  /* K: one key that calms everything at once, for when the room needs it. */
+  function panic(){
+    MODE.calm = true; Voice.stop();
+    if (!Sound.muted) Ctrl.toggleMute();
+    if (!Face.lightsOn) Ctrl.toggleLights();
+    say('Everything calm: sound off, scares off, lights on. S, M and L bring them back.');
+  }
   function present(){
     Sound.init(); Voice.prime();
     pv = window.open(location.pathname + '?presenter', 'underseal-presenter', 'width=600,height=820');
@@ -3386,6 +3407,7 @@ const Stage = (() => {
     else if (m.t === 'cls') cls(!MODE.cls);
     else if (m.t === 'calm') calm(!MODE.calm);
     else if (m.t === 'flash'){ if (room === 'dark') Face.flashNow(); }
+    else if (m.t === 'panic') panic();
     report();
   });
   btn.addEventListener('click', () => cls(!MODE.cls));
@@ -3395,6 +3417,7 @@ const Stage = (() => {
     if (key === 'p') present();
     else if (key === 'c' && Vault.done) cls(!MODE.cls);
     else if (key === 's' && Vault.done) calm(!MODE.calm);
+    else if (key === 'k' && Vault.done) panic();
   });
   setInterval(() => { if (pv && pv.closed){ pv = null; MODE.pv = false; } }, 3000);
   if (/[?&]class\b/.test(location.search)) setTimeout(() => cls(true), 0);
