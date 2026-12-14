@@ -80,7 +80,10 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 .vlabel span{font-weight:400;font-size:13px}
 .frame{--d:min(68vmin,520px,calc((100vh - 300px) / 1.13));--p:0;flex:none;width:var(--d);height:var(--d);margin:calc(var(--d) * .065) 0;border-radius:50%;position:relative;perspective:1600px;background:radial-gradient(circle,#000 60%,#141414 70%);box-shadow:0 0 0 calc(var(--d)*.035) #2c2a27,0 0 0 calc(var(--d)*.05) #121110,0 30px 80px rgba(0,0,0,.8),inset 0 0 40px #000}
 .frame::after{content:"";position:absolute;inset:-6%;border-radius:50%;background:conic-gradient(var(--hot) calc(var(--p) * 1turn),rgba(255,255,255,.05) 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));pointer-events:none}
-.door{position:absolute;inset:3.5%;border-radius:50%;container-type:size;transform-origin:0 50%;transition:transform 1.1s cubic-bezier(.55,.05,.3,1);cursor:grab;touch-action:none;background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.2),transparent 46%),repeating-conic-gradient(rgba(255,255,255,.035) 0 .6deg,rgba(0,0,0,.05) .6deg 1.2deg),radial-gradient(circle,#5b6064 0,#3d4145 58%,#26292c 100%);box-shadow:inset 0 0 0 2cqw #2b2e31,inset 0 0 0 2.6cqw #5f6468,inset 0 -1.5cqw 3cqw rgba(0,0,0,.55),0 0 0 1px #000}
+#veyes{position:absolute;left:24%;top:35%;width:52%;height:auto;opacity:0;transition:opacity .5s ease;pointer-events:none}
+#vault.see #veyes{opacity:1}
+#vault.unbolt:not(.push) .frame{animation:shake .26s linear}
+.door{position:absolute;inset:3.5%;border-radius:50%;container-type:size;transform-origin:0 50%;transition:transform 1.1s cubic-bezier(.55,.05,.3,1);cursor:grab;touch-action:none;background:radial-gradient(circle at var(--hx,32%) var(--hy,26%),rgba(255,255,255,.2),transparent 46%),repeating-conic-gradient(rgba(255,255,255,.035) 0 .6deg,rgba(0,0,0,.05) .6deg 1.2deg),radial-gradient(circle,#5b6064 0,#3d4145 58%,#26292c 100%);box-shadow:inset 0 0 0 2cqw #2b2e31,inset 0 0 0 2.6cqw #5f6468,inset 0 -1.5cqw 3cqw rgba(0,0,0,.55),0 0 0 1px #000}
 .door.grab{cursor:grabbing}
 .door{transform-style:preserve-3d}#vt,.vsub,.dial{backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:translateZ(1px)}
 .door.shudder{animation:shud .45s linear}
@@ -116,6 +119,7 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 <div id="vault" role="dialog" aria-modal="true" aria-labelledby="vt">
   <p class="vlabel st">Pages still withheld: about 2,500,000 <span class="tw">(DOJ, July 2026)</span></p>
   <div class="frame" id="frame">
+    <canvas id="veyes" width="420" height="130" aria-hidden="true"></canvas>
     <div class="door" id="door">
       <div class="rivets" id="rivets"></div>
       <div class="bolts" id="bolts"></div>
@@ -562,8 +566,9 @@ li.open .sstamp{opacity:.92;animation:sst .3s cubic-bezier(.2,1.5,.5,1) .5s back
 .sdr{position:absolute;inset:5%;border-radius:50%;transform-origin:0 50%;transform:rotateY(-104deg);transition:transform 1.6s cubic-bezier(.5,0,.2,1);background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.2),transparent 46%),repeating-conic-gradient(rgba(255,255,255,.035) 0 .6deg,rgba(0,0,0,.05) .6deg 1.2deg),radial-gradient(circle,#5b6064 0,#3d4145 58%,#26292c 100%);box-shadow:inset 0 0 0 3px #2b2e31,inset 0 0 0 5px #5f6468}
 .sdr i{position:absolute;left:50%;top:50%;width:44px;height:6px;margin:-3px -22px;border-radius:3px;background:linear-gradient(#b8bdc1,#4b4f52);box-shadow:0 0 0 2px #1c1e20;transition:transform 1s ease 1.5s}
 .sdr i::after{content:"";position:absolute;inset:0;border-radius:3px;background:inherit;box-shadow:inherit;transform:rotate(90deg)}
-.shut.in .sdr{transform:none}.shut.in .sdr i{transform:rotate(405deg)}
-.shut p{margin:0;font-size:19px;color:#f1ebe0;opacity:0;transition:opacity .9s ease 2s}.shut.in p{opacity:1}
+#deyes{position:absolute;left:14%;top:36%;width:72%;height:auto;pointer-events:none}
+.shut.in .sdr{transform:none;transition-delay:.9s}.shut.in .sdr i{transform:rotate(405deg);transition-delay:2.4s}
+.shut p{margin:0;font-size:19px;color:#f1ebe0;opacity:0;transition:opacity .9s ease 2.9s}.shut.in p{opacity:1}
 .shut b{font-weight:400;color:#ff4a52}
 #again{min-height:44px;padding:8px 18px;border:1px solid #4a4640;border-radius:999px;background:none;color:#c4bcaf;font-size:14px}
 </style>
@@ -607,7 +612,7 @@ li.open .sstamp{opacity:.92;animation:sst .3s cubic-bezier(.2,1.5,.5,1) .5s back
     <button id="rsave" type="button">Save as an image</button>
   </div>
   <div class="shut" id="shut">
-    <div class="sfr" aria-hidden="true"><div class="sdr"><i></i></div></div>
+    <div class="sfr" aria-hidden="true"><canvas id="deyes" width="300" height="90"></canvas><div class="sdr"><i></i></div></div>
     <p class="tw"><b id="shutn"></b> pages are still inside.</p>
     <button id="again" class="tw" type="button">Start over</button>
   </div>
@@ -819,6 +824,47 @@ function vnoise(x){ const i = Math.floor(x), f = x - i, u = f * f * (3 - 2 * f),
 const STATS = { stamps: 0, t0: 0 }, MODE = { cls: false, calm: false, pv: false }, HOOK = { unseal(){} };
 /* Phones that allow it buzz on the heavy moments. iPhones do not support this. */
 const haptic = p => { if (!FINE && navigator.vibrate && !Sound.muted) try { navigator.vibrate(p); } catch (e){} };
+/* One realistic eye, painted at the origin of the context p. EW by EH is the opening, gx and gy (-1 to 1) are where it looks,
+   and lit (0 to 1) is how much light is on it. The Dark Room's own eyes are drawn by Face.drawEye, which adds the socket parallax. */
+function paintEye(p, k, EW, EH, gx, gy, t, lit){
+  const ir = EH * 0.6, ix = gx * EW * 0.2, iy = gy * EH * 0.16, pr = ir * (0.5 - 0.24 * lit) * (1 + 0.04 * Math.sin(t / 240)), b = 0.3 + 0.7 * lit;
+  p.save(); p.rotate(k ? -0.13 : 0.13);
+  p.beginPath(); p.moveTo(-EW / 2, EH * 0.06); p.quadraticCurveTo(-EW * 0.05, -EH * 0.9, EW / 2, -EH * 0.02); p.quadraticCurveTo(EW * 0.05, EH * 0.88, -EW / 2, EH * 0.06); p.closePath(); p.clip();
+  const sc = p.createRadialGradient(ix * 0.5, iy * 0.5, EH * 0.2, 0, 0, EW * 0.62);
+  sc.addColorStop(0, 'rgb(' + (215 * b | 0) + ',' + (200 * b | 0) + ',' + (190 * b | 0) + ')'); sc.addColorStop(0.6, 'rgb(' + (150 * b | 0) + ',' + (95 * b | 0) + ',' + (88 * b | 0) + ')'); sc.addColorStop(1, 'rgb(' + (60 * b | 0) + ',' + (14 * b | 0) + ',' + (14 * b | 0) + ')');
+  p.fillStyle = sc; p.fillRect(-EW, -EH, EW * 2, EH * 2);
+  const ig = p.createRadialGradient(ix, iy, pr * 0.6, ix, iy, ir);
+  ig.addColorStop(0, '#ff6a4a'); ig.addColorStop(0.35, '#e0202b'); ig.addColorStop(0.8, '#8c0a12'); ig.addColorStop(0.93, '#2a0306'); ig.addColorStop(1, '#0a0102');
+  p.fillStyle = ig; p.beginPath(); p.arc(ix, iy, ir, 0, 6.283); p.fill();
+  if (EH > 30){
+    p.lineWidth = Math.max(0.4, ir * 0.03);
+    for (let i = 0; i < 40; i++){
+      const a = i / 40 * 6.283 + (i % 3) * 0.05, r1 = ir * (0.78 + 0.16 * ((i * 7) % 5) / 4);
+      p.strokeStyle = i % 2 ? 'rgba(255,170,130,.22)' : 'rgba(60,0,4,.3)';
+      p.beginPath(); p.moveTo(ix + Math.cos(a) * pr * 1.05, iy + Math.sin(a) * pr * 1.05); p.lineTo(ix + Math.cos(a) * r1, iy + Math.sin(a) * r1); p.stroke();
+    }
+  }
+  const pg = p.createRadialGradient(ix, iy, pr * 0.7, ix, iy, pr * 1.08);
+  pg.addColorStop(0, '#000'); pg.addColorStop(1, 'rgba(0,0,0,0)');
+  p.fillStyle = pg; p.beginPath(); p.arc(ix, iy, pr * 1.08, 0, 6.283); p.fill();
+  p.fillStyle = 'rgba(255,255,255,' + (0.55 + 0.4 * lit).toFixed(2) + ')'; p.beginPath(); p.ellipse(ix + gx * ir * 0.3 - ir * 0.12, iy + gy * ir * 0.26 - ir * 0.22, ir * 0.17, ir * 0.11, -0.5, 0, 6.283); p.fill();
+  const sh = p.createRadialGradient(0, EH * 0.1, EH * 0.3, 0, 0, EW * 0.56);
+  sh.addColorStop(0, 'rgba(0,0,0,0)'); sh.addColorStop(0.5, 'rgba(0,0,0,.3)'); sh.addColorStop(1, 'rgba(0,0,0,.96)');
+  p.fillStyle = sh; p.fillRect(-EW, -EH, EW * 2, EH * 2);
+  const ls = p.createLinearGradient(0, -EH * 0.6, 0, EH * 0.2);
+  ls.addColorStop(0, 'rgba(0,0,0,.95)'); ls.addColorStop(0.5, 'rgba(0,0,0,.45)'); ls.addColorStop(1, 'rgba(0,0,0,0)');
+  p.fillStyle = ls; p.fillRect(-EW, -EH, EW * 2, EH * 2);
+  p.restore();
+}
+/* Paint a pair of eyes on a small canvas (cw by ch pixels), looking at the screen point (mx, my). */
+function paintPair(cv, p, cw, ch, mx, my, t, lit){
+  const r = cv.getBoundingClientRect();
+  p.clearRect(0, 0, cw, ch);
+  [0.25, 0.75].forEach((fx, k) => {
+    const dx = mx - (r.left + r.width * fx), dy = my - (r.top + r.height / 2), d = Math.hypot(dx, dy) || 1, a = Math.min(1, d / 300);
+    p.save(); p.translate(cw * fx, ch / 2); paintEye(p, k, cw * 0.36, ch * 0.64, dx / d * a, dy / d * a, t, lit); p.restore();
+  });
+}
 const showNext = () => { $('#next1').hidden = false; Tilt.hideOffer(); };
 
 /* ---------- Memory: the facts you unsealed stay unsealed on your next visit. Kept only in this browser; add ?fresh to the address to ignore it. ---------- */
@@ -2210,14 +2256,11 @@ const Portrait = (() => {
     if (!base) return;
     p.setTransform(1, 0, 0, 1, 0, 0); p.drawImage(base, 0, 0);
     p.setTransform(dpr, 0, 0, dpr, 0, 0);
-    if (t < blinkUntil) return;
-    for (const e of eyes){
-      const x = e.x + look.x * s * 0.6, y = e.y + look.y * s * 0.45, r = s * 1.15;
-      p.fillStyle = '#050505'; p.beginPath(); p.ellipse(e.x, e.y, s * 1.1, s * 0.75, 0, 0, 6.283); p.fill();
-      const gg = p.createRadialGradient(x, y, 0, x, y, r);
-      gg.addColorStop(0, 'rgba(255,225,215,1)'); gg.addColorStop(0.22, 'rgba(255,60,50,.95)'); gg.addColorStop(1, 'rgba(255,0,0,0)');
-      p.fillStyle = gg; p.beginPath(); p.arc(x, y, r, 0, 6.283); p.fill();
-    }
+    eyes.forEach((e, k) => {
+      p.fillStyle = '#060403'; p.beginPath(); p.ellipse(e.x, e.y, s * 2.5, s * 1.55, 0, 0, 6.283); p.fill();
+      if (t < blinkUntil) return;
+      p.save(); p.translate(e.x, e.y); paintEye(p, k, s * 4.2, s * 2.4, look.x, look.y, t, 0.85); p.restore();
+    });
   }
   function loop(t){
     raf = 0;
@@ -3009,6 +3052,17 @@ const Vault = (() => {
     glT = setTimeout(glitchTitle, 2500);
   }
   const at = (ms, fn) => timers.push(setTimeout(fn, ms));
+  /* As the door swings open, the eyes are already there in the dark, looking at you. Then the camera goes straight into them. */
+  const ve = $('#veyes'), vp = ve.getContext('2d');
+  let vraf = 0, vmx = innerWidth / 2, vmy = innerHeight / 2;
+  const veLoop = t => { vraf = 0; if (v.hidden) return; paintPair(ve, vp, 420, 130, vmx, vmy, t, 0.25); vraf = requestAnimationFrame(veLoop); };
+  function see(){ if (RM) return; v.classList.add('see'); Sound.heart(1); if (!vraf) vraf = requestAnimationFrame(veLoop); }
+  v.addEventListener('pointermove', e => {
+    vmx = e.clientX; vmy = e.clientY;
+    const r = door.getBoundingClientRect();
+    door.style.setProperty('--hx', clamp((e.clientX - r.left) / r.width * 100, 5, 95).toFixed(1) + '%');
+    door.style.setProperty('--hy', clamp((e.clientY - r.top) / r.height * 100, 5, 95).toFixed(1) + '%');
+  }, { passive: true });
   function calm(){ clearInterval(idleT); clearTimeout(shT); clearTimeout(glT); door.classList.remove('shudder'); vt.innerHTML = 'Under<br>Seal'; }
   function showStage(i){ const st = steps[i]; year.textContent = st[0]; cap.textContent = st[0] + '. ' + st[1]; Sound.clack(); }
   function finish(){
@@ -3033,6 +3087,7 @@ const Vault = (() => {
     frame.style.setProperty('--p', 1);
     at(150, () => { v.classList.add('unbolt'); Sound.thunk(); });
     at(600, () => { door.classList.add('open'); Sound.creak(); });
+    at(880, see);
     at(1150, push);
     at(2050, finish);
   }
@@ -3047,6 +3102,7 @@ const Vault = (() => {
     steps.forEach((st, i) => at(300 + i * 450, () => { showStage(i); dial.style.transform = 'rotate(' + (sp.ang * 1.6 + (i + 1) * 97) + 'deg)'; frame.style.setProperty('--p', (i + 1) / 4); }));
     at(2050, () => { v.classList.add('unbolt'); Sound.thunk(); haptic(70); });
     at(2500, () => { wheel.style.transform = 'rotate(' + (sp.ang + 540) + 'deg)'; door.classList.add('open'); Sound.creak(); });
+    at(2780, see);
     at(3050, push);
     at(3950, finish);
   }
@@ -3219,7 +3275,14 @@ addEventListener('keydown', e => {
   new IntersectionObserver((es, o) => es.forEach(e => {
     if (!e.isIntersecting || !Vault.done) return;
     o.disconnect(); el.classList.add('in');
-    if (!RM){ setTimeout(() => Sound.creak(), 100); setTimeout(() => Sound.thunk(), 1550); }
+    if (!RM){
+      setTimeout(() => Sound.creak(), 1000); setTimeout(() => Sound.thunk(), 2450);
+      const dc = $('#deyes'), dp = dc.getContext('2d'), until = performance.now() + 2700;
+      let mx = innerWidth / 2, my = innerHeight / 2;
+      addEventListener('pointermove', ev => { mx = ev.clientX; my = ev.clientY; }, { passive: true });
+      const loop = t => { if (t > until){ dp.clearRect(0, 0, 300, 90); return; } paintPair(dc, dp, 300, 90, mx, my, t, 0.3); requestAnimationFrame(loop); };
+      requestAnimationFrame(loop);
+    }
   }), { threshold: 0.6 }).observe(el);
   $('#again').addEventListener('click', () => { Mem.reset(); try { history.scrollRestoration = 'manual'; } catch (e){} scrollTo(0, 0); location.reload(); });
 })();
@@ -3252,31 +3315,10 @@ addEventListener('keydown', e => {
   document.body.appendChild(w);
   let mx = innerWidth / 2, my = innerHeight / 2, until = 0, raf = 0;
   addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; }, { passive: true });
-  function eye(cx, k, r, t){
-    const EW = 104, EH = 58, dx = mx - (r.left + cx / 2), dy = my - (r.top + 22), d = Math.hypot(dx, dy) || 1, a = Math.min(1, d / 320), ix = dx / d * a * 18, iy = dy / d * a * 8, ir = 30, pr = 10 + 1.5 * Math.sin(t / 300);
-    p.save(); p.translate(cx, 45); p.rotate(k ? -0.13 : 0.13);
-    p.beginPath(); p.moveTo(-EW / 2, 4); p.quadraticCurveTo(-5, -EH * 0.9, EW / 2, -1); p.quadraticCurveTo(5, EH * 0.88, -EW / 2, 4); p.closePath(); p.clip();
-    const sc = p.createRadialGradient(ix * 0.5, iy * 0.5, 10, 0, 0, EW * 0.6);
-    sc.addColorStop(0, '#7d7068'); sc.addColorStop(0.6, '#4a2a27'); sc.addColorStop(1, '#190606');
-    p.fillStyle = sc; p.fillRect(-EW, -EH, EW * 2, EH * 2);
-    const ig = p.createRadialGradient(ix, iy, pr * 0.6, ix, iy, ir);
-    ig.addColorStop(0, '#ff6a4a'); ig.addColorStop(0.35, '#e0202b'); ig.addColorStop(0.8, '#8c0a12'); ig.addColorStop(1, '#0a0102');
-    p.fillStyle = ig; p.beginPath(); p.arc(ix, iy, ir, 0, 6.283); p.fill();
-    p.fillStyle = '#000'; p.beginPath(); p.arc(ix, iy, pr, 0, 6.283); p.fill();
-    p.fillStyle = 'rgba(255,255,255,.8)'; p.beginPath(); p.ellipse(ix - 8, iy - 9, 5, 3.2, -0.5, 0, 6.283); p.fill();
-    const sh = p.createRadialGradient(0, 6, 14, 0, 0, EW * 0.56);
-    sh.addColorStop(0, 'rgba(0,0,0,0)'); sh.addColorStop(0.5, 'rgba(0,0,0,.3)'); sh.addColorStop(1, 'rgba(0,0,0,.96)');
-    p.fillStyle = sh; p.fillRect(-EW, -EH, EW * 2, EH * 2);
-    const ls = p.createLinearGradient(0, -EH * 0.6, 0, EH * 0.2);
-    ls.addColorStop(0, 'rgba(0,0,0,.95)'); ls.addColorStop(0.5, 'rgba(0,0,0,.45)'); ls.addColorStop(1, 'rgba(0,0,0,0)');
-    p.fillStyle = ls; p.fillRect(-EW, -EH, EW * 2, EH * 2);
-    p.restore();
-  }
   function frame(t){
     raf = 0; p.clearRect(0, 0, 300, 90);
     if (t > until) return;
-    const r = w.getBoundingClientRect();
-    eye(78, 0, r, t); eye(222, 1, r, t);
+    paintPair(w, p, 300, 90, mx, my, t, 0.3);
     raf = requestAnimationFrame(frame);
   }
   const tick = () => {
