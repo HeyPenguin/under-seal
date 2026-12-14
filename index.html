@@ -513,6 +513,13 @@ li.open .sstamp{opacity:.92;animation:sst .3s cubic-bezier(.2,1.5,.5,1) .5s back
 #srclist b{color:#f1ebe0}
 .more{margin:0;padding-left:20px;font-size:15px;line-height:1.5;color:#c4bcaf}
 .credit{max-width:1240px;margin:40px auto 0;font-size:14px;color:#958d80}
+.rcpt{--s:7px;max-width:400px;margin:60px auto 0;padding:22px 24px 34px;background:var(--paper);color:var(--ink);font:16px/1.5 "Special Elite","Courier New",monospace;-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/calc(2*var(--s)) 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/calc(2*var(--s)) 100%}
+#sources .rcpt h2{margin:0 0 2px;font:700 26px/1.1 "Stardos Stencil","Arial Black",sans-serif;color:var(--red)}
+.rcpt .rd8{margin:0 0 14px;font-size:14px;color:#5b544a}
+.rr{display:flex;justify-content:space-between;gap:14px;padding:5px 0;border-bottom:1px dotted #a79d8b}
+.rr span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.rr.hotr span:last-child{color:var(--red)}
+#rsave{display:block;min-height:44px;margin:18px auto 0;padding:8px 18px;border:1px solid var(--ink);border-radius:999px;background:none;color:var(--ink);font:inherit;font-size:15px}
 .shut{display:grid;justify-items:center;gap:18px;max-width:1240px;margin:64px auto 0;text-align:center}
 .sfr{position:relative;width:150px;height:150px;border-radius:50%;perspective:900px;background:radial-gradient(circle,#000 62%,#1a1816 72%);box-shadow:0 0 0 6px #2c2a27,0 0 0 9px #0c0b0a}
 .sdr{position:absolute;inset:5%;border-radius:50%;transform-origin:0 50%;transform:rotateY(-104deg);transition:transform 1.6s cubic-bezier(.5,0,.2,1);background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.2),transparent 46%),repeating-conic-gradient(rgba(255,255,255,.035) 0 .6deg,rgba(0,0,0,.05) .6deg 1.2deg),radial-gradient(circle,#5b6064 0,#3d4145 58%,#26292c 100%);box-shadow:inset 0 0 0 3px #2b2e31,inset 0 0 0 5px #5f6468}
@@ -556,6 +563,12 @@ li.open .sstamp{opacity:.92;animation:sst .3s cubic-bezier(.2,1.5,.5,1) .5s back
     </div>
   </div>
   <p class="credit">Made by Tommy for the Honors Issues Project. Facts current as of December 13, 2026.</p>
+  <div class="rcpt" id="rcpt" aria-labelledby="rct">
+    <h2 id="rct">Your visit</h2>
+    <p class="rd8" id="rdate"></p>
+    <div id="rrows"></div>
+    <button id="rsave" type="button">Save as an image</button>
+  </div>
   <div class="shut" id="shut">
     <div class="sfr" aria-hidden="true"><div class="sdr"><i></i></div></div>
     <p class="tw"><b id="shutn"></b> pages are still inside.</p>
@@ -678,6 +691,7 @@ function shuffle(a, r){ for (let i = a.length - 1; i > 0; i--){ const j = Math.f
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const mmss = ms => { const s = Math.floor(ms / 1000); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
 function vnoise(x){ const i = Math.floor(x), f = x - i, u = f * f * (3 - 2 * f), h = n => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); }; return h(i) * (1 - u) + h(i + 1) * u; }
+const STATS = { stamps: 0, t0: 0 };
 const showNext = () => { $('#next1').hidden = false; Tilt.hideOffer(); };
 
 /* ---------- Memory: the facts you unsealed stay unsealed on your next visit. Kept only in this browser; add ?fresh to the address to ignore it. ---------- */
@@ -961,7 +975,7 @@ const Stamp = (() => {
     cap.style.left = cx + 'px'; cap.style.top = cy + 'px';
     st.hidden = false; cap.hidden = false;
     st.classList.remove('in'); void st.offsetWidth; st.classList.add('in');
-    Sound.buzz(); Sound.stamp();
+    Sound.buzz(); Sound.stamp(); STATS.stamps++;
     tm = setTimeout(() => { st.hidden = true; cap.hidden = true; }, 2600);
   }
   return { show };
@@ -2173,6 +2187,7 @@ const Marker = (() => {
     $('#mkbig').textContent = 'You withheld ' + QUOTA + ' of ' + PICK.length + ' lines: about ' + Math.round(QUOTA / PICK.length * 100) + '%.';
     $('#mksub').textContent = 'That is the share of the Epstein files DOJ still withholds: about ' + (PAGES.withheld * 1e6).toLocaleString('en-US') + ' pages, per its July 2, 2026 court filing.';
     res.hidden = false; $('#mkskip').hidden = true;
+    Skim.hold(1500); res.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'nearest' });
   }
   function set(b, on){
     if ((b.getAttribute('aria-pressed') === 'true') === on) return;
@@ -2627,7 +2642,7 @@ const Vault = (() => {
     calm(); timers.forEach(clearTimeout); cancelAnimationFrame(sp.raf);
     v.classList.add('gone');
     document.body.classList.remove('locked');
-    document.body.classList.add('started');
+    document.body.classList.add('started'); STATS.t0 = performance.now();
     Sound.drone();
     setTimeout(() => { v.hidden = true; }, RM ? 0 : 650);
     $('#rail').hidden = false; $('#ctrl').hidden = false;
@@ -2772,6 +2787,40 @@ addEventListener('keydown', e => {
     o.disconnect(); el.classList.add('in');
     if (!RM && Vault.done) [300, 520, 740].forEach(ms => setTimeout(() => Sound.clunk(), ms));
   }), { threshold: 0.2 }).observe(el);
+})();
+
+/* ---------- Your visit: a typed receipt of what this visitor unsealed ---------- */
+(() => {
+  const el = $('#rcpt'), box = $('#rrows');
+  let iv = 0;
+  $('#rdate').textContent = 'Under Seal, ' + new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+  function rows(){
+    const r = [['Facts unsealed', $('#cnt').textContent + ' of 24'], ['Withheld bars stamped', String(STATS.stamps)], ['Case folders opened', $$('.folder.done').length + ' of 6'], ['Docket entries filed', $$('.dk.in').length + ' of ' + $$('.dk').length]];
+    if ($('.so.envs')) r.push(['Solutions unsealed', $$('.so li.open').length + ' of ' + $$('.so li').length]);
+    r.push(['Time inside', STATS.t0 ? mmss(performance.now() - STATS.t0) : '0:00'], ['Pages still withheld', 'about ' + (PAGES.withheld * 1e6).toLocaleString('en-US')]);
+    return r;
+  }
+  const render = () => { box.innerHTML = rows().map((r, i, a) => '<div class="rr' + (i === a.length - 1 ? ' hotr' : '') + '"><span>' + esc(r[0]) + '</span><span>' + esc(r[1]) + '</span></div>').join(''); };
+  render();
+  new IntersectionObserver(es => es.forEach(e => { clearInterval(iv); if (e.isIntersecting){ render(); iv = setInterval(render, 1000); } })).observe(el);
+  $('#rsave').addEventListener('click', () => {
+    const R = rows(), W = 800, H = 250 + R.length * 62, c = document.createElement('canvas');
+    c.width = W; c.height = H;
+    const p = c.getContext('2d');
+    p.fillStyle = '#e8e1d3'; p.fillRect(0, 0, W, H);
+    p.textBaseline = 'alphabetic';
+    p.fillStyle = '#b3121b'; p.font = '700 60px "Stardos Stencil","Arial Black",sans-serif'; p.fillText('Under Seal', 50, 96);
+    p.fillStyle = '#5b544a'; p.font = '26px "Special Elite","Courier New",monospace'; p.fillText('Your visit, ' + $('#rdate').textContent.replace('Under Seal, ', ''), 50, 140);
+    R.forEach((r, i) => {
+      const y = 214 + i * 62;
+      p.fillStyle = i === R.length - 1 ? '#b3121b' : '#1d1a17'; p.font = '30px "Special Elite","Courier New",monospace';
+      p.textAlign = 'left'; p.fillText(r[0], 50, y); p.textAlign = 'right'; p.fillText(r[1], W - 50, y);
+      p.fillStyle = '#a79d8b'; p.fillRect(50, y + 16, W - 100, 2);
+    });
+    p.textAlign = 'left'; p.fillStyle = '#5b544a'; p.font = '22px "Special Elite","Courier New",monospace'; p.fillText('heypenguin.github.io/under-seal', 50, H - 36);
+    const a = document.createElement('a');
+    a.download = 'under-seal-visit.png'; a.href = c.toDataURL('image/png'); a.click();
+  });
 })();
 
 /* ---------- The last thing on the page: the door swings shut on what is still inside ---------- */
