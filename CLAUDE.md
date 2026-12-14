@@ -22,6 +22,8 @@ Tommy's Honors Issues Project final: an interactive statistics website about the
    - The face is a 3D relief. `depthAt` is its height map (dome, brow, eye sockets, nose, cheekbones, lips, chin), every bar sits at its depth, and `off3` turns the head in perspective toward the light. `drawBlocks` paints shadows, side faces and tops from far to near. It flattens for the intro and the burn (`fz`), and reduced motion keeps it flat.
    - The eyes (`drawEye`) are drawn realistically on purpose, against the pixel face: bloodshot whites, red irises, pupils that tighten under the flashlight. They follow the light and glow in the dark. The bars over each eye are left out (`inEye`) so the relief has real sockets, and `eyesFace` paints the eyeballs set back inside them, before the nearer blocks.
    - Tears well up under an eye, run down the relief and drip off the jaw (`spawnTear`, `stepTear`, `bead`).
+   - The blackout (`startSeq`, in `frame`): the flashlight dies, then the room lights flash three times about two seconds apart, with the face eyes-shut, then closer, then filling the screen. Class mode gives one flash, "scares off" gives none, and with a presenter window open it only fires from the "Flash now" button. Flash safety rule for this site: never more than three flashes in a second, and never a flash to or from red (WCAG 2.3.1).
+   - It escalates with the unsealed count (`stage` in `haunt`): breathing from 6 facts, a faster head and creep from 12, more speech from 18. Holding the beam on the eyes for about 2.6 seconds makes it lunge and cuts the light for a second. The drone drops out before each of these (`Sound.hush`).
    - The face behaves like it is alive:
      - It turns its head toward your light.
      - It creeps closer while you look away.
@@ -31,6 +33,7 @@ Tommy's Honors Issues Project final: an interactive statistics website about the
      - Glowing eyes, a heartbeat, a scan beam, live redactions and whispers in a low synthetic voice (the mouth moves when it talks).
    - If the mouse heads for the browser tabs, the eyes flare and it says "Leaving already?".
    - Scrolling down sets the page on fire from the bottom (flames, sparks, heat haze), and ash drifts down onto the next room.
+   - **The reading room** follows the Dark Room: a lit, silent room where nothing moves. It lists the facts unsealed so far in plain text with their sources (the rest as black bars) and explains how the site's numbers are counted. The red eyes never open here.
 3. **The Evidence Wall.** Six case folders hang from the Exhibit A portrait on red strings with rope physics. You can drag and throw the folders, and clicking one opens a panel with facts, a chart and extra sources. Exhibit A's red eyes follow you.
    - **The Docket** comes next: a pinned timeline that scrolls sideways through 16 dated entries from 1985 to December 2026. Each card is filed as it arrives, a split-flap board shows its date, and the two House votes are seated one dot per vote. Every sentence restates a fact from `FACTS`, `EXTRA` or the government table. Under 900px wide, or with reduced motion, it is a plain vertical list.
    - **Your turn** follows the Docket: a page of 12 of the site's facts and a marker. The visitor blacks out 5 lines (about 42%, the withheld share), the page is stamped Withheld, and "Lift the bars" restores it. It can be skipped.

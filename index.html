@@ -182,7 +182,43 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
   <p id="stamp" class="stamp st" hidden>Withheld</p>
   <p id="stampcap" class="stampcap tw" hidden>About 2.5 million pages are still withheld (DOJ court filing, July 2, 2026).</p>
   <button id="tiltcta" class="next tw" type="button" hidden>Tilt your phone to search</button>
-  <button id="next1" class="next tw" type="button" data-go="wall" hidden>Follow the strings</button>
+  <button id="next1" class="next tw" type="button" data-go="reading" hidden>Leave the dark</button>
+</section>
+
+<style>
+#reading{position:relative;padding:clamp(110px,16vh,170px) max(4vw,16px) clamp(120px,18vh,190px);background:var(--day);color:var(--ink)}
+#reading::before,#reading::after{content:"";position:absolute;left:0;right:0;height:90px;pointer-events:none}
+#reading::before{top:0;background:linear-gradient(#0d0906,rgba(13,9,6,0))}
+#reading::after{bottom:0;background:linear-gradient(rgba(51,37,26,0),#33251a)}
+.rdin{max-width:780px;margin:0 auto}
+#reading h2{font-size:clamp(30px,4vw,44px);font-weight:600}
+.rdlead{margin:12px 0 30px;font-size:clamp(19px,2.2vw,23px);color:#5c554b}
+#rdlist{margin:14px 0 18px;padding-left:30px;font-size:17px;line-height:1.5}
+#rdlist li{margin-bottom:9px}
+#rdlist a{font-size:15px;color:#5b544a}
+.rbar{display:inline-block;height:.85em;background:var(--ink);vertical-align:-1px}
+#rdleft{color:#5c554b}
+.how{margin:28px 0;padding:14px 18px;border:1px solid #d6cfc2;border-radius:4px;background:#fff}
+.how summary{font-weight:600;cursor:pointer}
+.how p{margin:10px 0 0;font-size:16px;line-height:1.5}
+.rdgo{display:inline-flex;align-items:center;min-height:48px;padding:12px 24px;border:0;border-radius:999px;background:var(--ink);color:var(--day);font-size:16px}
+</style>
+<section id="reading" aria-labelledby="rdt">
+  <div class="rdin">
+    <h2 id="rdt">The reading room</h2>
+    <p class="rdlead">The lights are on in here, and it is quiet. Nothing in this room moves.</p>
+    <p>What you unsealed in the dark, in plain text. Each line links to its source.</p>
+    <ol id="rdlist"></ol>
+    <p id="rdleft"></p>
+    <details class="how">
+      <summary>How the numbers on this site are counted</summary>
+      <p><b>Pages.</b> DOJ&rsquo;s July 2, 2026 court filing gives about 3.5 million pages released and about 2.5 million withheld. This site adds the two to get about 6 million, and 2.5 of 6 is about 42%.</p>
+      <p><b>What the 42% measures.</b> It is a share of pages. The black bars on the face, the black sheets in the pile and the lines you black out in &ldquo;Your turn&rdquo; are illustrations of that share. They are not a count of words or lines.</p>
+      <p><b>Victims.</b> &ldquo;More than 1,000&rdquo; comes from a 2025 DOJ and FBI review, as reported by CBS News. The site shows 1,000 lights for it.</p>
+      <p><b>Everything else.</b> Every number links to where it came from, and the full list is at the bottom of the page.</p>
+    </details>
+    <button class="rdgo tw" type="button" data-go="wall">Follow the strings</button>
+  </div>
 </section>
 
 <style>
@@ -309,6 +345,7 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 .dkend{flex:none;width:min(420px,80vw);margin:0;font-size:clamp(30px,3.6vw,48px);line-height:1.05;color:#f1eadd}
 .dkend small{display:block;margin-top:12px;font:400 16px/1.4 "Special Elite","Courier New",monospace;color:#d0c7b7}
 .dkhint{position:absolute;left:max(4vw,16px);bottom:18px;margin:0;font-size:14px;color:#9b9386}
+.dkskip{min-height:36px;margin-left:10px;padding:4px 12px;border:1px solid #5a554c;border-radius:999px;background:none;color:#d0c7b7;font:inherit}
 #dkbar{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--hot);transform:scaleX(0);transform-origin:0 50%}
 #docket.flat .dkpin{position:static;height:auto;min-height:0;overflow:visible;padding-bottom:56px}
 #docket.flat #dktrack{flex-direction:column;align-items:center;gap:26px;width:auto;padding:34px 16px 0}
@@ -325,7 +362,7 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
     </div>
     <p id="dkyear" class="st" aria-hidden="true"></p>
     <div id="dktrack"></div>
-    <p class="dkhint tw">Scroll to file the next entry.</p>
+    <p class="dkhint tw">Scroll to file the next entry. <button type="button" class="dkskip" data-go="marker">Skip the Docket</button></p>
     <div id="dkbar" aria-hidden="true"></div>
   </div>
 </section>
@@ -592,7 +629,7 @@ body.day #rail button::before{border-color:#6b6359}
 .micro{display:block;margin-top:7px;overflow:hidden;font-size:5px;line-height:1.2;white-space:nowrap;color:#5b4320;opacity:.85}
 #lens{position:fixed;left:0;top:0;z-index:46;display:grid;place-items:center;width:200px;height:200px;padding:28px;border-radius:50%;text-align:center;font-size:14px;line-height:1.3;color:var(--ink);background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.96),rgba(232,225,211,.97) 60%);box-shadow:0 0 0 5px #2b2e31,0 0 0 7px #7b8084,0 14px 30px rgba(0,0,0,.6);pointer-events:none}
 .lband{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='32'%3E%3Cpath d='M14 2c5 8 10 12 10 19a10 10 0 0 1-20 0C4 14 9 10 14 2z' fill='%23ffb04a' stroke='%23fff3d6' stroke-width='1.5'/%3E%3Cpath d='M14 14c2 4 5 6 5 9a5 5 0 0 1-10 0c0-3 3-5 5-9z' fill='%23fff3d6'/%3E%3C/svg%3E") 14 26,crosshair}
-#watch{position:fixed;z-index:29;display:flex;gap:13px;opacity:0;transition:opacity 1.4s;pointer-events:none}
+#watch{position:fixed;z-index:29;width:150px;height:45px;opacity:0;transition:opacity 1.4s;pointer-events:none}
 #watch.on{opacity:.85}
 #watch i{width:7px;height:7px;border-radius:50%;background:#ff3640;box-shadow:0 0 10px 3px rgba(255,30,40,.7)}
 .lcap{background:radial-gradient(ellipse 70% 130% at 50% -30%,rgba(255,190,110,.34),transparent 70%)}
@@ -617,6 +654,7 @@ body.cls #status,body.cls #intro{font-size:20px}body.cls .whisper{font-size:19px
 </style>
 <nav id="rail" aria-label="Rooms" hidden>
   <button type="button" data-go="dark"><span class="tw">The Dark Room</span></button>
+  <button type="button" data-go="reading"><span class="tw">The Reading Room</span></button>
   <button type="button" data-go="wall"><span class="tw">The Evidence Wall</span></button>
   <button type="button" data-go="docket"><span class="tw">The Docket</span></button>
   <button type="button" data-go="marker"><span class="tw">Your turn</span></button>
@@ -638,7 +676,8 @@ if (/[?&]presenter\b/.test(location.search)){
   document.title = 'Under Seal: presenter';
   const ROOMS = [
     ['vault', 'The Vault', ['Content note: the site discusses the sexual abuse of minors. No graphic detail, and every number is sourced.', 'The dial years: 2005 police are called, 2008 the deal is sealed, 2019 he is arrested, 2025 the files are ordered out.', 'About 6,000,000 pages on file. About 2,500,000 still withheld (DOJ, July 2026).']],
-    ['dark', 'The Dark Room', ['The face is built from redaction bars. Black bars are withheld pages: about 42%.', 'Red-edged bars open the 24 facts. Each fact unsealed burns bars off the face.', 'Key numbers: more than 1,000 victims (DOJ and FBI, 2025). Some as young as 14. An 18-month sentence, 13 months served.']],
+    ['dark', 'The Dark Room', ['The face is built from redaction bars. Black bars are withheld pages: about 42%.', 'Red-edged bars open the 24 facts. Each fact unsealed burns bars off the face.', 'Key numbers: more than 1,000 victims (DOJ and FBI, 2025). Some as young as 14. An 18-month sentence, 13 months served.', 'Flash now starts the blackout: three flashes, or one in class mode. With this window open it never fires on its own.']],
+    ['reading', 'The Reading Room', ['A quiet, lit pause. Give the class a moment here.', 'The facts unsealed so far are listed in plain text, each with its source. The rest show as black bars.', 'Open "How the numbers on this site are counted": 2.5 of about 6 million pages is about 42%.']],
     ['wall', 'The Evidence Wall', ['Six folders: Survivors, The 2008 Deal, The Money, The Jail, The Files, Accountability.', 'The Money: banks paid survivors more than his estate did.', 'The 2008 Deal: out of jail 12 hours a day, six days a week.']],
     ['docket', 'The Docket', ['16 entries in order, 1985 to December 2026.', '2008: the sealed deal. 2019: a judge rules it broke the Crime Victims\' Rights Act.', 'Nov 18 2025: the House votes 427 to 1. Dec 1 2026: 419 to 4, and the Senate is unanimous.']],
     ['marker', 'Your turn', ['Ask someone to pick 5 of the 12 lines to black out.', '5 of 12 is about 42%: the share of the files DOJ still withholds.']],
@@ -650,7 +689,7 @@ if (/[?&]presenter\b/.test(location.search)){
   document.body.innerHTML = '<style>body{margin:0;overflow:auto;background:#0c0b09;color:#ebe6dc;font:18px/1.5 "Source Serif 4",Georgia,serif}#pv{max-width:640px;margin:0 auto;padding:20px}#pv h1{margin:0;font:700 34px/1.1 "Stardos Stencil","Arial Black",sans-serif;color:#f1eadd}#pvk{margin:0 0 4px;font:14px "Special Elite",monospace;color:#9b9386}#pvt{font:700 44px/1 "Special Elite",monospace;color:#ff5a62;font-variant-numeric:tabular-nums}#pvn{margin:16px 0;padding:0 0 0 22px;font-size:21px;line-height:1.45}#pvn li{margin-bottom:10px}#pv .row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}#pv button{min-height:48px;padding:10px 16px;border:1px solid #4a4640;border-radius:10px;background:#1b1916;color:#efe8dc;font:16px "Special Elite",monospace;cursor:pointer}#pv button.big{flex:1;min-width:140px;font-size:20px;border-color:#e0202b}#pv button:disabled{opacity:.4}#pvs{font:14px "Special Elite",monospace;color:#9b9386}#pvnx{color:#d0c7b7}.top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px}</style>' +
     '<div id="pv"><div class="top"><div><p id="pvk"></p><h1 id="pvh"></h1></div><div id="pvt">0:00</div></div><ol id="pvn"></ol><p id="pvnx"></p>' +
     '<div class="row"><button id="pvp">&larr; Back</button><button id="pvx" class="big">Next &rarr;</button></div>' +
-    '<div class="row"><button data-m="fact">Unseal a fact</button><button data-m="lights">Room lights</button><button data-m="close">Close card or folder</button><button data-m="mute">Sound</button><button data-m="cls">Class mode</button><button data-m="calm">Scares</button><button id="pvr">Reset timer</button></div>' +
+    '<div class="row"><button data-m="fact">Unseal a fact</button><button data-m="flash">Flash now</button><button data-m="lights">Room lights</button><button data-m="close">Close card or folder</button><button data-m="mute">Sound</button><button data-m="cls">Class mode</button><button data-m="calm">Scares</button><button id="pvr">Reset timer</button></div>' +
     '<p id="pvs"></p></div>';
   const q = s => document.querySelector(s);
   let cur = 0, t0 = 0, got = 0, lastMove = 0;
@@ -777,7 +816,7 @@ function shuffle(a, r){ for (let i = a.length - 1; i > 0; i--){ const j = Math.f
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const mmss = ms => { const s = Math.floor(ms / 1000); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
 function vnoise(x){ const i = Math.floor(x), f = x - i, u = f * f * (3 - 2 * f), h = n => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); }; return h(i) * (1 - u) + h(i + 1) * u; }
-const STATS = { stamps: 0, t0: 0 }, MODE = { cls: false, calm: false };
+const STATS = { stamps: 0, t0: 0 }, MODE = { cls: false, calm: false, pv: false }, HOOK = { unseal(){} };
 /* Phones that allow it buzz on the heavy moments. iPhones do not support this. */
 const haptic = p => { if (!FINE && navigator.vibrate && !Sound.muted) try { navigator.vibrate(p); } catch (e){} };
 const showNext = () => { $('#next1').hidden = false; Tilt.hideOffer(); };
@@ -800,7 +839,7 @@ const Mem = (() => {
 /* ---------- Sound: everything is generated live with Web Audio ---------- */
 const Sound = (() => {
   let ac = null, out = null, droneBus = null, padBus = null, white = null, brown = null, humG = null;
-  let muted = false, day = false, droneOn = false, lastKey = 0;
+  let muted = false, day = false, droneOn = false, lastKey = 0, still = false;
   function buf(sec, isBrown){
     const n = Math.floor(ac.sampleRate * sec), b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0);
     let last = 0;
@@ -831,14 +870,29 @@ const Sound = (() => {
   function mode(){
     if (!droneBus) return;
     const t = ac.currentTime;
-    droneBus.gain.setTargetAtTime(day ? 0.0001 : 0.6, t, day ? 0.8 : 1.2);
-    padBus.gain.setTargetAtTime(day ? 0.5 : 0.0001, t, day ? 1.2 : 0.6);
+    const off = day || still;
+    droneBus.gain.setTargetAtTime(off ? 0.0001 : 0.6, t, off ? 0.8 : 1.2);
+    padBus.gain.setTargetAtTime(day && !still ? 0.5 : 0.0001, t, day ? 1.2 : 0.6);
   }
   return {
     init,
     get muted(){ return muted; },
     mute(m){ muted = m; if (ac) out.gain.setTargetAtTime(m ? 0 : 0.8, ac.currentTime, 0.05); },
     light(on){ day = on; mode(); },
+    quiet(on){ still = on; mode(); },
+    /* The drone drops out for a moment: silence is the warning. */
+    hush(sec){ if (!ok() || !droneBus || day || still) return; const t = ac.currentTime; droneBus.gain.cancelScheduledValues(t); droneBus.gain.setTargetAtTime(0.0001, t, 0.1); droneBus.gain.setTargetAtTime(0.6, t + sec, 0.9); },
+    /* One breath in and out, close by, on one side. */
+    breath(pan, v){
+      if (!ok()) return;
+      const t = ac.currentTime, src = ac.createBufferSource(), f = ac.createBiquadFilter(), gg = ac.createGain(), p = ac.createStereoPanner ? ac.createStereoPanner() : null;
+      src.buffer = white; src.loop = true; f.type = 'bandpass'; f.Q.value = 0.8;
+      f.frequency.setValueAtTime(480, t); f.frequency.linearRampToValueAtTime(900, t + 1.1); f.frequency.linearRampToValueAtTime(360, t + 2.7);
+      gg.gain.setValueAtTime(0.0001, t); gg.gain.exponentialRampToValueAtTime(0.05 * v, t + 1.0); gg.gain.exponentialRampToValueAtTime(0.004, t + 1.35); gg.gain.exponentialRampToValueAtTime(0.075 * v, t + 1.9); gg.gain.exponentialRampToValueAtTime(0.0001, t + 3.0);
+      src.connect(f).connect(gg);
+      if (p){ p.pan.value = clamp(pan, -1, 1); gg.connect(p).connect(out); } else gg.connect(out);
+      src.start(t, Math.random() * 0.5); src.stop(t + 3.1);
+    },
     beep(){ if (!ok()) return; const t = ac.currentTime; tone(t, 'sine', 880, 0, 0.12, 0.005, 0.12); tone(t + 0.09, 'sine', 1320, 0, 0.08, 0.005, 0.1); },
     clack(){ if (!ok()) return; const t = ac.currentTime; noise(t, 0.06, 'bandpass', 2600, 3, 0.5, 0.06); tone(t, 'square', 190, 120, 0.05, 0.002, 0.04); },
     notch(){ if (!ok()) return; const t = ac.currentTime; noise(t, 0.03, 'bandpass', 3800, 4, 0.14, 0.03); tone(t, 'square', 520, 260, 0.03, 0.002, 0.03); },
@@ -1161,7 +1215,14 @@ const Face = (() => {
   let on = false, vis = false, live = false, raf = 0, focus = -1, glitch = 0, down = null, lastT = 0, lastTouch = -1e9;
   let flickAt = 0, flickT = -1e9, glitchAt = 0, lastMove = 0, startAt = 0;
   let scanAt = 0, scanT = -1e9, redAt = 0, red = null, beatAt = 0, eyeHitAt = -1e9, blinkAt = 0, blinkUntil = 0, whisperAt = 0, wi = 0;
-  let burn = 0, burnPrev = 0, crackAt = 0, snapAt = 0, snapT = -1e9;
+  let burn = 0, burnPrev = 0, crackAt = 0, snapAt = 0, seq = null, seqZ = 1, seqShut = false, cutUntil = 0, lungeT = -1e9, stareT0 = 0, breathAt = 0, stage = 0;
+  const lungeZ = t => { const e = t - lungeT; return e < 0 || e > 1500 ? 1 : 1 + 0.34 * (e < 160 ? e / 160 : e < 1000 ? 1 : 1 - (e - 1000) / 500); };
+  function startSeq(t, lead){
+    if (seq || RM || intro || on || burn > 0.02 || MODE.calm) return false;
+    seq = { t0: t + lead, n: MODE.cls ? 1 : 3, k: -1 };
+    Card.hide(); Voice.stop(); Sound.hush((lead + seq.n * 2000 + 600) / 1000);
+    return true;
+  }
   let intro = null, amb = 0, creep = 1, creptAt = 1, awayFrom = 0, onFace = true;
   let yaw = 0, pitch = 0, yawPx = 0, pitchPx = 0, mouthO = 0, talkO = 0, scream = 0, screamAt = 0, screamHeld = 0, snapped = false;
   let tearAt = 0, tearSide = 0, flareUntil = 0, wave = { x: 0, y: 0, t: -1e9, s: 0 }, ghost = null, gctx = null;
@@ -1214,7 +1275,7 @@ const Face = (() => {
   const inEye = (u, v) => !!FACE.eyes && FACE.eyes.some(q => { const a = (u - q[0]) / 0.04, b = (v - q[1]) / 0.019; return a * a + b * b < 1; });
   const eyeF = [];
   const center = () => ({ x: L.px + L.pw / 2, y: L.py + L.ph / 2 });
-  const zoom = t => (RM ? 1 : 1 + 0.006 * Math.sin(t / 2600)) * creep * (t - snapT < 300 ? 1.3 : 1);
+  const zoom = t => (RM ? 1 : 1 + 0.006 * Math.sin(t / 2600)) * creep * seqZ * lungeZ(t);
   function toScreen(x, y, Z){ const c = center(); return { x: c.x + (x - c.x) * Z, y: c.y + (y - c.y) * Z }; }
   function toFace(x, y, Z){ const c = center(); return { x: c.x + (x - c.x) / Z, y: c.y + (y - c.y) / Z }; }
   const mouthPos = () => surf(FACE.mouth[0], FACE.mouth[1], {});
@@ -1435,7 +1496,7 @@ const Face = (() => {
   const VEINS = [0, 1].map(k => { const r = rng(40 + k); return Array.from({ length: 8 }, () => [r(), r(), r(), r()]); });
   function drawEye(k, rx, ry, bx, by, S, alpha, lit, ux, uy, t){
     const AW = S * 3.5, AH = S * 1.95, gz = gaze[k], ir = AH * 0.6, rot = k ? -0.12 : 0.12;
-    const ox = bx - rx, oy = by - ry, ix = ox + gz.x * AW * 0.2, iy = oy + gz.y * AH * 0.16, pr = ir * (0.5 - 0.26 * lit) * (1 + 0.04 * Math.sin(t / 240));
+    const ox = bx - rx, oy = by - ry, ix = ox + gz.x * AW * 0.2, iy = oy + gz.y * AH * 0.16, pr = ir * (0.5 - 0.26 * lit) * (1 + 0.04 * Math.sin(t / 240)) * (t - lungeT < 1500 ? 0.5 : 1);
     const cr = Math.cos(rot), sr = Math.sin(rot), out = { x: rx + ix * cr - iy * sr, y: ry + ix * sr + iy * cr };
     if (alpha < 0.03) return out;
     g.save(); g.translate(rx, ry); g.rotate(rot); g.globalAlpha = alpha;
@@ -1473,7 +1534,7 @@ const Face = (() => {
   }
   /* The eyes are painted with the face, before the blocks in front of them, so the brow and cheeks overlap their edges. */
   function eyesFace(t, lightsUp, RF){
-    const shut = t <= blinkUntil || (!!intro && t - intro.t0 < ASM + 250);
+    const shut = seqShut || t <= blinkUntil || (!!intro && t - intro.t0 < ASM + 250);
     for (let k = 0; k < eyeF.length; k++){
       const q = eyeF[k];
       g.globalAlpha = 1; g.fillStyle = '#060403'; g.beginPath(); g.ellipse(q.rx, q.ry, L.s * 2.45, L.s * 1.5, 0, 0, 6.283); g.fill();
@@ -1687,7 +1748,7 @@ const Face = (() => {
         }
       }
       const eyes = eyesAt(Z), open = intro ? ie > ASM + 250 : true;
-      if (eyes.length && open && t > blinkUntil && (burn < 0.002 || eyes[0].y < frontY(eyes[0].x, t) - 30)){
+      if (eyes.length && open && !seq && t > blinkUntil && (burn < 0.002 || eyes[0].y < frontY(eyes[0].x, t) - 30)){
         const mx = (eyes[0].x + eyes[1].x) / 2, my = (eyes[0].y + eyes[1].y) / 2;
         const dl = Math.hypot(lx - mx, ly - my), vis2 = clamp((dl - R * 1.05) / R, 0, 1);
         let I = intro ? 1.15 : (0.3 + 0.12 * Math.sin(t / 1700)) * (1 + 1.1 * idle + 2 * burn) * vis2 + talkO * 0.9;
@@ -1823,7 +1884,7 @@ const Face = (() => {
   /* Things that happen on their own: the head turns to follow you, it creeps closer, the mouth opens, the eyes leak. */
   function life(t, dt){
     if (!L) return;
-    const c = center(), calm = !!intro || burn > 0.02, k = 1 - Math.exp(-dt / 0.7);
+    const c = center(), calm = !!intro || burn > 0.02, k = 1 - Math.exp(-dt / (stage >= 2 ? 0.24 : 0.7));
     yaw += ((calm ? 0 : clamp((lt.x - c.x) / (W * 0.5), -1, 1)) - yaw) * k;
     pitch += ((calm ? 0 : clamp((lt.y - c.y) / (H * 0.5), -1, 1)) - pitch) * k;
     fz += ((calm ? 0 : 1) - fz) * (1 - Math.exp(-dt / 0.9));
@@ -1839,7 +1900,7 @@ const Face = (() => {
     const looking = hu * hu + hv * hv < 1.15;
     if (!looking && burn < 0.02){
       if (onFace){ onFace = false; awayFrom = t; }
-      if (t - awayFrom > 2500) creep = Math.min(CREEP_MAX, creep + dt * 0.014);
+      if (t - awayFrom > (stage >= 2 ? 1300 : 2500)) creep = Math.min(CREEP_MAX, creep + dt * (stage >= 2 ? 0.03 : 0.014));
     } else if (looking && !onFace){
       onFace = true;
       if (creep - creptAt > 0.03){ Sound.lurch(); flareUntil = Math.max(flareUntil, t + 600); }
@@ -1864,7 +1925,21 @@ const Face = (() => {
   }
 
   function haunt(t, idle){
-    if (RM || on || burn > 0.15 || intro || MODE.calm) return;
+    if (RM || on || burn > 0.15 || intro || MODE.calm || seq) return;
+    /* The more you unseal, the more awake it gets: it breathes from 6 facts, turns faster from 12, and speaks up from 18. */
+    const st = opened.size >= 18 ? 3 : opened.size >= 12 ? 2 : opened.size >= 6 ? 1 : 0;
+    if (st !== stage){
+      if (st > stage && t - startAt > 3000){
+        flareUntil = t + 1500; Sound.hush(1.2);
+        setTimeout(() => { Sound.heart(1); if (st === 3) Whisper.say('You are not the first to look.', L.px > 290 ? L.px + L.pw + 28 : 16, L.py + L.ph * 0.3); else Sound.breath(0, 1); }, 1200);
+        whisperAt = Math.max(whisperAt, t + 9000);
+      }
+      stage = st;
+    }
+    if (st && t > breathAt){
+      if (breathAt) Sound.breath((center().x - lt.x) / (W * 0.4), 0.5 + st * 0.25);
+      breathAt = t + 9500 - st * 1500 + Math.random() * 3000;
+    }
     if (t > scanAt){ if (scanAt){ scanT = t; Sound.scan(); } scanAt = t + (scanAt ? 26000 + Math.random() * 10000 : 17000); }
     if (t > redAt){
       if (redAt){
@@ -1885,6 +1960,11 @@ const Face = (() => {
         setTimeout(() => Whisper.say("Don't stare.", mx + lt.r * 1.1, my - 20), 450);
         whisperAt = Math.max(whisperAt, t + 9000);
       }
+      /* Hold the beam on its eyes too long and it comes at you: the pupils shrink to points, the head lunges and your light cuts out. */
+      if (dl < lt.r * 0.5){
+        if (!stareT0) stareT0 = t;
+        else if (t - stareT0 > 2600 && t - lungeT > 20000 && !Card.open){ lungeT = t; cutUntil = t + 1000; stareT0 = 0; creep = Math.min(CREEP_MAX, creep + 0.08); flareUntil = t + 1300; Sound.snap(); Sound.lurch(); }
+      } else stareT0 = 0;
     }
     if (t > whisperAt){
       if (whisperAt && !Card.open){
@@ -1895,7 +1975,7 @@ const Face = (() => {
         else { x = 16 + Math.random() * (W - 280); y = L.py + Math.random() * L.ph * 0.8; }
         Whisper.say(text, x, y);
       }
-      whisperAt = t + (whisperAt ? 16000 + Math.random() * 8000 : 12000);
+      whisperAt = t + (whisperAt ? 16000 + Math.random() * 8000 : 12000) * (stage === 3 ? 0.55 : 1);
     }
   }
 
@@ -1940,16 +2020,30 @@ const Face = (() => {
     if (sparks.length > 400) sparks.splice(0, sparks.length - 400);
     burnPrev = burn;
     if (intro) runIntro(t);
-    /* Once per visit the room lights snap on for a quarter of a second, with the face much closer. */
-    if (!RM && !intro && !on && !MODE.calm && burn < 0.02 && snapAt >= 0){
+    /* The blackout. Your light dies, then the room lights come on and off, and each time the face is somewhere new:
+       eyes shut, then open and closer, then filling the screen. Three single flashes two seconds apart (one in class mode),
+       never red, so it stays far inside the limit of three flashes a second. With a presenter window open it only fires from there. */
+    if (!RM && !intro && !on && !MODE.calm && !MODE.pv && burn < 0.02 && snapAt >= 0){
       if (!snapAt) snapAt = t + 28000 + Math.random() * 30000;
-      else if (t > snapAt && !Card.open){ snapAt = -1; snapT = t; flareUntil = t + 1000; Sound.buzz(); Sound.lurch(); }
+      else if (t > snapAt && !Card.open && !seq){ snapAt = -1; startSeq(t, 2000); }
     }
-    if (snapAt === -1){ if (t - snapT < 260) amb = 1; else { amb = 0; snapAt = -2; } }
+    if (seq){
+      const e = t - seq.t0, i = Math.floor(e / 2000), ph = e - i * 2000, stop = on || burn > 0.02;
+      let lit = false;
+      if (e >= 0 && i < seq.n && !stop){
+        const pose = seq.n === 1 ? 1 : i;
+        lit = ph < (pose === 2 ? 240 : 170);
+        if (lit && seq.k !== i){ seq.k = i; Sound.buzz(); if (pose) Sound.lurch(); else Sound.clunk(); }
+        seqZ = lit ? [1, 1.32, 1.95][pose] : 1; seqShut = lit && pose === 0;
+      }
+      amb = lit ? 1 : 0;
+      if (stop || (e >= 0 && i >= seq.n && (ph > 700 || i > seq.n))){ seq = null; seqZ = 1; seqShut = false; amb = 0; flareUntil = t + 1800; Sound.heart(1); }
+    }
     if (!RM) life(t, dt);
     const idle = RM || intro ? 0 : clamp((t - lastMove - 10000) / 4000, 0, 1);
     let f = 1;
-    if (!RM && !on && !intro && !MODE.calm){
+    if (seq || t < cutUntil) f = 0;
+    if (!RM && !on && !intro && !MODE.calm && !seq){
       if (t > flickAt){ if (flickAt) flickT = t; flickAt = t + 20000 + Math.random() * 20000; }
       const e = t - flickT;
       if (e < 110) f = 0; else if (e < 170) f = 0.7; else if (e < 250) f = 0;
@@ -1963,7 +2057,7 @@ const Face = (() => {
   function openFact(b){
     const p = toScreen(b.cx + b.dx, b.cy + b.dy, zoom(performance.now()));
     if (!b.open){
-      b.open = true; opened.add(b.f); Mem.open(b.f);
+      b.open = true; opened.add(b.f); Mem.open(b.f); HOOK.unseal();
       const now = performance.now();
       for (const o of bars) if (o.kind === 0 && o.g === b.f && !o.gone){ if (RM) o.gone = 1; else { o.goneT = now + 140 + o.gd * 55; o.sp = 0; } }
       if (!RM) Sound.rustle(1.1);
@@ -2080,6 +2174,7 @@ const Face = (() => {
     get lightsOn(){ return on; },
     talk(){ talkO = Math.max(talkO, 0.28 + Math.random() * 0.12); },
     flare(){ flareUntil = performance.now() + 2600; Sound.heart(1); kick(); },
+    flashNow(){ if (live && startSeq(performance.now(), 700)) kick(); },
     burnInfo(){ return { burn, top: view.getBoundingClientRect().top, front: x => frontY(x, performance.now()) }; }
   };
 })();
@@ -2463,7 +2558,7 @@ const Marker = (() => {
     stamp.hidden = false; stamp.classList.remove('in'); void stamp.offsetWidth; stamp.classList.add('in');
     Sound.buzz(); Sound.stamp();
     $('#mkbig').textContent = 'You withheld ' + QUOTA + ' of ' + PICK.length + ' lines: about ' + Math.round(QUOTA / PICK.length * 100) + '%.';
-    $('#mksub').textContent = 'That is the share of the Epstein files DOJ still withholds: about ' + (PAGES.withheld * 1e6).toLocaleString('en-US') + ' pages, per its July 2, 2026 court filing.';
+    $('#mksub').textContent = 'That is the share of the Epstein files DOJ still withholds: about ' + (PAGES.withheld * 1e6).toLocaleString('en-US') + ' pages, per its July 2, 2026 court filing. This page is an illustration of that share: the real count is in whole pages, not lines.';
     res.hidden = false; $('#mkskip').hidden = true;
     Skim.hold(1500); res.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'nearest' });
   }
@@ -2734,7 +2829,7 @@ const Light = (() => {
 
 /* ---------- Ash: flakes and embers from the burning page drift down onto the Evidence Wall ---------- */
 const Ash = (() => {
-  const c = $('#ash'), g = c.getContext('2d'), wall = $('#wall');
+  const c = $('#ash'), g = c.getContext('2d'), wall = $('#reading');
   let W = 0, H = 0, dpr = 1, parts = [], raf = 0, lastT = 0, lastY = 0;
   function size(){ W = innerWidth; H = innerHeight; dpr = Math.min(2, devicePixelRatio || 1); c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); }
   function flake(x, y, hot){
@@ -2850,7 +2945,8 @@ const Pre = (() => {
   return { get on(){ return on; } };
 })();
 
-const ROOMS = ['dark', 'wall', 'docket', 'marker', 'pile', 'light', 'sources'];
+const ROOMS = ['dark', 'reading', 'wall', 'docket', 'marker', 'pile', 'light', 'sources'];
+let isQuiet = false;
 let room = 'dark', isDay = false, ticking = false, lastY = scrollY;
 function go(id){ const el = document.getElementById(id); Skim.hold(1800); if (el) el.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' }); }
 $$('[data-go]').forEach(b => b.addEventListener('click', () => go(b.dataset.go)));
@@ -2872,8 +2968,8 @@ function onScroll(){
     Wall.nudge(dy);
     Skim.feed(dy, performance.now());
     Docket.update();
-    const d = $('.lcap').getBoundingClientRect().top < mid;
-    if (d !== isDay){ isDay = d; document.body.classList.toggle('day', d); Sound.light(d); }
+    const d = $('.lcap').getBoundingClientRect().top < mid, q = cur === 'reading';
+    if (d !== isDay || q !== isQuiet){ isDay = d; isQuiet = q; document.body.classList.toggle('day', d || q); Sound.light(d); Sound.quiet(q); }
   });
 }
 addEventListener('scroll', onScroll, { passive: true });
@@ -3068,6 +3164,20 @@ addEventListener('keydown', e => {
   }), { threshold: 0.2 }).observe(el);
 })();
 
+/* ---------- The reading room: after the dark, a lit and silent room that lists what was unsealed, in plain text ---------- */
+(() => {
+  const list = $('#rdlist'), left = $('#rdleft');
+  function render(){
+    const got = new Set(Mem.opened);
+    list.innerHTML = FACTS.map((f, i) => got.has(i)
+      ? '<li><b>' + esc(f.n) + '</b>: ' + esc(f.t) + '. <a href="' + esc(f.u) + '" rel="noopener">' + esc(f.s) + '</a></li>'
+      : '<li><span class="rbar" style="width:' + clamp(20 + f.t.length * 0.75, 30, 92).toFixed(0) + '%"></span><span class="sr"> Still sealed</span></li>').join('');
+    const n = 24 - got.size;
+    left.textContent = n === 0 ? 'All 24 are out.' : n === 24 ? 'Nothing yet. The 24 facts are behind the red-edged bars in the dark room, and all of them are also listed under Sources.' : n + ' of 24 are still sealed in the dark room. All of them are also listed under Sources.';
+  }
+  HOOK.unseal = render; render();
+})();
+
 /* ---------- Your visit: a typed receipt of what this visitor unsealed ---------- */
 (() => {
   const el = $('#rcpt'), box = $('#rrows');
@@ -3134,18 +3244,49 @@ addEventListener('keydown', e => {
   addEventListener('scroll', () => { lens.hidden = true; }, { passive: true });
 })();
 
-/* ---------- It keeps watching: now and then two red eyes open at the edge of the later rooms. Never in the light. ---------- */
+/* ---------- It keeps watching: now and then the same eyes open at the edge of the later rooms and follow the cursor. Never in a lit room. ---------- */
 (() => {
   if (RM) return;
-  const w = document.createElement('div');
-  w.id = 'watch'; w.setAttribute('aria-hidden', 'true'); w.innerHTML = '<i></i><i></i>';
+  const w = document.createElement('canvas'), p = w.getContext('2d');
+  w.id = 'watch'; w.width = 300; w.height = 90; w.setAttribute('aria-hidden', 'true');
   document.body.appendChild(w);
+  let mx = innerWidth / 2, my = innerHeight / 2, until = 0, raf = 0;
+  addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; }, { passive: true });
+  function eye(cx, k, r, t){
+    const EW = 104, EH = 58, dx = mx - (r.left + cx / 2), dy = my - (r.top + 22), d = Math.hypot(dx, dy) || 1, a = Math.min(1, d / 320), ix = dx / d * a * 18, iy = dy / d * a * 8, ir = 30, pr = 10 + 1.5 * Math.sin(t / 300);
+    p.save(); p.translate(cx, 45); p.rotate(k ? -0.13 : 0.13);
+    p.beginPath(); p.moveTo(-EW / 2, 4); p.quadraticCurveTo(-5, -EH * 0.9, EW / 2, -1); p.quadraticCurveTo(5, EH * 0.88, -EW / 2, 4); p.closePath(); p.clip();
+    const sc = p.createRadialGradient(ix * 0.5, iy * 0.5, 10, 0, 0, EW * 0.6);
+    sc.addColorStop(0, '#7d7068'); sc.addColorStop(0.6, '#4a2a27'); sc.addColorStop(1, '#190606');
+    p.fillStyle = sc; p.fillRect(-EW, -EH, EW * 2, EH * 2);
+    const ig = p.createRadialGradient(ix, iy, pr * 0.6, ix, iy, ir);
+    ig.addColorStop(0, '#ff6a4a'); ig.addColorStop(0.35, '#e0202b'); ig.addColorStop(0.8, '#8c0a12'); ig.addColorStop(1, '#0a0102');
+    p.fillStyle = ig; p.beginPath(); p.arc(ix, iy, ir, 0, 6.283); p.fill();
+    p.fillStyle = '#000'; p.beginPath(); p.arc(ix, iy, pr, 0, 6.283); p.fill();
+    p.fillStyle = 'rgba(255,255,255,.8)'; p.beginPath(); p.ellipse(ix - 8, iy - 9, 5, 3.2, -0.5, 0, 6.283); p.fill();
+    const sh = p.createRadialGradient(0, 6, 14, 0, 0, EW * 0.56);
+    sh.addColorStop(0, 'rgba(0,0,0,0)'); sh.addColorStop(0.5, 'rgba(0,0,0,.3)'); sh.addColorStop(1, 'rgba(0,0,0,.96)');
+    p.fillStyle = sh; p.fillRect(-EW, -EH, EW * 2, EH * 2);
+    const ls = p.createLinearGradient(0, -EH * 0.6, 0, EH * 0.2);
+    ls.addColorStop(0, 'rgba(0,0,0,.95)'); ls.addColorStop(0.5, 'rgba(0,0,0,.45)'); ls.addColorStop(1, 'rgba(0,0,0,0)');
+    p.fillStyle = ls; p.fillRect(-EW, -EH, EW * 2, EH * 2);
+    p.restore();
+  }
+  function frame(t){
+    raf = 0; p.clearRect(0, 0, 300, 90);
+    if (t > until) return;
+    const r = w.getBoundingClientRect();
+    eye(78, 0, r, t); eye(222, 1, r, t);
+    raf = requestAnimationFrame(frame);
+  }
   const tick = () => {
     setTimeout(tick, 38000 + Math.random() * 30000);
     if (!Vault.done || MODE.calm || document.hidden || !['wall', 'docket', 'marker', 'pile'].includes(room)) return;
     const left = Math.random() < 0.5;
-    w.style.left = left ? '22px' : 'auto'; w.style.right = left ? 'auto' : '74px'; w.style.top = (12 + Math.random() * 68) + 'vh';
-    w.classList.add('on'); setTimeout(() => w.classList.remove('on'), 4200);
+    w.style.left = left ? '18px' : 'auto'; w.style.right = left ? 'auto' : '70px'; w.style.top = (12 + Math.random() * 66) + 'vh';
+    w.classList.add('on'); until = performance.now() + 5800;
+    if (!raf) raf = requestAnimationFrame(frame);
+    setTimeout(() => w.classList.remove('on'), 4200);
   };
   setTimeout(tick, 30000);
 })();
@@ -3180,6 +3321,7 @@ const Stage = (() => {
   function present(){
     Sound.init(); Voice.prime();
     pv = window.open(location.pathname + '?presenter', 'underseal-presenter', 'width=600,height=820');
+    MODE.pv = !!pv;
     if (!pv) say('The browser blocked the presenter window. Allow pop-ups for this page.');
   }
   function fact(){
@@ -3201,6 +3343,7 @@ const Stage = (() => {
     else if (m.t === 'close'){ Panel.close(); Card.hide(); }
     else if (m.t === 'cls') cls(!MODE.cls);
     else if (m.t === 'calm') calm(!MODE.calm);
+    else if (m.t === 'flash'){ if (room === 'dark') Face.flashNow(); }
     report();
   });
   btn.addEventListener('click', () => cls(!MODE.cls));
@@ -3211,6 +3354,7 @@ const Stage = (() => {
     else if (key === 'c' && Vault.done) cls(!MODE.cls);
     else if (key === 's' && Vault.done) calm(!MODE.calm);
   });
+  setInterval(() => { if (pv && pv.closed){ pv = null; MODE.pv = false; } }, 3000);
   if (/[?&]class\b/.test(location.search)) setTimeout(() => cls(true), 0);
   return { report };
 })();
