@@ -905,6 +905,8 @@ const Face = (() => {
   let yaw = 0, pitch = 0, yawPx = 0, pitchPx = 0, mouthO = 0, talkO = 0, scream = 0, screamAt = 0, screamHeld = 0, snapped = false;
   let tearAt = 0, tearSide = 0, flareUntil = 0, wave = { x: 0, y: 0, t: -1e9, s: 0 }, ghost = null, gctx = null;
   const hud = [$('#status'), $('#intro')], nextBtn = $('#next1');
+  let motes = [];
+  const free = i => bars[i].kind === 0 && !bars[i].gone && !bars[i].goneT;
   const flame = (() => {
     const c = document.createElement('canvas'); c.width = 32; c.height = 64;
     const p = c.getContext('2d'), gr = p.createLinearGradient(0, 64, 0, 0);
@@ -941,7 +943,7 @@ const Face = (() => {
       const u = (x + 0.5) / cols, v = (y + 0.5) / rows, du = (u - mu) / 0.17, dv = (v - mv) * 60;
       const jw = (Math.abs(du) < 1 ? Math.cos(du * Math.PI / 2) ** 2 : 0) * clamp(dv / 1.2, 0, 1) * (1 - clamp((dv - 10) / 4, 0, 1));
       cell[y * cols + x] = bars.length;
-      bars.push({ x: cx - bw / 2, y: cy - bh / 2, w: bw, h: bh, cx, cy, k, c: x, r: y, kind: 0, f: -1, open: false, ph: r() * 6.283, ox: 0, oy: 0, vx: 0, vy: 0, dep: depthAt(u, v), jw, dx: 0, dy: 0, ad: 0, af: 1, aD: 0 });
+      bars.push({ x: cx - bw / 2, y: cy - bh / 2, w: bw, h: bh, cx, cy, k, c: x, r: y, kind: 0, f: -1, open: false, ph: r() * 6.283, ox: 0, oy: 0, vx: 0, vy: 0, dep: depthAt(u, v), jw, dx: 0, dy: 0, ad: 0, af: 1, aD: 0, g: -1, gd: 0, gone: 0, goneT: 0, sp: 0 });
     }
     const cand = shuffle(bars.map((b, i) => i).filter(i => bars[i].k > 0.3 && bars[i].k < 0.85 && bars[i].r > rows * 0.08 && bars[i].r < rows * 0.94), rng(2008));
     evid = [];
@@ -959,6 +961,13 @@ const Face = (() => {
     const rest = shuffle(bars.map((b, i) => i).filter(i => bars[i].kind !== 2), rng(2025));
     const nW = Math.round(SHARE * bars.length);
     for (let n = 0; n < nW && n < rest.length; n++) bars[rest[n]].kind = 1;
+    /* Every released bar belongs to the nearest fact. Unsealing that fact takes its bars off the face for good. */
+    for (const b of bars){
+      if (b.kind !== 0) continue;
+      let best = -1, bd = 1e9;
+      for (const i of evid){ const e = bars[i], dd = (e.c - b.c) * (e.c - b.c) + (e.r - b.r) * (e.r - b.r); if (dd < bd){ bd = dd; best = e.f; } }
+      b.g = best; b.gd = Math.sqrt(bd); b.gone = opened.has(best) ? 1 : 0;
+    }
   }
 
   function makePaper(){
@@ -1005,7 +1014,7 @@ const Face = (() => {
     p.drawImage(paper, 0, 0);
     p.setTransform(dpr, 0, 0, dpr, -L.px * dpr, -L.py * dpr);
     p.fillStyle = '#000'; p.beginPath();
-    for (const b of bars) if (!(b.kind === 2 && b.open)) p.rect(b.x, b.y, b.w, b.h);
+    for (const b of bars) if (!(b.kind === 2 && b.open) && !b.gone && !b.goneT) p.rect(b.x, b.y, b.w, b.h);
     p.fill();
     lit = c;
   }
@@ -1132,15 +1141,16 @@ const Face = (() => {
     const M = Math.max(mouthO, talkO), jaw = M * L.jaw, ie = intro ? t - intro.t0 : -1, lightsUp = on || amb > 0;
     g.translate(c.x, c.y); g.scale(Z, Z); g.translate(-c.x, -c.y);
     if (paper) g.drawImage(paper, L.px, L.py, L.pw, L.ph);
-    const bk = [[], [], [], []], wl = [];
+    const bk = [[], [], [], []], wl = [], dis = [];
     g.fillStyle = '#000'; g.beginPath();
     for (let i = 0; i < bars.length; i++){
       const b = bars[i];
-      if (b.kind === 2 && b.open) continue;
+      if ((b.kind === 2 && b.open) || b.gone) continue;
       let ay = 0;
       if (ie >= 0){ const a = asmY(b, ie); if (a === null){ b.dx = 1e6; continue; } ay = a; }
       const ox = b.ox + yawPx * b.dep, oy = b.oy + pitchPx * b.dep + jaw * b.jw + ay;
       b.dx = ox; b.dy = oy;
+      if (b.goneT){ const e = t - b.goneT; if (e > 460){ b.gone = 1; b.goneT = 0; continue; } if (e >= 0){ dis.push(i); continue; } }
       if (lightsUp){ if (b.kind === 1 || amb > 0) g.rect(b.x + ox, b.y + oy, b.w, b.h); else bk[3].push(i); continue; }
       const ddx = b.cx + ox - F.x, ddy = b.cy + oy - F.y, d2 = ddx * ddx + ddy * ddy;
       if (d2 > RF2){ g.rect(b.x + ox, b.y + oy, b.w, b.h); continue; }
@@ -1157,11 +1167,16 @@ const Face = (() => {
       g.fill();
     }
     g.globalAlpha = 1;
+    if (dis.length){
+      g.fillStyle = '#000';
+      for (const i of dis){ const b = bars[i], p = (t - b.goneT) / 460, w = b.w * (1 - p * 0.9), h = b.h * (1 - p * 0.6); g.globalAlpha = 1 - p * p; g.fillRect(b.cx + b.dx - w / 2, b.cy + b.dy - h / 2, w, h); }
+      g.globalAlpha = 1;
+    }
     if (M > 0.02) drawMouth(M);
     drawTears();
     if (red){
       const e = t - red.t0, b = bars[red.i];
-      if (e > 6500 || !b) red = null;
+      if (e > 6500 || !b || b.gone || b.goneT) red = null;
       else {
         const p = clamp(e / 700, 0, 1), a = e > 5700 ? Math.max(0, 1 - (e - 5700) / 800) : 1;
         g.globalAlpha = a; g.fillStyle = '#000';
@@ -1263,6 +1278,25 @@ const Face = (() => {
         for (const tr of tears){ if (tr.done) continue; const p = toScreen(tr.x, tr.y, Z); g.fillRect(p.x - 0.9, p.y - 0.9, 1.8, 1.8); }
         g.globalCompositeOperation = 'source-over';
       }
+    }
+    if (dis.length || motes.length){
+      /* Bars burn at the edges and break into dust. */
+      g.globalCompositeOperation = 'lighter';
+      for (const i of dis){
+        const b = bars[i], p = (t - b.goneT) / 460, s = toScreen(b.cx + b.dx, b.cy + b.dy, Z), w = b.w * Z * (1 - p * 0.6) + 3, h = b.h * Z + 2;
+        g.fillStyle = 'rgba(255,' + (150 - 70 * p | 0) + ',40,' + (0.8 * Math.sin(Math.PI * Math.min(1, p * 1.15))).toFixed(3) + ')';
+        g.fillRect(s.x - w / 2, s.y - h / 2, w, h);
+        if (!b.sp){
+          b.sp = 1;
+          for (let n = 0; n < 3; n++){ const life = 1.1 + Math.random() * 1.7; motes.push({ x: s.x + (Math.random() - 0.5) * w, y: s.y + (Math.random() - 0.5) * h, vx: (Math.random() - 0.5) * 30, vy: -14 + Math.random() * 30, life, max: life, s: 1 + Math.random() * 1.8, ph: Math.random() * 6.283 }); }
+        }
+      }
+      for (const m of motes){
+        const k = m.life / m.max, hot = clamp((k - 0.55) / 0.45, 0, 1);
+        g.fillStyle = 'rgba(' + (150 + 105 * hot | 0) + ',' + (140 + 10 * hot | 0) + ',' + (130 - 90 * hot | 0) + ',' + (0.85 * Math.min(1, k * 1.6)).toFixed(3) + ')';
+        g.fillRect(m.x, m.y, m.s, m.s);
+      }
+      g.globalCompositeOperation = 'source-over';
     }
     for (const d of debris){
       g.save(); g.translate(d.x, d.y); g.rotate(d.a); if (d.z !== 1) g.scale(d.z, d.z);
@@ -1388,8 +1422,8 @@ const Face = (() => {
     if (t > scanAt){ if (scanAt){ scanT = t; Sound.scan(); } scanAt = t + (scanAt ? 26000 + Math.random() * 10000 : 17000); }
     if (t > redAt){
       if (redAt){
-        const near = bars.map((b, i) => i).filter(i => bars[i].kind === 0 && Math.hypot(bars[i].cx - lt.x, bars[i].cy - lt.y) < lt.r * 0.8);
-        const pool = near.length ? near : bars.map((b, i) => i).filter(i => bars[i].kind === 0);
+        const near = bars.map((b, i) => i).filter(i => free(i) && Math.hypot(bars[i].cx - lt.x, bars[i].cy - lt.y) < lt.r * 0.8);
+        const pool = near.length ? near : bars.map((b, i) => i).filter(free);
         if (pool.length){ red = { i: pool[Math.floor(Math.random() * pool.length)], t0: t }; Sound.marker(); }
       }
       redAt = t + (redAt ? 14000 + Math.random() * 8000 : 11000);
@@ -1452,6 +1486,10 @@ const Face = (() => {
       for (let i = 0; i < n; i++){ const x = Math.random() * W; sparks.push({ x, y: frontY(x, t), vx: (Math.random() - 0.5) * 60, vy: -60 - Math.random() * 140, life: 0.5 + Math.random() * 0.9, max: 1.4, h: Math.random() }); }
       if (t - crackAt > 80 && (burn !== burnPrev || Math.random() < 0.08)){ crackAt = t; Sound.crackle(clamp(0.35 + Math.abs(burn - burnPrev) * 60, 0, 1)); }
     }
+    if (motes.length){
+      motes = motes.filter(m => { m.vy += 36 * dt; m.vx += Math.sin(t * 0.002 + m.ph) * 22 * dt; m.x += m.vx * dt; m.y += m.vy * dt; m.life -= dt; return m.life > 0 && m.y < H + 10; });
+      if (motes.length > 900) motes.splice(0, motes.length - 900);
+    }
     sparks = sparks.filter(s => { s.vy -= 30 * dt; s.x += s.vx * dt; s.y += s.vy * dt; s.life -= dt; return s.life > 0; });
     if (sparks.length > 400) sparks.splice(0, sparks.length - 400);
     burnPrev = burn;
@@ -1474,6 +1512,10 @@ const Face = (() => {
     const p = toScreen(b.cx + b.dx, b.cy + b.dy, zoom(performance.now()));
     if (!b.open){
       b.open = true; opened.add(b.f);
+      const now = performance.now();
+      for (const o of bars) if (o.kind === 0 && o.g === b.f && !o.gone){ if (RM) o.gone = 1; else { o.goneT = now + 140 + o.gd * 55; o.sp = 0; } }
+      if (!RM) Sound.rustle(1.1);
+      if (opened.size === 24) setTimeout(allOut, RM ? 0 : 1500);
       $('#cnt').textContent = opened.size;
       if (opened.size >= 3) showNext();
       if (!RM){
@@ -1487,6 +1529,17 @@ const Face = (() => {
     }
     Card.show(FACTS[b.f], { cx: p.x, cy: p.y }, W);
     Sound.rip();
+  }
+
+  /* All 24 facts are out: only the withheld bars are left on the page. */
+  function allOut(){
+    const last = $('#intro p:last-child');
+    last.textContent = 'All 24 facts are out. What is left on this page is what is still under seal: about ' + Math.round(SHARE * 100) + '%.';
+    last.style.color = '#ff5a62';
+    showNext();
+    if (RM || !L) return;
+    flareUntil = performance.now() + 2200; Sound.heart(1);
+    setTimeout(() => Whisper.say('This is what is still under seal.', L.px > 290 ? L.px + L.pw + 30 : 16, L.py + L.ph * 0.3), 700);
   }
 
   function jolt(x, y){
@@ -1512,7 +1565,7 @@ const Face = (() => {
       const i = cell[rr * grid.cols + cc];
       if (i < 0) continue;
       const b = bars[i];
-      if (b.kind === 2 && b.open) continue;
+      if ((b.kind === 2 && b.open) || b.gone || b.goneT) continue;
       const bx = b.x + b.dx, by = b.y + b.dy;
       if (F.x >= bx - 3 && F.x <= bx + b.w + 3 && F.y >= by - 4 && F.y <= by + b.h + 4 && (best < 0 || b.kind === 2)) best = i;
     }
