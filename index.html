@@ -778,6 +778,8 @@ const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const mmss = ms => { const s = Math.floor(ms / 1000); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
 function vnoise(x){ const i = Math.floor(x), f = x - i, u = f * f * (3 - 2 * f), h = n => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); }; return h(i) * (1 - u) + h(i + 1) * u; }
 const STATS = { stamps: 0, t0: 0 }, MODE = { cls: false, calm: false };
+/* Phones that allow it buzz on the heavy moments. iPhones do not support this. */
+const haptic = p => { if (!FINE && navigator.vibrate && !Sound.muted) try { navigator.vibrate(p); } catch (e){} };
 const showNext = () => { $('#next1').hidden = false; Tilt.hideOffer(); };
 
 /* ---------- Memory: the facts you unsealed stay unsealed on your next visit. Kept only in this browser; add ?fresh to the address to ignore it. ---------- */
@@ -1061,7 +1063,7 @@ const Stamp = (() => {
     cap.style.left = cx + 'px'; cap.style.top = cy + 'px';
     st.hidden = false; cap.hidden = false;
     st.classList.remove('in'); void st.offsetWidth; st.classList.add('in');
-    Sound.buzz(); Sound.stamp(); STATS.stamps++;
+    Sound.buzz(); Sound.stamp(); STATS.stamps++; haptic(45);
     tm = setTimeout(() => { st.hidden = true; cap.hidden = true; }, 2600);
   }
   return { show };
@@ -2245,7 +2247,7 @@ const Docket = (() => {
     let now = -1;
     cards.forEach((c, i) => {
       const cx = mids[i] - x;
-      if (cx < innerWidth * 0.74 && !c.classList.contains('in')){ c.classList.add('in'); Sound.clack(); Sound.stamp(); }
+      if (cx < innerWidth * 0.74 && !c.classList.contains('in')){ c.classList.add('in'); Sound.clack(); Sound.stamp(); haptic(25); }
       if (cx < innerWidth * 0.6) now = i;
     });
     if (now !== cur){ cur = now; if (now >= 0){ flap(DATA[now].d); yearEl.textContent = DATA[now].d.slice(-4); } }
@@ -2763,7 +2765,7 @@ const Vault = (() => {
     if (RM){ at(200, finish); return; }
     wheel.style.transition = ''; dial.style.transition = '';
     steps.forEach((st, i) => at(300 + i * 450, () => { showStage(i); dial.style.transform = 'rotate(' + (sp.ang * 1.6 + (i + 1) * 97) + 'deg)'; frame.style.setProperty('--p', (i + 1) / 4); }));
-    at(2050, () => { v.classList.add('unbolt'); Sound.thunk(); });
+    at(2050, () => { v.classList.add('unbolt'); Sound.thunk(); haptic(70); });
     at(2500, () => { wheel.style.transform = 'rotate(' + (sp.ang + 540) + 'deg)'; door.classList.add('open'); Sound.creak(); });
     at(3050, push);
     at(3950, finish);
@@ -2847,7 +2849,7 @@ addEventListener('keydown', e => {
     function open(viaKey){
       if (li.classList.contains('open')) return;
       li.classList.add('open'); b.setAttribute('aria-expanded', 'true'); b.tabIndex = -1;
-      Sound.snap(); Sound.rip(); setTimeout(() => Sound.stamp(), 380);
+      Sound.snap(); Sound.rip(); setTimeout(() => Sound.stamp(), 380); haptic([30, 40, 60]);
       if (viaKey) a.focus();
     }
     const tick = t => {

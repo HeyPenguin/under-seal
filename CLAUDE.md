@@ -30,12 +30,13 @@ Tommy's Honors Issues Project final: an interactive statistics website about the
    - Scrolling down sets the page on fire from the bottom (flames, sparks, heat haze), and ash drifts down onto the next room.
 3. **The Evidence Wall.** Six case folders hang from the Exhibit A portrait on red strings with rope physics. You can drag and throw the folders, and clicking one opens a panel with facts, a chart and extra sources. Exhibit A's red eyes follow you.
    - **The Docket** comes next: a pinned timeline that scrolls sideways through 16 dated entries from 1985 to December 2026. Each card is filed as it arrives, a split-flap board shows its date, and the two House votes are seated one dot per vote. Every sentence restates a fact from `FACTS`, `EXTRA` or the government table. Under 900px wide, or with reduced motion, it is a plain vertical list.
+   - **Your turn** follows the Docket: a page of 12 of the site's facts and a marker. The visitor blacks out 5 lines (about 42%, the withheld share), the page is stamped Withheld, and "Lift the bars" restores it. It can be skipped.
 4. **The Pile.** Matter.js paper sheets fill a bin. Desktop: each sheet is 20,000 pages, with 175 white (released) and 125 black (withheld). Phones: 50,000 pages per sheet, with 70 white and 50 black. You can grab, throw, tap to scatter or shake the sheets, and on phones they slide with tilt.
 5. **Into the Light.** Black tape falls away and 1,000 lights (one per victim, as counted by the DOJ and FBI) rise. They gather toward the cursor, and when you hold still they form "1,000+".
    - Below the lights: solutions by others (5, linked), "My solutions" (3), "Insanely impossible, but solutions" (3), what each part of government did, and a "Find your representative" link. Tommy approved the wording of his solutions.
    - Solutions by others sit in sealed envelopes. Holding the wax seal (or two taps, or Enter) opens one and stamps its status. The status words come from each item's own small print.
    - The government rows are the original table's rows, re-sorted by script under three pillars: makes the laws, enforces the laws, interprets the laws. The table stays in the HTML as the source and the fallback.
-6. **Sources and help.** National Human Trafficking Hotline, RAINN, 911, the numbered source list and the credits. At the very bottom a small vault door swings shut on "About 2,500,000 pages are still inside", with a "Start over" button.
+6. **Sources and help.** National Human Trafficking Hotline, RAINN, 911, the numbered source list and the credits. Then a typed receipt of the visit (facts unsealed, folders opened, time inside) that can be saved as an image. At the very bottom a small vault door swings shut on "About 2,500,000 pages are still inside", with a "Start over" button.
 
 ## Design
 
@@ -66,13 +67,15 @@ Tommy's Honors Issues Project final: an interactive statistics website about the
 
 ## Code map (inside `<script>` in index.html)
 
-`FACE`, `PAGES`, `FACTS` (24), `FOLDERS`, `EXTRA`, `WHISPERS` → helpers (`rng`, `shuffle`, `vnoise`) → `Mem` → `Sound` → `Voice` → `Tilt` → `makeGrid` → `Card`, `Stamp`, `Whisper` → `GLPost` → `Face` → `Portrait` → `Wall` → `CHARTS`, `Panel` → `sealHead`, `decode` → `Skim` → `Docket` → `Pile` → `Light` → `Ash` → `Ctrl` → `Pre` → rooms and `onScroll` → exit intent → `Vault` → keys → envelopes → branches → closing door → `IntersectionObserver` → `rebuild()`.
+`FACE`, `PAGES`, `FACTS` (24), `FOLDERS`, `EXTRA`, `WHISPERS` → helpers (`rng`, `shuffle`, `vnoise`) → `Mem` → `Sound` → `Voice` → `Tilt` → `makeGrid` → `Card`, `Stamp`, `Whisper` → `GLPost` → `Face` → `Portrait` → `Wall` → `CHARTS`, `Panel` → `sealHead`, `decode` → `Skim` → `Docket` → `Marker` → `Pile` → `Light` → `Ash` → `Ctrl` → `Pre` → rooms and `onScroll` → exit intent → `Vault` → keys → envelopes → branches → receipt → closing door → loupe → watching eyes → print brief → `Stage` → `IntersectionObserver` → `rebuild()`.
 
 Version 4 notes:
 
 - Headings with `data-decode` start as black bars (`sealHead`) that peel off word by word (`decode`).
 - `Skim`: on desktop, text scrolled past faster than about 4,500px a second is redacted until the visitor holds still.
 - `Mem` keeps the unsealed facts and a visit count in `localStorage` under `underseal`. Adding `?fresh` to the address ignores and never writes it: use that when presenting.
+- Stage tools: C toggles class mode (larger text), S turns the scares off, and P opens the presenter view, a second window with notes, a timer and buttons that drive the site through `postMessage`. The presenter notes are the `ROOMS` list in the first `<script>`; edit them there. `?class` starts in class mode.
+- Also new: a loupe on the Evidence Wall that reads each folder's sources, one lights-snap per visit in the Dark Room, red eyes that open at the edge of the later rooms, a tab icon that becomes an eye while the tab is hidden, a "days since the deadline" line on the Docket's last card (30 days after Nov 19, 2025), haptics on Android, and a print stylesheet that prints a plain case brief.
 - No GSAP or Lenis. Everything new is vanilla, so a blocked CDN cannot break it.
 
 ## Data
@@ -112,14 +115,12 @@ Version 4 notes:
 ## What's left
 
 - [ ] Recheck the Epstein Files Transparency Act II. It was awaiting the president as of Dec 11, 2026. If it's signed, update the solutions list, the government table and the `EXTRA.f` note.
+- [ ] Not built yet from the version 4 plan: smooth inertial scrolling, sources as evidence tags, a room-by-room soundtrack, a link preview image (Open Graph), and a phone polish pass.
 - [ ] Ideas Tommy hasn't approved yet:
-  - lights snap on (one flash, once per visit)
   - sound that pans left and right with the face
   - something crawling in the pile
   - red strings that pulse like veins
   - tilt for the wall and the lights
-  - a link preview and padlock favicon (Open Graph tags need this final URL)
-  - a class or projector mode
   - a closing quiz
 - [ ] Optional: add Open Graph and Twitter meta tags with a preview image now that the address is final.
 - Known limits:
