@@ -589,6 +589,12 @@ body.day #rail button::before{border-color:#6b6359}
 #ctrl button{display:inline-flex;align-items:center;gap:8px;min-width:44px;min-height:44px;padding:8px 14px;border:1px solid #4a4640;border-radius:999px;background:rgba(10,10,10,.88);color:#e4ddd0;font-size:14px}
 #ctrl button[aria-pressed=true]{border-color:var(--hot)}
 #ctrl svg{width:18px;height:18px;flex:none}
+body.cls #grain{display:none}
+body.cls .wallhead,body.cls .pilehead,body.cls .dkhead>div,body.cls .mkpage,body.cls .mkst,body.cls #mkres,body.cls .lcap,body.cls .sol,body.cls .gov,body.cls #sources .fin,body.cls .panel{zoom:1.2}
+body.cls .dk{width:min(560px,86vw)}body.cls .dk p{font-size:23px}body.cls .dk h3{font-size:54px}body.cls .dksrc{font-size:16px}
+body.cls .cline{font-size:21px}body.cls .cnum{font-size:56px}body.cls .card{width:min(420px,calc(100% - 32px))}
+body.cls .fsum{font-size:19px}body.cls .fname{font-size:32px}
+body.cls #status,body.cls #intro{font-size:20px}body.cls .whisper{font-size:19px}
 @media (max-width:600px){#ctrl .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#ctrl button{padding:8px 12px}}
 </style>
 <nav id="rail" aria-label="Rooms" hidden>
@@ -603,12 +609,74 @@ body.day #rail button::before{border-color:#6b6359}
 <div id="ctrl" class="tw" hidden>
   <button id="mute" type="button" aria-pressed="false" title="Sound (M)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9c1.5 1.6 1.5 4.4 0 6M19 6c3 3.2 3 8.8 0 12"/></svg><span class="lbl">Sound on</span></button>
   <button id="lamp" type="button" aria-pressed="false" title="Lights (L)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.8.6 1.5 1.6 1.5 2.6V17h4v-.5c0-1 .7-2 1.5-2.6A6 6 0 0 0 12 3z"/></svg><span class="lbl">Lights off</span></button>
+  <button id="clsb" type="button" aria-pressed="false" title="Class mode (C). Presenter view: P"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M12 16v4M8 20h8"/></svg><span class="lbl">Class mode off</span></button>
   <button id="tiltb" type="button" aria-pressed="false" title="Tilt" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2" transform="rotate(-14 12 12)"/><path d="M11.2 17.6h2"/></svg><span class="lbl">Tilt off</span></button>
 </div>
 
+<script>
+/* Presenter view: opened from the site with P. It shows notes and drives the site in the other window. */
+if (/[?&]presenter\b/.test(location.search)){
+  window.PRESENTER = true;
+  document.title = 'Under Seal: presenter';
+  const ROOMS = [
+    ['vault', 'The Vault', ['Content note: the site discusses the sexual abuse of minors. No graphic detail, and every number is sourced.', 'The dial years: 2005 police are called, 2008 the deal is sealed, 2019 he is arrested, 2025 the files are ordered out.', 'About 6,000,000 pages on file. About 2,500,000 still withheld (DOJ, July 2026).']],
+    ['dark', 'The Dark Room', ['The face is built from redaction bars. Black bars are withheld pages: about 42%.', 'Red-edged bars open the 24 facts. Each fact unsealed burns bars off the face.', 'Key numbers: more than 1,000 victims (DOJ and FBI, 2025). Some as young as 14. An 18-month sentence, 13 months served.']],
+    ['wall', 'The Evidence Wall', ['Six folders: Survivors, The 2008 Deal, The Money, The Jail, The Files, Accountability.', 'The Money: banks paid survivors more than his estate did.', 'The 2008 Deal: out of jail 12 hours a day, six days a week.']],
+    ['docket', 'The Docket', ['16 entries in order, 1985 to December 2026.', '2008: the sealed deal. 2019: a judge rules it broke the Crime Victims\' Rights Act.', 'Nov 18 2025: the House votes 427 to 1. Dec 1 2026: 419 to 4, and the Senate is unanimous.']],
+    ['marker', 'Your turn', ['Ask someone to pick 5 of the 12 lines to black out.', '5 of 12 is about 42%: the share of the files DOJ still withholds.']],
+    ['pile', 'The Pile', ['Each sheet stands for 20,000 pages.', '3,500,000 pages released. 2,500,000 withheld (DOJ court filing, July 2, 2026).']],
+    ['light', 'Into the Light', ['1,000 lights: one for each victim the DOJ and FBI counted.', 'Solutions by others (5), my solutions (3), insanely impossible (3).', 'Government: who makes, enforces and interprets the laws, and what each did.']],
+    ['sources', 'Sources and help', ['Help lines are here.', 'Every number links to its source.', 'The receipt shows what we unsealed today. The door closes on what is still inside.']]
+  ];
+  document.body.className = ''; document.body.removeAttribute('class');
+  document.body.innerHTML = '<style>body{margin:0;overflow:auto;background:#0c0b09;color:#ebe6dc;font:18px/1.5 "Source Serif 4",Georgia,serif}#pv{max-width:640px;margin:0 auto;padding:20px}#pv h1{margin:0;font:700 34px/1.1 "Stardos Stencil","Arial Black",sans-serif;color:#f1eadd}#pvk{margin:0 0 4px;font:14px "Special Elite",monospace;color:#9b9386}#pvt{font:700 44px/1 "Special Elite",monospace;color:#ff5a62;font-variant-numeric:tabular-nums}#pvn{margin:16px 0;padding:0 0 0 22px;font-size:21px;line-height:1.45}#pvn li{margin-bottom:10px}#pv .row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}#pv button{min-height:48px;padding:10px 16px;border:1px solid #4a4640;border-radius:10px;background:#1b1916;color:#efe8dc;font:16px "Special Elite",monospace;cursor:pointer}#pv button.big{flex:1;min-width:140px;font-size:20px;border-color:#e0202b}#pv button:disabled{opacity:.4}#pvs{font:14px "Special Elite",monospace;color:#9b9386}#pvnx{color:#d0c7b7}.top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px}</style>' +
+    '<div id="pv"><div class="top"><div><p id="pvk"></p><h1 id="pvh"></h1></div><div id="pvt">0:00</div></div><ol id="pvn"></ol><p id="pvnx"></p>' +
+    '<div class="row"><button id="pvp">&larr; Back</button><button id="pvx" class="big">Next &rarr;</button></div>' +
+    '<div class="row"><button data-m="fact">Unseal a fact</button><button data-m="lights">Room lights</button><button data-m="close">Close card or folder</button><button data-m="mute">Sound</button><button data-m="cls">Class mode</button><button data-m="calm">Scares</button><button id="pvr">Reset timer</button></div>' +
+    '<p id="pvs"></p></div>';
+  const q = s => document.querySelector(s);
+  let cur = 0, t0 = 0, got = 0, lastMove = 0;
+  const send = m => { if (window.opener && !window.opener.closed) window.opener.postMessage(Object.assign({ us: 1 }, m), '*'); };
+  function show(){
+    const r = ROOMS[cur];
+    q('#pvk').textContent = 'Room ' + (cur + 1) + ' of ' + ROOMS.length; q('#pvh').textContent = r[1];
+    q('#pvn').innerHTML = r[2].map(x => '<li>' + x.replace(/</g, '&lt;') + '</li>').join('');
+    q('#pvnx').textContent = cur < ROOMS.length - 1 ? 'Next: ' + ROOMS[cur + 1][1] : 'Last room.';
+    q('#pvp').disabled = cur < 2; q('#pvx').disabled = cur === ROOMS.length - 1;
+  }
+  function move(d){
+    const n = Math.max(0, Math.min(ROOMS.length - 1, cur + d));
+    if (n === cur) return;
+    if (!t0) t0 = Date.now();
+    lastMove = Date.now();
+    if (cur === 0) send({ t: 'vault' });
+    if (n > 0) send({ t: 'go', id: ROOMS[n][0], wait: cur === 0 });
+    cur = n; show();
+  }
+  q('#pvx').onclick = () => move(1); q('#pvp').onclick = () => move(-1);
+  q('#pvr').onclick = () => { t0 = Date.now(); };
+  document.querySelectorAll('[data-m]').forEach(b => { b.onclick = () => send({ t: b.dataset.m }); });
+  addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown'){ e.preventDefault(); move(1); } else if (e.key === 'ArrowLeft' || e.key === 'PageUp'){ e.preventDefault(); move(-1); } });
+  addEventListener('message', e => {
+    const m = e.data;
+    if (!m || m.us !== 2) return;
+    got = Date.now();
+    const i = m.vault ? ROOMS.findIndex(r => r[0] === m.room) : 0;
+    if (i >= 0 && i !== cur && Date.now() - lastMove > 2500){ cur = i; show(); }
+    q('#pvs').textContent = 'Connected. Facts unsealed: ' + m.facts + ' of 24. Sound ' + (m.muted ? 'off' : 'on') + '. Class mode ' + (m.cls ? 'on' : 'off') + '. Scares ' + (m.calm ? 'off' : 'on') + '.';
+  });
+  setInterval(() => {
+    if (t0){ const s = Math.floor((Date.now() - t0) / 1000); q('#pvt').textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+    if (Date.now() - got > 3000) q('#pvs').textContent = 'Not connected. Open this window from the site by pressing P.';
+    send({ t: 'ping' });
+  }, 1000);
+  show();
+}
+</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
 <script>
-{
+app: {
+if (window.PRESENTER) break app;
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -691,7 +759,7 @@ function shuffle(a, r){ for (let i = a.length - 1; i > 0; i--){ const j = Math.f
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const mmss = ms => { const s = Math.floor(ms / 1000); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
 function vnoise(x){ const i = Math.floor(x), f = x - i, u = f * f * (3 - 2 * f), h = n => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); }; return h(i) * (1 - u) + h(i + 1) * u; }
-const STATS = { stamps: 0, t0: 0 };
+const STATS = { stamps: 0, t0: 0 }, MODE = { cls: false, calm: false };
 const showNext = () => { $('#next1').hidden = false; Tilt.hideOffer(); };
 
 /* ---------- Memory: the facts you unsealed stay unsealed on your next visit. Kept only in this browser; add ?fresh to the address to ignore it. ---------- */
@@ -1583,7 +1651,7 @@ const Face = (() => {
       }
     } else {
       mouthO = Math.max(0, mouthO - dt * (snapped ? 9 : 0.45));
-      if (t > screamAt && !lightOn && burn < 0.02 && !Card.open){ scream = 1; screamHeld = 0; snapped = false; Sound.whisper(); }
+      if (t > screamAt && !lightOn && burn < 0.02 && !Card.open && !MODE.calm){ scream = 1; screamHeld = 0; snapped = false; Sound.whisper(); }
     }
     if (!tearAt) tearAt = t + 7000;
     if (t > tearAt && burn < 0.02){ spawnTear(); tearAt = t + 9000 + Math.random() * 7000; }
@@ -1592,7 +1660,7 @@ const Face = (() => {
   }
 
   function haunt(t, idle){
-    if (RM || on || burn > 0.15 || intro) return;
+    if (RM || on || burn > 0.15 || intro || MODE.calm) return;
     if (t > scanAt){ if (scanAt){ scanT = t; Sound.scan(); } scanAt = t + (scanAt ? 26000 + Math.random() * 10000 : 17000); }
     if (t > redAt){
       if (redAt){
@@ -1671,7 +1739,7 @@ const Face = (() => {
     if (!RM) life(t, dt);
     const idle = RM || intro ? 0 : clamp((t - lastMove - 10000) / 4000, 0, 1);
     let f = 1;
-    if (!RM && !on && !intro){
+    if (!RM && !on && !intro && !MODE.calm){
       if (t > flickAt){ if (flickAt) flickT = t; flickAt = t + 20000 + Math.random() * 20000; }
       const e = t - flickT;
       if (e < 110) f = 0; else if (e < 170) f = 0.7; else if (e < 250) f = 0;
@@ -2599,10 +2667,10 @@ function onScroll(){
   });
 }
 addEventListener('scroll', onScroll, { passive: true });
-document.addEventListener('visibilitychange', () => { document.title = document.hidden ? 'Come back.' : 'Under Seal'; });
+document.addEventListener('visibilitychange', () => { document.title = document.hidden && !MODE.calm ? 'Come back.' : 'Under Seal'; });
 let exitAt = -1e9;
 document.addEventListener('mouseout', e => {
-  if (e.relatedTarget || e.clientY > 6 || !Vault.done) return;
+  if (e.relatedTarget || e.clientY > 6 || !Vault.done || MODE.calm) return;
   const t = performance.now();
   if (t - exitAt < 30000) return;
   exitAt = t;
@@ -2833,6 +2901,56 @@ addEventListener('keydown', e => {
     if (!RM){ setTimeout(() => Sound.creak(), 100); setTimeout(() => Sound.thunk(), 1550); }
   }), { threshold: 0.6 }).observe(el);
   $('#again').addEventListener('click', () => { Mem.reset(); try { history.scrollRestoration = 'manual'; } catch (e){} scrollTo(0, 0); location.reload(); });
+})();
+
+/* ---------- Class mode (C): larger text for a projector. S turns the scares off. P opens the presenter view. ---------- */
+const Stage = (() => {
+  const btn = $('#clsb'), note = $('#exitw');
+  let pv = null, nt = 0, k = 0;
+  function say(text){ note.textContent = text; note.classList.add('on'); clearTimeout(nt); nt = setTimeout(() => note.classList.remove('on'), 3600); }
+  function cls(v){
+    MODE.cls = v; document.body.classList.toggle('cls', v);
+    btn.setAttribute('aria-pressed', String(v)); btn.querySelector('.lbl').textContent = v ? 'Class mode on' : 'Class mode off';
+    rebuild();
+    say(v ? 'Class mode on: larger text. S turns the scares off. P opens presenter view.' : 'Class mode off.');
+  }
+  function calm(v){ MODE.calm = v; if (v) Voice.stop(); say(v ? 'Scares off.' : 'Scares on.'); }
+  function present(){
+    Sound.init(); Voice.prime();
+    pv = window.open(location.pathname + '?presenter', 'underseal-presenter', 'width=600,height=820');
+    if (!pv) say('The browser blocked the presenter window. Allow pop-ups for this page.');
+  }
+  function fact(){
+    const bs = $$('#evlist button'), before = $('#cnt').textContent;
+    for (; k < bs.length; ){ bs[k++].click(); if ($('#cnt').textContent !== before) break; }
+  }
+  function report(){
+    if (!pv || pv.closed) return;
+    pv.postMessage({ us: 2, room, vault: Vault.done, facts: $('#cnt').textContent, muted: Sound.muted, cls: MODE.cls, calm: MODE.calm }, '*');
+  }
+  addEventListener('message', e => {
+    const m = e.data;
+    if (!m || m.us !== 1 || !pv || e.source !== pv) return;
+    if (m.t === 'vault'){ if (Pre.on) $('#pres').click(); setTimeout(() => { if (!Vault.done) $('#enter').click(); }, 900); }
+    else if (m.t === 'go'){ const run = () => { if (Vault.done){ Panel.close(); Card.hide(); go(m.id); } else setTimeout(run, 400); }; run(); }
+    else if (m.t === 'fact'){ if (Vault.done && room === 'dark') fact(); }
+    else if (m.t === 'lights') Ctrl.toggleLights();
+    else if (m.t === 'mute') Ctrl.toggleMute();
+    else if (m.t === 'close'){ Panel.close(); Card.hide(); }
+    else if (m.t === 'cls') cls(!MODE.cls);
+    else if (m.t === 'calm') calm(!MODE.calm);
+    report();
+  });
+  btn.addEventListener('click', () => cls(!MODE.cls));
+  addEventListener('keydown', e => {
+    if (e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
+    const key = e.key.toLowerCase();
+    if (key === 'p') present();
+    else if (key === 'c' && Vault.done) cls(!MODE.cls);
+    else if (key === 's' && Vault.done) calm(!MODE.calm);
+  });
+  if (/[?&]class\b/.test(location.search)) setTimeout(() => cls(true), 0);
+  return { report };
 })();
 
 /* ---------- Start ---------- */
