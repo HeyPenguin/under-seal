@@ -1204,11 +1204,15 @@ const Face = (() => {
     const Z = dep * DZ, x1 = X * cY + Z * sY, z1 = Z * cY - X * sY, y2 = Y * cP + z1 * sP, k = 1 + (z1 * cP - Y * sP) * 0.0011;
     O3.x = x1 * k - X; O3.y = y2 * k - Y;
   }
-  function surf(u, v, out){
+  function surfD(u, v, dep, out){
     const x = L.gx + u * grid.cols * L.s, y = L.gy + v * grid.rows * L.s, c = center();
-    off3(x - c.x, y - c.y, depthAt(u, v));
+    off3(x - c.x, y - c.y, dep);
     out.x = x + O3.x; out.y = y + O3.y; return out;
   }
+  const surf = (u, v, out) => surfD(u, v, depthAt(u, v), out);
+  /* The bars over each eye are left out, so the relief has two real sockets for the eyes to sit in. */
+  const inEye = (u, v) => !!FACE.eyes && FACE.eyes.some(q => { const a = (u - q[0]) / 0.04, b = (v - q[1]) / 0.019; return a * a + b * b < 1; });
+  const eyeF = [];
   const center = () => ({ x: L.px + L.pw / 2, y: L.py + L.ph / 2 });
   const zoom = t => (RM ? 1 : 1 + 0.006 * Math.sin(t / 2600)) * creep * (t - snapT < 300 ? 1.3 : 1);
   function toScreen(x, y, Z){ const c = center(); return { x: c.x + (x - c.x) * Z, y: c.y + (y - c.y) * Z }; }
@@ -1225,6 +1229,7 @@ const Face = (() => {
       const cx = L.gx + x * s + s / 2 + (r() - 0.5) * s * 0.12 * (1 - k), cy = L.gy + y * s + s / 2;
       const u = (x + 0.5) / cols, v = (y + 0.5) / rows, du = (u - mu) / 0.17, dv = (v - mv) * 60;
       const jw = (Math.abs(du) < 1 ? Math.cos(du * Math.PI / 2) ** 2 : 0) * clamp(dv / 1.2, 0, 1) * (1 - clamp((dv - 10) / 4, 0, 1));
+      if (!grid.ph && inEye(u, v)) continue;
       cell[y * cols + x] = bars.length;
       bars.push({ x: cx - bw / 2, y: cy - bh / 2, w: bw, h: bh, cx, cy, k, c: x, r: y, kind: 0, f: -1, open: false, ph: r() * 6.283, ox: 0, oy: 0, vx: 0, vy: 0, dep: depthAt(u, v), jw, dx: 0, dy: 0, ad: 0, af: 1, aD: 0, g: -1, gd: 0, gone: 0, goneT: 0, sp: 0 });
     }
@@ -1424,26 +1429,24 @@ const Face = (() => {
     g.restore();
   }
 
-  /* One eye, drawn like a real one: bloodshot white, red iris with fibers, a pupil that reacts to light, wet glints and a heavy upper lid. */
+  /* One eye, drawn like a real one and set back inside its socket: (rx, ry) is the socket's rim, (bx, by) the eyeball behind it.
+     The ball slides inside the opening as the head turns, and the rim shades it. */
   const gaze = [{ x: 0, y: 0, jx: 0, jy: 0, jt: 0 }, { x: 0, y: 0, jx: 0, jy: 0, jt: 0 }];
   const VEINS = [0, 1].map(k => { const r = rng(40 + k); return Array.from({ length: 8 }, () => [r(), r(), r(), r()]); });
-  function drawEye(e, k, lx, ly, seen, lit, t, dt, Z){
-    const EW = L.s * 4.5 * Z, EH = L.s * 2.5 * Z, gz = gaze[k];
-    const dx = lx - e.x, dy = ly - e.y, d = Math.hypot(dx, dy) || 1, amt = Math.min(1, d / (L.s * 9));
-    if (t > gz.jt){ gz.jt = t + 350 + Math.random() * 1300; gz.jx = (Math.random() - 0.5) * 0.09; gz.jy = (Math.random() - 0.5) * 0.07; }
-    const kk = dt ? 1 - Math.exp(-dt / 0.07) : 1;
-    gz.x += (dx / d * amt + gz.jx - gz.x) * kk; gz.y += (dy / d * amt + gz.jy - gz.y) * kk;
-    const ix = gz.x * EW * 0.2, iy = gz.y * EH * 0.17, ir = EH * 0.6, pr = ir * (0.5 - 0.26 * lit) * (1 + 0.04 * Math.sin(t / 240)), rot = k ? -0.15 : 0.15;
-    const lid = () => { g.beginPath(); g.moveTo(-EW / 2, EH * 0.08); g.quadraticCurveTo(-EW * 0.05, -EH * 0.92, EW / 2, -EH * 0.02); g.quadraticCurveTo(EW * 0.05, EH * 0.9, -EW / 2, EH * 0.08); g.closePath(); };
-    g.save(); g.translate(e.x, e.y); g.rotate(rot); g.globalAlpha = seen;
-    lid(); g.save(); g.clip();
-    const b = 0.3 + 0.7 * lit, sc = g.createRadialGradient(ix * 0.5, iy * 0.5, EH * 0.2, 0, 0, EW * 0.6);
+  function drawEye(k, rx, ry, bx, by, S, alpha, lit, ux, uy, t){
+    const AW = S * 3.5, AH = S * 1.95, gz = gaze[k], ir = AH * 0.6, rot = k ? -0.12 : 0.12;
+    const ox = bx - rx, oy = by - ry, ix = ox + gz.x * AW * 0.2, iy = oy + gz.y * AH * 0.16, pr = ir * (0.5 - 0.26 * lit) * (1 + 0.04 * Math.sin(t / 240));
+    const cr = Math.cos(rot), sr = Math.sin(rot), out = { x: rx + ix * cr - iy * sr, y: ry + ix * sr + iy * cr };
+    if (alpha < 0.03) return out;
+    g.save(); g.translate(rx, ry); g.rotate(rot); g.globalAlpha = alpha;
+    g.beginPath(); g.moveTo(-AW / 2, AH * 0.06); g.quadraticCurveTo(-AW * 0.05, -AH * 0.9, AW / 2, -AH * 0.02); g.quadraticCurveTo(AW * 0.05, AH * 0.88, -AW / 2, AH * 0.06); g.closePath(); g.clip();
+    const b = 0.3 + 0.7 * lit, sc = g.createRadialGradient(ix * 0.5 + ox * 0.5, iy * 0.5 + oy * 0.5, AH * 0.2, ox, oy, AW * 0.62);
     sc.addColorStop(0, 'rgb(' + (215 * b | 0) + ',' + (200 * b | 0) + ',' + (190 * b | 0) + ')'); sc.addColorStop(0.6, 'rgb(' + (150 * b | 0) + ',' + (95 * b | 0) + ',' + (88 * b | 0) + ')'); sc.addColorStop(1, 'rgb(' + (60 * b | 0) + ',' + (14 * b | 0) + ',' + (14 * b | 0) + ')');
-    g.fillStyle = sc; g.fillRect(-EW, -EH, EW * 2, EH * 2);
-    g.strokeStyle = 'rgba(170,20,24,' + (0.35 + 0.3 * lit).toFixed(2) + ')'; g.lineWidth = Math.max(0.5, EH * 0.025);
+    g.fillStyle = sc; g.fillRect(-AW, -AH, AW * 2, AH * 2);
+    g.strokeStyle = 'rgba(170,20,24,' + (0.35 + 0.3 * lit).toFixed(2) + ')'; g.lineWidth = Math.max(0.5, AH * 0.025);
     for (const v of VEINS[k]){
-      const side = v[0] < 0.5 ? -1 : 1, y0 = (v[1] - 0.5) * EH * 0.9;
-      g.beginPath(); g.moveTo(side * EW * 0.5, y0); g.quadraticCurveTo(side * EW * (0.3 + v[2] * 0.1), y0 + (v[3] - 0.5) * EH * 0.5, ix + side * ir * (1.02 + v[2] * 0.3), iy + (v[3] - 0.5) * EH * 0.5); g.stroke();
+      const side = v[0] < 0.5 ? -1 : 1, y0 = oy + (v[1] - 0.5) * AH * 0.9;
+      g.beginPath(); g.moveTo(ox + side * AW * 0.55, y0); g.quadraticCurveTo(ox + side * AW * (0.3 + v[2] * 0.1), y0 + (v[3] - 0.5) * AH * 0.5, ix + side * ir * (1.02 + v[2] * 0.3), iy + (v[3] - 0.5) * AH * 0.5); g.stroke();
     }
     const ig = g.createRadialGradient(ix, iy, pr * 0.6, ix, iy, ir);
     ig.addColorStop(0, '#ff6a4a'); ig.addColorStop(0.35, '#e0202b'); ig.addColorStop(0.8, '#8c0a12'); ig.addColorStop(0.93, '#2a0306'); ig.addColorStop(1, '#0a0102');
@@ -1457,19 +1460,25 @@ const Face = (() => {
     const pg = g.createRadialGradient(ix, iy, pr * 0.7, ix, iy, pr * 1.08);
     pg.addColorStop(0, '#000'); pg.addColorStop(1, 'rgba(0,0,0,0)');
     g.fillStyle = pg; g.beginPath(); g.arc(ix, iy, pr * 1.08, 0, 6.283); g.fill();
-    const hx = ix + dx / d * ir * 0.34 * amt - ir * 0.12, hy = iy + dy / d * ir * 0.3 * amt - ir * 0.22;
-    g.fillStyle = 'rgba(255,255,255,' + (0.55 + 0.4 * lit).toFixed(2) + ')'; g.beginPath(); g.ellipse(hx, hy, ir * 0.17, ir * 0.11, -0.5, 0, 6.283); g.fill();
+    g.fillStyle = 'rgba(255,255,255,' + (0.55 + 0.4 * lit).toFixed(2) + ')'; g.beginPath(); g.ellipse(ix + ux * ir * 0.34 - ir * 0.12, iy + uy * ir * 0.3 - ir * 0.22, ir * 0.17, ir * 0.11, -0.5, 0, 6.283); g.fill();
     g.fillStyle = 'rgba(255,255,255,.3)'; g.beginPath(); g.arc(ix + ir * 0.3, iy + ir * 0.36, ir * 0.06, 0, 6.283); g.fill();
-    const ls = g.createLinearGradient(0, -EH * 0.6, 0, EH * 0.25);
-    ls.addColorStop(0, 'rgba(0,0,0,.92)'); ls.addColorStop(0.45, 'rgba(0,0,0,.45)'); ls.addColorStop(1, 'rgba(0,0,0,0)');
-    g.fillStyle = ls; g.fillRect(-EW, -EH, EW * 2, EH * 2);
+    const sh = g.createRadialGradient(0, AH * 0.1, AH * 0.3, 0, 0, AW * 0.56);
+    sh.addColorStop(0, 'rgba(0,0,0,0)'); sh.addColorStop(0.5, 'rgba(0,0,0,.3)'); sh.addColorStop(1, 'rgba(0,0,0,.96)');
+    g.fillStyle = sh; g.fillRect(-AW, -AH, AW * 2, AH * 2);
+    const ls = g.createLinearGradient(0, -AH * 0.6, 0, AH * 0.2);
+    ls.addColorStop(0, 'rgba(0,0,0,.95)'); ls.addColorStop(0.5, 'rgba(0,0,0,.45)'); ls.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = ls; g.fillRect(-AW, -AH, AW * 2, AH * 2);
     g.restore();
-    lid(); g.strokeStyle = '#000'; g.lineWidth = EH * 0.13; g.stroke();
-    g.beginPath(); g.moveTo(-EW * 0.42, EH * 0.2); g.quadraticCurveTo(EW * 0.04, EH * 0.6, EW * 0.44, EH * 0.1);
-    g.strokeStyle = 'rgba(255,190,180,' + (0.18 + 0.3 * lit).toFixed(2) + ')'; g.lineWidth = Math.max(0.6, EH * 0.035); g.stroke();
-    g.restore();
-    const cr = Math.cos(rot), sr = Math.sin(rot);
-    return { x: e.x + ix * cr - iy * sr, y: e.y + ix * sr + iy * cr };
+    return out;
+  }
+  /* The eyes are painted with the face, before the blocks in front of them, so the brow and cheeks overlap their edges. */
+  function eyesFace(t, lightsUp, RF){
+    const shut = t <= blinkUntil || (!!intro && t - intro.t0 < ASM + 250);
+    for (let k = 0; k < eyeF.length; k++){
+      const q = eyeF[k];
+      g.globalAlpha = 1; g.fillStyle = '#060403'; g.beginPath(); g.ellipse(q.rx, q.ry, L.s * 2.45, L.s * 1.5, 0, 0, 6.283); g.fill();
+      if (!shut) drawEye(k, q.rx, q.ry, q.bx, q.by, L.s, 1, lightsUp ? 1 : clamp(1 - (q.dist - RF * 0.5) / (RF * 0.6), 0, 1), q.ux, q.uy, t);
+    }
   }
 
   /* The face as a relief of blocks: shadows on the paper first, then each depth layer's side faces and tops, from far to near. */
@@ -1494,7 +1503,7 @@ const Face = (() => {
       }
       g.fill();
     }
-    for (let ly = 0; ly < LAY; ly++) for (let q = 4; q >= 0; q--){
+    for (let ly = 0; ly < LAY; ly++){ if (ly === 2) eyesFace(t, lightsUp, RF); for (let q = 4; q >= 0; q--){
       const list = q === 4 ? sol : bk[q];
       if (!list.length) continue;
       g.globalAlpha = q === 4 ? 1 : al[q];
@@ -1517,7 +1526,7 @@ const Face = (() => {
         g.rect(b.cx + b.dx - w / 2, b.y + b.dy, w, b.h);
       }
       g.fill();
-    }
+    } }
     g.globalAlpha = 1;
     if (!lightsUp && fz > 0.3){
       /* The edge of each block that faces the flashlight catches it. */
@@ -1570,6 +1579,16 @@ const Face = (() => {
     g.translate(c.x, c.y); g.scale(Z, Z); g.translate(-c.x, -c.y);
     if (paper) g.drawImage(paper, L.px, L.py, L.pw, L.ph);
     const bk = [[], [], [], []], wl = [], dis = [], sol = [];
+    eyeF.length = 0;
+    if (FACE.eyes && !grid.ph) for (let k = 0; k < 2; k++){
+      const e = FACE.eyes[k], d0 = depthAt(e[0], e[1]), gz = gaze[k];
+      surfD(e[0], e[1], d0 + 0.1, TP);
+      const rx = TP.x, ry = TP.y, ex = F.x - rx, ey = F.y - ry, ed = Math.hypot(ex, ey) || 1, amt = Math.min(1, ed / (L.s * 9)), kk = dt ? 1 - Math.exp(-dt / 0.07) : 1;
+      if (t > gz.jt){ gz.jt = t + 350 + Math.random() * 1300; gz.jx = (Math.random() - 0.5) * 0.09; gz.jy = (Math.random() - 0.5) * 0.07; }
+      gz.x += (ex / ed * amt + gz.jx - gz.x) * kk; gz.y += (ey / ed * amt + gz.jy - gz.y) * kk;
+      surfD(e[0], e[1], d0 - 0.18, TP);
+      eyeF.push({ rx, ry, bx: TP.x, by: TP.y, ux: ex / ed * amt, uy: ey / ed * amt, dist: ed });
+    }
     for (let i = 0; i < bars.length; i++){
       const b = bars[i];
       if ((b.kind === 2 && b.open) || b.gone) continue;
@@ -1674,8 +1693,8 @@ const Face = (() => {
         let I = intro ? 1.15 : (0.3 + 0.12 * Math.sin(t / 1700)) * (1 + 1.1 * idle + 2 * burn) * vis2 + talkO * 0.9;
         if (t < flareUntil) I = Math.max(I, 1.7 * Math.min(1, (flareUntil - t) / 900));
         /* Real eyes set into the pixel face: they follow the light, and the pupils tighten when it lands on them. */
-        const lit = intro ? 1 : clamp(1 - (dl - R * 0.5) / (R * 0.6), 0, 1), seen = clamp(Math.max(0.5 + I * 0.6, lit), 0, 1), iris = eyes.slice();
-        if (seen > 0.03) for (let k = 0; k < eyes.length; k++) iris[k] = drawEye(eyes[k], k, lx, ly, seen, lit, t, dt, Z);
+        const lit = intro ? 1 : clamp(1 - (dl - R * 0.5) / (R * 0.6), 0, 1), seen = clamp(0.5 + I * 0.6, 0, 1) * (1 - lit), iris = eyes.slice();
+        for (let k = 0; k < eyeF.length; k++){ const q = eyeF[k], r1 = toScreen(q.rx, q.ry, Z), r2 = toScreen(q.bx, q.by, Z); iris[k] = drawEye(k, r1.x, r1.y, r2.x, r2.y, L.s * Z, seen, lit, q.ux, q.uy, t); }
         if (I > 0.01){
           const ang = Math.atan2(ly - my, lx - mx), off = Math.min(2.6, L.s * 0.3), ox = Math.cos(ang) * off, oy = Math.sin(ang) * off;
           g.globalCompositeOperation = 'lighter';
@@ -1702,9 +1721,6 @@ const Face = (() => {
         for (const tr of tears){ if (tr.done) continue; surf(tr.u, tr.v, TP); const p = toScreen(TP.x, TP.y, Z); g.fillRect(p.x - 0.9, p.y - 0.9, 1.8, 1.8); }
         g.globalCompositeOperation = 'source-over';
       }
-    } else if (!intro && t > blinkUntil){
-      const eyes = eyesAt(Z);
-      for (let k = 0; k < eyes.length; k++) drawEye(eyes[k], k, lx, ly, 1, 1, t, dt, Z);
     }
     if (dis.length || motes.length){
       /* Bars burn at the edges and break into dust. */

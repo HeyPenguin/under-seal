@@ -20,7 +20,7 @@ Tommy's Honors Issues Project final: an interactive statistics website about the
    - Every released bar belongs to its nearest fact. Unsealing a fact burns those bars away as dust, for good. At 24 of 24 only the withheld bars (about 42%) are left, and the room says so.
    - Solid black bars are withheld pages (about 42%). Clicking one stamps WITHHELD, jolts the nearby bars and sends a shockwave through the image.
    - The face is a 3D relief. `depthAt` is its height map (dome, brow, eye sockets, nose, cheekbones, lips, chin), every bar sits at its depth, and `off3` turns the head in perspective toward the light. `drawBlocks` paints shadows, side faces and tops from far to near. It flattens for the intro and the burn (`fz`), and reduced motion keeps it flat.
-   - The eyes (`drawEye`) are drawn realistically on purpose, against the pixel face: bloodshot whites, red irises, pupils that tighten under the flashlight. They follow the light and glow in the dark.
+   - The eyes (`drawEye`) are drawn realistically on purpose, against the pixel face: bloodshot whites, red irises, pupils that tighten under the flashlight. They follow the light and glow in the dark. The bars over each eye are left out (`inEye`) so the relief has real sockets, and `eyesFace` paints the eyeballs set back inside them, before the nearer blocks.
    - Tears well up under an eye, run down the relief and drip off the jaw (`spawnTear`, `stepTear`, `bead`).
    - The face behaves like it is alive:
      - It turns its head toward your light.
