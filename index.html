@@ -589,6 +589,24 @@ body.day #rail button::before{border-color:#6b6359}
 #ctrl button{display:inline-flex;align-items:center;gap:8px;min-width:44px;min-height:44px;padding:8px 14px;border:1px solid #4a4640;border-radius:999px;background:rgba(10,10,10,.88);color:#e4ddd0;font-size:14px}
 #ctrl button[aria-pressed=true]{border-color:var(--hot)}
 #ctrl svg{width:18px;height:18px;flex:none}
+.micro{display:block;margin-top:7px;overflow:hidden;font-size:5px;line-height:1.2;white-space:nowrap;color:#5b4320;opacity:.85}
+#lens{position:fixed;left:0;top:0;z-index:46;display:grid;place-items:center;width:200px;height:200px;padding:28px;border-radius:50%;text-align:center;font-size:14px;line-height:1.3;color:var(--ink);background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.96),rgba(232,225,211,.97) 60%);box-shadow:0 0 0 5px #2b2e31,0 0 0 7px #7b8084,0 14px 30px rgba(0,0,0,.6);pointer-events:none}
+.lband{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='32'%3E%3Cpath d='M14 2c5 8 10 12 10 19a10 10 0 0 1-20 0C4 14 9 10 14 2z' fill='%23ffb04a' stroke='%23fff3d6' stroke-width='1.5'/%3E%3Cpath d='M14 14c2 4 5 6 5 9a5 5 0 0 1-10 0c0-3 3-5 5-9z' fill='%23fff3d6'/%3E%3C/svg%3E") 14 26,crosshair}
+#watch{position:fixed;z-index:29;display:flex;gap:13px;opacity:0;transition:opacity 1.4s;pointer-events:none}
+#watch.on{opacity:.85}
+#watch i{width:7px;height:7px;border-radius:50%;background:#ff3640;box-shadow:0 0 10px 3px rgba(255,30,40,.7)}
+.lcap{background:radial-gradient(ellipse 70% 130% at 50% -30%,rgba(255,190,110,.34),transparent 70%)}
+#brief{display:none}
+@media print{
+  html,body{background:#fff!important;color:#000!important;overflow:visible!important}
+  body>*:not(#brief){display:none!important}
+  #brief{display:block;font:11pt/1.4 Georgia,serif;color:#000}
+  #brief h1{font:700 22pt Georgia,serif;margin:0 0 4pt}#brief h2{font:700 13pt Georgia,serif;margin:16pt 0 6pt;border-bottom:1.5pt solid #000}
+  #brief ol,#brief ul{margin:0;padding-left:18pt}#brief li{margin-bottom:4pt;break-inside:avoid}
+  #brief small{color:#444;font-size:9pt}#brief a{color:#000}
+}
+@media (max-width:600px){#clsb{display:none}#shake{margin-left:0}}
+@media (max-width:699px){#dark #status{bottom:66px;max-width:calc(100% - 32px)}#dark .next:not(#tiltcta){bottom:132px}#dark .card{bottom:186px}}
 body.cls #grain{display:none}
 body.cls .wallhead,body.cls .pilehead,body.cls .dkhead>div,body.cls .mkpage,body.cls .mkst,body.cls #mkres,body.cls .lcap,body.cls .sol,body.cls .gov,body.cls #sources .fin,body.cls .panel{zoom:1.2}
 body.cls .dk{width:min(560px,86vw)}body.cls .dk p{font-size:23px}body.cls .dk h3{font-size:54px}body.cls .dksrc{font-size:16px}
@@ -1141,7 +1159,7 @@ const Face = (() => {
   let on = false, vis = false, live = false, raf = 0, focus = -1, glitch = 0, down = null, lastT = 0, lastTouch = -1e9;
   let flickAt = 0, flickT = -1e9, glitchAt = 0, lastMove = 0, startAt = 0;
   let scanAt = 0, scanT = -1e9, redAt = 0, red = null, beatAt = 0, eyeHitAt = -1e9, blinkAt = 0, blinkUntil = 0, whisperAt = 0, wi = 0;
-  let burn = 0, burnPrev = 0, crackAt = 0;
+  let burn = 0, burnPrev = 0, crackAt = 0, snapAt = 0, snapT = -1e9;
   let intro = null, amb = 0, creep = 1, creptAt = 1, awayFrom = 0, onFace = true;
   let yaw = 0, pitch = 0, yawPx = 0, pitchPx = 0, mouthO = 0, talkO = 0, scream = 0, screamAt = 0, screamHeld = 0, snapped = false;
   let tearAt = 0, tearSide = 0, flareUntil = 0, wave = { x: 0, y: 0, t: -1e9, s: 0 }, ghost = null, gctx = null;
@@ -1168,7 +1186,7 @@ const Face = (() => {
     return d;
   }
   const center = () => ({ x: L.px + L.pw / 2, y: L.py + L.ph / 2 });
-  const zoom = t => (RM ? 1 : 1 + 0.006 * Math.sin(t / 2600)) * creep;
+  const zoom = t => (RM ? 1 : 1 + 0.006 * Math.sin(t / 2600)) * creep * (t - snapT < 300 ? 1.3 : 1);
   function toScreen(x, y, Z){ const c = center(); return { x: c.x + (x - c.x) * Z, y: c.y + (y - c.y) * Z }; }
   function toFace(x, y, Z){ const c = center(); return { x: c.x + (x - c.x) / Z, y: c.y + (y - c.y) / Z }; }
   const mouthPos = () => ({ x: L.gx + FACE.mouth[0] * grid.cols * L.s + yawPx * 0.9, y: L.gy + FACE.mouth[1] * grid.rows * L.s + pitchPx * 0.9 });
@@ -1736,6 +1754,12 @@ const Face = (() => {
     if (sparks.length > 400) sparks.splice(0, sparks.length - 400);
     burnPrev = burn;
     if (intro) runIntro(t);
+    /* Once per visit the room lights snap on for a quarter of a second, with the face much closer. */
+    if (!RM && !intro && !on && !MODE.calm && burn < 0.02 && snapAt >= 0){
+      if (!snapAt) snapAt = t + 28000 + Math.random() * 30000;
+      else if (t > snapAt && !Card.open){ snapAt = -1; snapT = t; flareUntil = t + 1000; Sound.buzz(); Sound.lurch(); }
+    }
+    if (snapAt === -1){ if (t - snapT < 260) amb = 1; else { amb = 0; snapAt = -2; } }
     if (!RM) life(t, dt);
     const idle = RM || intro ? 0 : clamp((t - lastMove - 10000) / 4000, 0, 1);
     let f = 1;
@@ -2194,7 +2218,7 @@ const Docket = (() => {
     return '<article class="dk"><h3 class="st">' + esc(e.d) + '</h3>' + e.t.map(t => '<p class="tw"><span class="rx">' + esc(t) + '</span></p>').join('') +
       (e.vote ? hemi(e.vote[0], e.vote[1]) + '<p class="hkey tw"><span><i></i>' + e.vote[0] + ' yes</span><span><i class="n"></i>' + e.vote[1] + ' no</span>' + (e.senate ? '<span>Senate: unanimous</span>' : '') + '</p>' : '') +
       '<p class="dksrc tw">' + src.map(s => '<a href="' + esc(s.u) + '" rel="noopener">' + esc(s.s) + '</a>').join('') + '</p></article>';
-  }).join('') + '<p class="dkend st">The docket is still open.<small>About ' + (PAGES.withheld * 1e6).toLocaleString('en-US') + ' pages are still withheld.</small></p>';
+  }).join('') + '<p class="dkend st">The docket is still open.<small>About ' + (PAGES.withheld * 1e6).toLocaleString('en-US') + ' pages are still withheld.</small><small>The 2025 law gave DOJ 30 days to release the records. That deadline was ' + Math.max(0, Math.floor((Date.now() - Date.UTC(2025, 11, 19)) / 864e5)).toLocaleString('en-US') + ' days ago.</small></p>';
   const cards = $$('.dk'), CELLS = 11, yearEl = $('#dkyear');
   flapEl.innerHTML = '<span></span>'.repeat(CELLS);
   const cells = [...flapEl.children];
@@ -2667,7 +2691,8 @@ function onScroll(){
   });
 }
 addEventListener('scroll', onScroll, { passive: true });
-document.addEventListener('visibilitychange', () => { document.title = document.hidden && !MODE.calm ? 'Come back.' : 'Under Seal'; });
+const ICON = $('link[rel=icon]'), ICON0 = ICON.href, EYE = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23070707'/%3E%3Cpath d='M3 16c4-7 9-9 13-9s9 2 13 9c-4 7-9 9-13 9s-9-2-13-9z' fill='%231d1a17' stroke='%23e8e1d3' stroke-width='1.6'/%3E%3Ccircle cx='16' cy='16' r='5.5' fill='%23e0202b'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23070707'/%3E%3C/svg%3E";
+document.addEventListener('visibilitychange', () => { const away = document.hidden && !MODE.calm; document.title = away ? 'Come back.' : 'Under Seal'; ICON.href = away ? EYE : ICON0; });
 let exitAt = -1e9;
 document.addEventListener('mouseout', e => {
   if (e.relatedTarget || e.clientY > 6 || !Vault.done || MODE.calm) return;
@@ -2901,6 +2926,57 @@ addEventListener('keydown', e => {
     if (!RM){ setTimeout(() => Sound.creak(), 100); setTimeout(() => Sound.thunk(), 1550); }
   }), { threshold: 0.6 }).observe(el);
   $('#again').addEventListener('click', () => { Mem.reset(); try { history.scrollRestoration = 'manual'; } catch (e){} scrollTo(0, 0); location.reload(); });
+})();
+
+/* ---------- The loupe: every folder carries its sources in print too small to read without the glass ---------- */
+(() => {
+  const srcOf = id => { const f = FOLDERS.find(x => x.id === id), seen = new Set(); return f.facts.map(i => FACTS[i].s).concat((EXTRA[id] || []).map(x => x.s)).filter(s => !seen.has(s) && seen.add(s)).join(', '); };
+  $$('.folder').forEach(b => { const m = document.createElement('span'); m.className = 'micro tw'; m.textContent = 'Sources: ' + srcOf(b.dataset.f) + '.'; b.appendChild(m); });
+  if (!FINE) return;
+  const lens = document.createElement('div'), board = $('#board');
+  lens.id = 'lens'; lens.className = 'tw'; lens.hidden = true; lens.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(lens);
+  board.addEventListener('pointermove', e => {
+    const t = e.target.closest ? e.target.closest('.folder, .mug') : null;
+    if (!t || e.buttons){ lens.hidden = true; return; }
+    lens.textContent = t.classList.contains('mug') ? 'Exhibit A. Built from the 2017 New York State Sex Offender Registry photo.' : t.querySelector('.micro').textContent;
+    lens.hidden = false;
+    lens.style.transform = 'translate(' + Math.min(e.clientX + 20, innerWidth - 216) + 'px,' + Math.min(e.clientY + 20, innerHeight - 216) + 'px)';
+  });
+  board.addEventListener('pointerleave', () => { lens.hidden = true; });
+  board.addEventListener('pointerdown', () => { lens.hidden = true; });
+  addEventListener('scroll', () => { lens.hidden = true; }, { passive: true });
+})();
+
+/* ---------- It keeps watching: now and then two red eyes open at the edge of the later rooms. Never in the light. ---------- */
+(() => {
+  if (RM) return;
+  const w = document.createElement('div');
+  w.id = 'watch'; w.setAttribute('aria-hidden', 'true'); w.innerHTML = '<i></i><i></i>';
+  document.body.appendChild(w);
+  const tick = () => {
+    setTimeout(tick, 38000 + Math.random() * 30000);
+    if (!Vault.done || MODE.calm || document.hidden || !['wall', 'docket', 'marker', 'pile'].includes(room)) return;
+    const left = Math.random() < 0.5;
+    w.style.left = left ? '22px' : 'auto'; w.style.right = left ? 'auto' : '74px'; w.style.top = (12 + Math.random() * 68) + 'vh';
+    w.classList.add('on'); setTimeout(() => w.classList.remove('on'), 4200);
+  };
+  setTimeout(tick, 30000);
+})();
+
+/* ---------- Printing the page gives a plain case brief: every fact, solution and source ---------- */
+(() => {
+  const el = document.createElement('div'), tx = n => esc(n.textContent.trim().replace(/\s+/g, ' '));
+  el.id = 'brief';
+  const sols = $$('.so li').map(li => { const a = li.querySelector('a'); return '<li><b>' + tx(a) + '</b>. ' + tx(li.querySelector('p')) + ' <small>' + tx(li.querySelector('small')) + '. ' + esc(a.href) + '</small></li>'; }).join('');
+  const mine = sel => $$(sel + ' li p').map(p => '<li>' + tx(p) + '</li>').join('');
+  const gov = [...$('.gov table').tBodies[0].rows].map(r => '<li><b>' + tx(r.cells[0]) + '.</b> ' + tx(r.cells[1]) + '</li>').join('');
+  el.innerHTML = '<h1>Under Seal</h1><p>The Epstein files, and the system that kept them shut. ' + tx($('.credit')) + ' heypenguin.github.io/under-seal</p>' +
+    '<h2>The 24 facts</h2><ol>' + FACTS.map(f => '<li><b>' + esc(f.n) + '</b>: ' + esc(f.t) + '. <small>' + esc(f.s) + ', ' + esc(f.u) + '</small></li>').join('') + '</ol>' +
+    '<h2>Also on the site</h2><ul>' + Object.keys(EXTRA).map(k => EXTRA[k].map(x => '<li>' + esc(x.t) + '. <small>' + esc(x.s) + ', ' + esc(x.u) + '</small></li>').join('')).join('') + '</ul>' +
+    '<h2>Solutions by others</h2><ol>' + sols + '</ol><h2>My solutions</h2><ol>' + mine('.mine:not(.imp)') + '</ol><h2>Insanely impossible, but solutions</h2><ol>' + mine('.imp') + '</ol>' +
+    '<h2>Where the government comes in</h2><ul>' + gov + '</ul><h2>If you need help</h2>' + $('.help ul').outerHTML;
+  document.body.appendChild(el);
 })();
 
 /* ---------- Class mode (C): larger text for a projector. S turns the scares off. P opens the presenter view. ---------- */
