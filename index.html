@@ -1,0 +1,1748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Under Seal</title>
+<meta name="claude:search" content="An interactive, physics-driven school-project website about the Epstein case and its sealed files. Visitors spin open a steel vault, search a face built from redaction bars with a flashlight while its eyes follow them, watch the page burn away, swing case folders on ropes, throw sheets in a pile of released and withheld pages, and end among drifting lantern lights with solutions and help lines. Eerie, cryptic, redacted case-file look.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Special+Elite&family=Stardos+Stencil:wght@400;700&display=swap">
+<style>
+:root{color-scheme:dark;--void:#070707;--paper:#e8e1d3;--ash:#8a857c;--red:#b3121b;--hot:#e0202b;--day:#f6f3ec;--ink:#1d1a17}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--void);color:#ebe6dc;font:17px/1.55 "Source Serif 4",Georgia,serif;overflow-x:clip}
+body.locked,body.modal{overflow:hidden}
+h1,h2,h3{margin:0;line-height:1.05;font-weight:700}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid #ff5a62;outline-offset:3px}
+.tw{font-family:"Special Elite","Courier New",monospace}.st{font-family:"Stardos Stencil","Arial Black",Impact,sans-serif;font-weight:700}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#grain{position:fixed;inset:-120px;z-index:60;pointer-events:none;opacity:.08;animation:grain .5s steps(1) infinite}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-37px,22px)}50%{transform:translate(18px,-41px)}75%{transform:translate(-12px,-9px)}}
+@keyframes fin{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body class="locked">
+<div id="grain" aria-hidden="true"></div>
+
+<style>
+#vault{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,2vh,20px);padding:64px 16px 20px;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#231f1a 0,#0b0a09 55%,#030303 100%);transition:opacity .6s ease}
+#vault.gone{opacity:0;pointer-events:none}
+.vlabel{position:absolute;top:14px;left:16px;margin:0;padding:5px 10px;border:2px solid var(--red);color:#e2333b;font-size:15px;line-height:1.25;transform:rotate(-2deg);max-width:calc(100% - 32px)}
+.vlabel span{font-weight:400;font-size:13px}
+.frame{--d:min(68vmin,520px,calc((100vh - 300px) / 1.13));--p:0;flex:none;width:var(--d);height:var(--d);margin:calc(var(--d) * .065) 0;border-radius:50%;position:relative;perspective:1600px;background:radial-gradient(circle,#000 60%,#141414 70%);box-shadow:0 0 0 calc(var(--d)*.035) #2c2a27,0 0 0 calc(var(--d)*.05) #121110,0 30px 80px rgba(0,0,0,.8),inset 0 0 40px #000}
+.frame::after{content:"";position:absolute;inset:-6%;border-radius:50%;background:conic-gradient(var(--hot) calc(var(--p) * 1turn),rgba(255,255,255,.05) 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));pointer-events:none}
+.door{position:absolute;inset:3.5%;border-radius:50%;container-type:size;transform-origin:0 50%;transition:transform 1.1s cubic-bezier(.55,.05,.3,1);cursor:grab;touch-action:none;background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.2),transparent 46%),repeating-conic-gradient(rgba(255,255,255,.035) 0 .6deg,rgba(0,0,0,.05) .6deg 1.2deg),radial-gradient(circle,#5b6064 0,#3d4145 58%,#26292c 100%);box-shadow:inset 0 0 0 2cqw #2b2e31,inset 0 0 0 2.6cqw #5f6468,inset 0 -1.5cqw 3cqw rgba(0,0,0,.55),0 0 0 1px #000}
+.door.grab{cursor:grabbing}
+.door.shudder{animation:shud .45s linear}
+@keyframes shud{20%{transform:rotate(.6deg)}40%{transform:rotate(-.5deg) translateX(1px)}60%{transform:rotate(.35deg)}80%{transform:rotate(-.2deg)}}
+.door.open{transform:rotateY(-104deg)}
+.rivets,.bolts{position:absolute;inset:0;pointer-events:none}
+.rivets i,.bolts i{position:absolute;left:50%;top:50%}
+.rivets i{width:2.6cqw;height:2.6cqw;margin:-1.3cqw;border-radius:50%;background:radial-gradient(circle at 35% 35%,#9aa0a4,#3b3f42 70%);transform:rotate(var(--a)) translateY(-44.5cqw)}
+.bolts i{width:5cqw;height:9cqw;margin:-4.5cqw -2.5cqw;border-radius:1cqw;background:linear-gradient(90deg,#4a4f53,#9da3a7 45%,#3a3e41);box-shadow:0 0 0 .4cqw #1c1e20;transform:rotate(var(--a)) translateY(-50.5cqw);transition:transform .45s cubic-bezier(.6,0,.4,1)}
+#vault.unbolt .bolts i{transform:rotate(var(--a)) translateY(-41cqw)}
+.dial{position:absolute;left:50%;top:9%;width:25cqw;height:25cqw;margin-left:-12.5cqw;border-radius:50%;background:#1d1f21;box-shadow:0 0 0 .8cqw #6d7276,0 .8cqw 1.6cqw rgba(0,0,0,.6);pointer-events:none}
+#dialface{position:absolute;inset:6%;border-radius:50%;background:repeating-conic-gradient(#c9c4b8 0 .8deg,transparent .8deg 9deg),radial-gradient(circle,#2a2c2e 55%,#151617 56%);transition:transform .35s cubic-bezier(.3,1.4,.6,1)}
+.dialwin{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#0c0c0c;border:.5cqw solid #7b8084;border-radius:1cqw;padding:.4cqw 1.5cqw}
+#year{display:block;font-size:4.8cqw;line-height:1.2;color:#ff5a3c;text-shadow:0 0 6px rgba(255,80,40,.6)}
+#vt{position:absolute;left:0;right:0;top:39%;text-align:center;font-size:12.5cqw;line-height:.92;color:#d8d2c4;text-shadow:0 .3cqw 0 rgba(0,0,0,.55),0 -.2cqw 0 rgba(255,255,255,.12);pointer-events:none}
+.vsub{position:absolute;left:14%;right:14%;top:64%;margin:0;text-align:center;font-size:3.5cqw;line-height:1.3;color:#d3ccbe;pointer-events:none}
+.wheel{position:absolute;left:50%;bottom:5%;width:17cqw;height:17cqw;margin-left:-8.5cqw;transition:transform .9s cubic-bezier(.5,0,.3,1);pointer-events:none}
+.wheel i{position:absolute;left:50%;top:0;width:2.2cqw;height:50%;margin-left:-1.1cqw;border-radius:1cqw;background:linear-gradient(90deg,#3e4245,#b8bdc1 50%,#3e4245);transform-origin:50% 100%}
+.wheel i:nth-child(2){transform:rotate(72deg)}.wheel i:nth-child(3){transform:rotate(144deg)}.wheel i:nth-child(4){transform:rotate(216deg)}.wheel i:nth-child(5){transform:rotate(288deg)}
+.wheel b{position:absolute;inset:33%;border-radius:50%;background:radial-gradient(circle at 35% 35%,#c4c9cc,#4b4f52 70%);box-shadow:0 0 0 .6cqw #222}
+#ycap{min-height:1.4em;margin:0;font-size:clamp(17px,2.4vh,21px);color:#f0e9dc}
+.enter{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:10px 28px;border:1px solid #3b3833;border-radius:10px;background:linear-gradient(#2a2724,#161412);box-shadow:0 4px 0 #050505,inset 0 1px 0 rgba(255,255,255,.08);font-size:19px}
+.enter:active,.enter.ok{transform:translateY(3px);box-shadow:0 1px 0 #050505}
+.led{width:10px;height:10px;border-radius:50%;background:var(--hot);box-shadow:0 0 10px var(--hot)}
+.enter.ok .led{background:#3ee07a;box-shadow:0 0 12px #3ee07a}
+.warn{max-width:560px;margin:0;text-align:center;font-size:14px;line-height:1.45;color:#aaa396}
+.skip{margin:0;font-size:14px;text-align:center;color:#8a847a}
+@media (max-height:640px){.warn{display:none}}
+</style>
+<div id="vault" role="dialog" aria-modal="true" aria-labelledby="vt">
+  <p class="vlabel st">Pages still withheld: about 2,500,000 <span class="tw">(DOJ, July 2026)</span></p>
+  <div class="frame" id="frame">
+    <div class="door" id="door">
+      <div class="rivets" id="rivets"></div>
+      <div class="bolts" id="bolts"></div>
+      <div class="dial"><div id="dialface"></div><div class="dialwin"><span id="year" class="tw">0000</span></div></div>
+      <h1 id="vt" class="st" aria-label="Under Seal">Under<br>Seal</h1>
+      <p class="vsub tw">The Epstein files, and the system that kept them shut</p>
+      <div class="wheel" id="wheel"><i></i><i></i><i></i><i></i><i></i><b></b></div>
+    </div>
+  </div>
+  <p id="ycap" class="tw" aria-live="polite"></p>
+  <button id="enter" class="enter tw" type="button" autofocus><span class="led" aria-hidden="true"></span>Enter</button>
+  <p class="skip tw">Spin the door two full turns, or press Enter. Sound on is best.</p>
+  <p class="warn">This site discusses the sexual abuse of minors. There is no graphic detail, and every fact is sourced. Help lines are at the bottom of the page.</p>
+</div>
+
+<style>
+#dark{position:relative;height:100vh;height:100svh;min-height:540px;overflow:hidden;background:radial-gradient(circle at 30% 30%,rgba(0,0,0,.3) 0 1px,transparent 1.6px) 0 0/9px 9px,radial-gradient(circle at 70% 60%,rgba(255,236,200,.04) 0 1px,transparent 1.6px) 0 0/7px 7px,linear-gradient(#0b0806,#21170e 55%,#0d0906)}
+#face{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:none}
+#face.shake{animation:shake .26s linear}
+@keyframes shake{25%{transform:translate(-5px,2px)}50%{transform:translate(4px,-3px)}75%{transform:translate(-3px,1px)}}
+#dark::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(rgba(255,255,255,.022) 0 1px,transparent 1px 3px),radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(0,0,0,.6) 100%)}
+#intro{position:absolute;top:18px;left:max(4vw,16px);z-index:2;width:min(520px,calc(100% - 32px));min-height:1.6em;font-size:clamp(16px,2vw,19px);line-height:1.35;color:#ddd6c8;pointer-events:none}
+#intro p{position:absolute;top:0;left:0;right:0;margin:0;opacity:0}
+.started #intro p{animation:fio 1.8s ease forwards}
+.started #intro p:nth-child(2){animation-delay:1.8s}.started #intro p:nth-child(3){animation-delay:3.6s}
+.started #intro p:nth-child(4){animation:fin .9s ease 5.4s forwards}
+@keyframes fio{0%{opacity:0}15%{opacity:1}80%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){#intro p:last-child{opacity:1}}
+#status{position:absolute;left:max(4vw,16px);bottom:16px;z-index:2;display:flex;flex-wrap:wrap;gap:4px 18px;max-width:calc(100% - 150px);margin:0;font-size:14px;color:#aaa396}
+#status b{font-weight:400;color:#ff4a52}
+.k{display:inline-block;width:22px;height:9px;margin-right:7px;vertical-align:middle}.kb{background:#000;outline:1px solid #666}.kc{background:rgba(232,225,211,.3);outline:1px solid #888}
+.next{position:absolute;left:50%;bottom:58px;z-index:3;transform:translateX(-50%);min-height:44px;padding:10px 22px;border:1px solid var(--hot);border-radius:999px;background:rgba(7,7,7,.85);color:#eee6d8;font-size:16px;white-space:nowrap;box-shadow:0 0 18px rgba(224,32,43,.35);opacity:0;animation:fin .9s ease forwards}
+.whisper{position:absolute;z-index:2;width:min(250px,70vw);margin:0;font-size:15px;line-height:1.4;color:rgba(255,72,80,.82);text-shadow:0 0 10px rgba(255,0,20,.45);opacity:0;transition:opacity 1.2s ease;pointer-events:none}
+.whisper.on{opacity:1}
+.card{position:absolute;left:24px;top:90px;z-index:5;width:min(340px,calc(100% - 32px));padding:16px 20px 16px;border-radius:3px;background:var(--paper);color:var(--ink);box-shadow:0 18px 50px rgba(0,0,0,.75),0 0 0 1px rgba(0,0,0,.4)}
+.card.in{animation:cin .25s ease-out}
+@keyframes cin{from{opacity:0;transform:scale(.96)}}
+.cidx{margin:0 0 6px;font-size:14px;color:#6d665c}
+.cnum{display:block;min-height:1em;font-size:clamp(34px,5vw,46px);line-height:1;color:var(--red)}
+.cline{margin:10px 0 10px;font-size:17px;line-height:1.35}
+.csrc{font-size:14px;color:#4a443c}
+.cx{position:absolute;top:4px;right:4px;width:44px;height:44px;border:0;background:none;font-size:26px;line-height:1;color:#4a443c}
+.stamp{position:absolute;z-index:4;margin:0;padding:2px 14px;border:4px solid var(--hot);color:var(--hot);background:rgba(10,10,10,.4);font-size:clamp(26px,4vw,40px);transform:translate(-50%,-50%) rotate(-9deg);pointer-events:none}
+.stamp.in{animation:sin .22s cubic-bezier(.2,1.6,.5,1)}
+@keyframes sin{from{opacity:0;transform:translate(-50%,-50%) rotate(-9deg) scale(1.9)}}
+.stampcap{position:absolute;z-index:4;width:min(300px,80vw);margin:0;transform:translateX(-50%);padding:6px 8px;background:rgba(10,10,10,.8);font-size:14px;line-height:1.35;text-align:center;color:#f3dede;pointer-events:none}
+@media (max-width:699px){.card{left:12px!important;right:12px;top:auto!important;bottom:138px;width:auto}#status{max-width:calc(100% - 120px)}.next{bottom:84px}}
+</style>
+<section id="dark" aria-label="The Dark Room">
+  <canvas id="face" role="img" aria-label="A redacted page whose black bars form Jeffrey Epstein's face. Move the flashlight to look. Red-edged bars open facts; solid black bars stay withheld."></canvas>
+  <div id="intro" class="tw"><p>The lights are off. Use yours.</p><p>Some of this has been released.</p><p>Some of it never will be.</p><p>Find the red bars.</p></div>
+  <p id="status" class="tw"><span>Unsealed <b id="cnt">0</b> of 24</span><span><i class="k kb"></i>Black: withheld, about <span id="wpct">42</span>%</span><span><i class="k kc"></i>Clear: released</span></p>
+  <p id="whisper" class="whisper tw" aria-hidden="true"></p>
+  <div id="evlist" class="sr" aria-label="Evidence bars"></div>
+  <div id="card" class="card" hidden>
+    <button id="cx" class="cx" type="button" aria-label="Close fact">&times;</button>
+    <p id="cidx" class="cidx tw"></p>
+    <b id="cnum" class="cnum st" aria-hidden="true"></b>
+    <p id="cline" class="cline tw" aria-hidden="true"></p>
+    <p id="csr" class="sr" aria-live="polite"></p>
+    <a id="csrc" class="csrc tw" href="#" rel="noopener">Source</a>
+  </div>
+  <p id="stamp" class="stamp st" hidden>Withheld</p>
+  <p id="stampcap" class="stampcap tw" hidden>About 2.5 million pages are still withheld (DOJ court filing, July 2, 2026).</p>
+  <button id="next1" class="next tw" type="button" data-go="wall" hidden>Follow the strings</button>
+</section>
+
+<style>
+#wall{position:relative;padding:clamp(44px,7vh,80px) max(4vw,16px) clamp(56px,9vh,100px);background:radial-gradient(ellipse at 50% 40%,rgba(255,220,170,.06),transparent 62%),radial-gradient(circle at 30% 30%,rgba(0,0,0,.28) 0 1px,transparent 1.6px) 0 0/9px 9px,radial-gradient(circle at 70% 60%,rgba(255,236,200,.05) 0 1px,transparent 1.6px) 0 0/7px 7px,linear-gradient(#33251a,#20160e);box-shadow:inset 0 0 160px rgba(0,0,0,.92)}
+.wallhead{max-width:760px;margin:0 auto clamp(36px,5vh,56px);text-align:center}
+.wallhead h2{font-size:clamp(34px,5vw,52px);color:#f1eadd}
+.wallhead p{margin:12px 0 0;color:#dcd0bb}
+.board{position:relative;max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,280px) minmax(0,1fr);gap:clamp(22px,5vw,72px);align-items:center}
+#strings{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+#strings path{fill:none;stroke:#c8141f;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.col{position:relative;z-index:1;display:grid;gap:clamp(26px,4vh,40px)}
+.mug{position:relative;z-index:1;margin:0;padding:10px 10px 36px;background:#efe9dc;box-shadow:0 14px 30px rgba(0,0,0,.6);transform:rotate(-1.5deg);transform-origin:50% 0}
+#thumb{display:block;width:100%;aspect-ratio:13/16;background:var(--paper)}
+.mug figcaption{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-size:15px;color:#3a352e}
+.pin{position:absolute;top:-8px;left:50%;z-index:2;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff6b6b,#8e0f15 70%);box-shadow:0 3px 4px rgba(0,0,0,.5)}
+.folder{position:relative;display:block;width:100%;min-height:124px;padding:24px 18px 18px;border:0;border-radius:3px 6px 6px 6px;text-align:left;background:linear-gradient(#d2b076,#bd975a);color:#2a1f12;box-shadow:0 10px 22px rgba(0,0,0,.6);transform-origin:50% 0;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.folder::before{content:"";position:absolute;top:-13px;left:0;width:46%;height:16px;border-radius:6px 6px 0 0;background:#d2b076}
+.folder.held{z-index:5;box-shadow:0 26px 40px rgba(0,0,0,.7)}
+@media (pointer:fine){.folder{cursor:grab}.folder.held{cursor:grabbing}}
+.tab{position:absolute;top:-12px;left:12px;font-size:13px;color:#5b4320}
+.fname{display:block;font-size:clamp(23px,2.4vw,29px);line-height:1.05}
+.fsum{display:block;margin-top:8px;font-size:16px;line-height:1.35;color:#3f2f1a}
+.rd{padding:0 2px;border-radius:1px;background:#16120d;color:transparent;transition:background .8s,color .8s}
+.folder.done .rd{background:transparent;color:inherit}
+.rev{position:absolute;right:12px;bottom:10px;padding:1px 8px;border:2px solid var(--red);color:var(--red);font-size:15px;transform:rotate(-8deg);opacity:0}
+.folder.done .rev{opacity:.9}
+.wallnote{max-width:760px;margin:clamp(30px,5vh,48px) auto 0;text-align:center;font-size:15px;color:#b9ab93}
+@media (max-width:820px){.folder .pin{left:76%}.folder{transform-origin:76% 0}.board{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 14px}.mug{grid-column:1/-1;order:-1;justify-self:center;width:min(230px,60vw);margin-bottom:10px}.col{display:contents}.folder{min-height:132px;padding:22px 12px 14px}.fsum{font-size:15px}}
+#scrim{position:fixed;inset:0;z-index:44;background:rgba(0,0,0,.66)}
+.panel{position:fixed;top:0;right:0;bottom:0;z-index:45;width:min(560px,100%);overflow-y:auto;padding:24px clamp(18px,4vw,36px) 48px;background:var(--paper);color:var(--ink);box-shadow:-20px 0 60px rgba(0,0,0,.6);animation:pin .3s ease-out}
+@keyframes pin{from{transform:translateX(40px);opacity:0}}
+.pclose{position:sticky;top:0;float:right;width:44px;height:44px;margin:-8px -8px 0 0;border:0;border-radius:50%;background:rgba(0,0,0,.07);font-size:26px;line-height:1;color:var(--ink)}
+.pkick{margin:0;font-size:15px;color:#6d665c}
+.panel h3{margin:6px 0 20px;font-size:clamp(34px,5vw,46px);color:var(--red)}
+.pfacts{display:grid;gap:14px;margin:0 0 26px;padding:0;list-style:none}
+.pfacts li{padding-bottom:12px;border-bottom:1px dashed #b9b0a0}
+.pfacts b{display:block;font-size:30px;line-height:1.1}
+.pfacts span{display:block;font-size:17px;line-height:1.4}
+.pfacts a,.pextra a{font-size:15px;color:#5b544a}
+.pchart{margin:0 0 26px;padding:16px;background:#f3eee4;border:1px solid #d3c9b8}
+.pchart figcaption{margin-bottom:14px;font-size:19px;font-weight:600;line-height:1.25}
+.panel h4{margin:0 0 8px;font-size:17px}
+.pextra{margin:0;padding-left:20px;font-size:16px;line-height:1.45}
+.pextra li{margin-bottom:8px}
+.rows{display:grid;gap:12px}
+.r{display:grid;grid-template-columns:minmax(0,40%) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:15px;line-height:1.25}
+.tr{height:16px;background:#e2dacb}
+.tr i{display:block;height:100%;background:var(--ash)}
+.r.hot .tr i{background:var(--red)}
+.r.pen .tr i{background:repeating-linear-gradient(45deg,var(--ash) 0 4px,#ddd5c5 4px 8px)}
+.r b{font-variant-numeric:tabular-nums}
+.clock{display:grid;place-items:center;width:150px;height:150px;margin:0 auto;border-radius:50%;background:conic-gradient(var(--red) 0 50%,#cfc6b4 50% 100%)}
+.clock span{display:grid;place-items:center;width:96px;height:96px;border-radius:50%;background:#f3eee4;font-size:15px;line-height:1.2;text-align:center}
+.split{display:flex;min-height:76px;font-size:15px}
+.split span{padding:8px 10px;line-height:1.25}
+.split b{font-size:22px}
+.split .rel{background:#fff;border:2px solid var(--ash)}
+.split .wit{background:#000;color:#f3eee4}
+.tl{position:relative;height:150px;margin:0 14px}
+.tl .ax{position:absolute;left:0;right:0;top:74px;height:2px;background:var(--ash)}
+.tl .tk{position:absolute;top:82px;font-size:13px;color:#6d665c;transform:translateX(-50%)}
+.tl .m{position:absolute;top:68px;width:14px;height:14px;margin-left:-7px;background:var(--ink);transform:rotate(45deg)}
+.tl .m.hot{background:var(--red)}
+.tl .lb{position:absolute;width:150px;font-size:14px;line-height:1.25}
+.ledger{width:100%;border-collapse:collapse;font-size:15px}
+.ledger th,.ledger td{padding:8px 6px;border-bottom:1px solid #d3c9b8;text-align:left;vertical-align:top}
+</style>
+<section id="wall" aria-labelledby="wt">
+  <div class="wallhead"><h2 id="wt" class="st" data-decode>The Evidence Wall</h2><p class="tw">Six case folders hang from the face. Some words stay blacked out until you open the folder.</p></div>
+  <div class="board" id="board">
+    <svg id="strings" aria-hidden="true"></svg>
+    <div class="col">
+      <button class="folder" id="f-s" data-f="s" type="button"><i class="pin"></i><span class="tab tw">Facts 1&ndash;5</span><span class="fname st">Survivors</span><span class="fsum tw">More than <span class="rd">1,000</span> victims, some as young as <span class="rd">14</span></span><span class="rev st">Reviewed</span></button>
+      <button class="folder" id="f-d" data-f="d" type="button"><i class="pin"></i><span class="tab tw">Facts 6&ndash;10</span><span class="fname st">The 2008 Deal</span><span class="fsum tw">An <span class="rd">18-month</span> sentence; <span class="rd">13 months</span> served</span><span class="rev st">Reviewed</span></button>
+      <button class="folder" id="f-m" data-f="m" type="button"><i class="pin"></i><span class="tab tw">Facts 11&ndash;15</span><span class="fname st">The Money</span><span class="fsum tw">Banks paid survivors <span class="rd">more than his estate</span> did</span><span class="rev st">Reviewed</span></button>
+    </div>
+    <figure class="mug"><i class="pin"></i><canvas id="thumb" aria-hidden="true"></canvas><figcaption class="tw">Exhibit A</figcaption></figure>
+    <div class="col">
+      <button class="folder" id="f-j" data-f="j" type="button"><i class="pin"></i><span class="tab tw">Facts 16&ndash;18</span><span class="fname st">The Jail</span><span class="fsum tw">Died in custody in <span class="rd">2019</span>, before <span class="rd">trial</span></span><span class="rev st">Reviewed</span></button>
+      <button class="folder" id="f-f" data-f="f" type="button"><i class="pin"></i><span class="tab tw">Facts 19&ndash;22</span><span class="fname st">The Files</span><span class="fsum tw"><span class="rd">3.5M</span> pages out; <span class="rd">2.5M</span> still withheld</span><span class="rev st">Reviewed</span></button>
+      <button class="folder" id="f-a" data-f="a" type="button"><i class="pin"></i><span class="tab tw">Facts 23&ndash;24</span><span class="fname st">Accountability</span><span class="fsum tw"><span class="rd">Maxwell</span> is serving <span class="rd">20 years</span>; banks settled</span><span class="rev st">Reviewed</span></button>
+    </div>
+  </div>
+  <p id="wallnote" class="wallnote tw">Drag a folder and let it swing. Click one to open it.</p>
+</section>
+<div id="scrim" hidden></div>
+<div id="panel" class="panel" role="dialog" aria-modal="true" aria-labelledby="ptitle" hidden>
+  <button id="pclose" class="pclose" type="button" aria-label="Close folder">&times;</button>
+  <p id="pkick" class="pkick tw"></p>
+  <h3 id="ptitle" class="st"></h3>
+  <ol id="pfacts" class="pfacts tw"></ol>
+  <figure class="pchart"><figcaption id="pctitle"></figcaption><div id="pchart"></div></figure>
+  <div id="pmore"><h4>Also in this folder</h4><ul id="pextra" class="pextra"></ul></div>
+</div>
+
+<style>
+#pile{position:relative;padding:clamp(48px,7vh,84px) max(4vw,16px) clamp(44px,6vh,72px);background:radial-gradient(ellipse at 50% 0,#1b1813,#0c0b09 70%);color:#e8e2d6}
+.pilehead{max-width:760px;margin:0 auto 24px;text-align:center}
+.pilehead h2{font-size:clamp(34px,5vw,52px);color:#f1eadd}
+.pilehead p{margin:12px 0 0;color:#d0c7b7}
+.bin{position:relative;max-width:1100px;margin:0 auto;border:2px solid #3e3a33;border-top:0;border-radius:0 0 12px 12px;background:linear-gradient(rgba(255,255,255,.012),rgba(255,255,255,.045));box-shadow:inset 0 -40px 80px rgba(0,0,0,.5)}
+#pilecv{display:block;width:100%;height:clamp(340px,54vh,560px);touch-action:pan-y}
+@media (pointer:fine){#pilecv{cursor:grab}#pilecv.held{cursor:grabbing}}
+.pilebar{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;max-width:1100px;margin:16px auto 0;font-size:16px;color:#d0c7b7}
+.pilebar b{font-size:24px;font-weight:400;color:#fff;font-variant-numeric:tabular-nums}
+.sw{display:inline-block;width:14px;height:18px;margin-right:8px;vertical-align:-3px;border:1px solid #a39a88;background:#ece5d7}.sw.k{background:#050505;border-color:#666}
+#shake{margin-left:auto;min-height:44px;padding:10px 20px;border:1px solid #5a554c;border-radius:999px;background:#1b1916;color:#efe8dc;font-size:16px}
+.pilenote{max-width:1100px;margin:12px auto 0;font-size:14px;color:#9b9386}
+</style>
+<section id="pile" aria-labelledby="pt">
+  <div class="pilehead"><h2 id="pt" class="st" data-decode>The Pile</h2><p class="tw">Each sheet stands for <span id="per">20,000</span> pages of the Epstein files. White sheets have been released. Black sheets are still withheld.</p></div>
+  <div class="bin"><canvas id="pilecv" role="img" aria-label="A bin filling with paper sheets. White sheets stand for released pages and black sheets for withheld pages; the totals are below."></canvas></div>
+  <div class="pilebar tw"><span><i class="sw"></i><b id="pw">0</b> pages released</span><span><i class="sw k"></i><b id="pb">0</b> pages withheld</span><button id="shake" type="button">Shake the pile</button></div>
+  <p class="pilenote tw">Grab and throw the sheets, or tap to scatter them. Page counts are from DOJ's July 2, 2026 court filing, reported by <a href="https://uk.news.yahoo.com/doj-defends-decision-withhold-millions-013306911.html" rel="noopener">USA Today</a>.</p>
+</section>
+
+<style>
+#light{position:relative;background:var(--day);color:var(--ink)}
+.lband{position:relative;height:clamp(420px,72vh,760px);overflow:hidden;background:linear-gradient(#070707 0%,#120e09 42%,#3c2b18 78%,var(--day) 100%)}
+#lights{position:absolute;inset:0;width:100%;height:100%}
+.lfoot{position:absolute;left:max(4vw,16px);right:max(4vw,16px);bottom:14px;z-index:3;display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 20px;margin:0;font-size:15px;color:#3b2f22;pointer-events:none}
+.lcap{max-width:900px;margin:0 auto;padding:clamp(28px,5vw,56px) max(4vw,16px) 8px;text-align:center}
+.lcap h2{font-size:clamp(28px,4.2vw,46px);font-weight:600}
+.lcap p{margin:14px 0 0;font-size:clamp(19px,2.2vw,23px);color:#5c554b}
+.sol,.gov{max-width:1240px;margin:0 auto;padding:clamp(40px,6vw,76px) max(4vw,16px) 0}
+.sol>h2,.gov>h2{margin-bottom:22px;font-size:clamp(30px,4vw,44px);font-weight:600}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(20px,3vw,36px);align-items:start}
+.cols h3{margin-bottom:14px;padding-bottom:8px;border-bottom:2px solid var(--ink);font-size:23px;font-weight:600}
+.cols ol{display:grid;gap:16px;margin:0;padding:0;list-style:none}
+.so a{font-weight:600}
+.so p{margin:4px 0 0;font-size:16px;line-height:1.45}
+.so small{display:block;margin-top:4px;font-size:14px;color:#6a6258}
+.mine li{padding:14px 16px;border:1px solid #d6cfc2;border-left:4px solid var(--red);border-radius:4px;background:#fff}
+.mine b{display:block;font-size:15px;font-weight:600;color:#6a6258}
+.mine p{margin:4px 0 0;font-size:16px;line-height:1.4;color:#3a352f}
+.scroll{overflow-x:auto}
+.gov table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.45}
+.gov th,.gov td{padding:12px 10px;text-align:left;vertical-align:top;border-bottom:1px solid #d6cfc2}
+.gov th{font-size:15px;border-bottom:2px solid var(--ink)}
+.gov td:first-child{width:30%;font-weight:600}
+.end{margin-top:clamp(48px,7vw,88px);padding:clamp(52px,8vw,100px) max(4vw,16px);text-align:center;background:#ece5d8}
+.endline{max-width:15ch;margin:0 auto 24px;font-size:clamp(34px,5vw,52px);line-height:1.08;font-weight:600}
+.rep{display:inline-flex;align-items:center;min-height:48px;padding:12px 24px;border-radius:999px;background:var(--ink);color:var(--day);text-decoration:none;font-weight:600}
+</style>
+<section id="light" aria-labelledby="lt">
+  <div class="lband"><canvas id="lights" aria-hidden="true"></canvas><p class="lfoot tw"><span id="lhint">Move your cursor through the lights.</span><span id="lcount"></span></p></div>
+  <div class="lcap"><h2 id="lt">The DOJ and FBI say Epstein harmed more than 1,000 victims. Each light stands for one.</h2><p>Some were as young as 14.</p></div>
+  <div class="sol">
+    <h2 data-decode>What could change</h2>
+    <div class="cols">
+      <div>
+        <h3>Solutions by others</h3>
+        <ol class="so">
+          <li><a href="https://www.jurist.org/news/2025/11/trump-signs-epstein-files-transparency-act-into-law/" rel="noopener">Epstein Files Transparency Act (2025)</a><p>Ordered DOJ to release all unclassified Epstein records within 30 days.</p><small>Law since Nov 19, 2025</small></li>
+          <li><a href="https://www.jurist.org/news/2026/12/us-senate-passes-new-epstein-files-transparency-act/" rel="noopener">Epstein Files Transparency Act II (2026)</a><p>Lets survivors, state attorneys general and members of Congress sue DOJ in federal court over withheld or over-redacted records.</p><small>Passed the House 419&ndash;4 and the Senate unanimously; awaiting the president as of Dec 11, 2026</small></li>
+          <li><a href="https://debbiewassermanschultz.com/?p=6572" rel="noopener">Courtney Wild Reinforcing Crime Victims' Rights Act</a><p>Makes sure victims are told about plea deals and agreements not to prosecute. It is named for a survivor who fought the 2008 deal in court for over 10 years.</p><small>Bipartisan bill, not yet law</small></li>
+          <li><a href="https://www.dfs.ny.gov/reports_and_publications/press_releases/pr202007071" rel="noopener">New York's $150M penalty on Deutsche Bank (2020)</a><p>The first regulator penalty on a bank over Epstein, for failing to flag his suspicious transactions.</p><small>Paid</small></li>
+          <li><a href="https://www.pbs.org/newshour/nation/epstein-catholic-church-boy-scouts-target-of-new-york-sex-abuse-lawsuits" rel="noopener">New York Child Victims Act (2019)</a><p>Opened a one-year window to sue over old child abuse. Epstein's estate was among the first sued.</p><small>Window closed</small></li>
+        </ol>
+      </div>
+      <div>
+        <h3>My solutions</h3>
+        <ol class="mine">
+          <li><b>Idea 1</b><p>No secret deals in child sex-abuse cases: victims are told and heard before any deal is signed.</p></li>
+          <li><b>Idea 2</b><p>An outside monitor for high-profile jail detainees, so failures like the ones the inspector general found can't repeat.</p></li>
+          <li><b>Idea 3</b><p>Banks must flag clients with sex-crime convictions to regulators for closer monitoring.</p></li>
+        </ol>
+      </div>
+      <div>
+        <h3>Insanely impossible, but solutions</h3>
+        <ol class="mine">
+          <li><b>Idea 1</b><p>Every sealed court file opens to the public automatically after 10 years, with victims' names removed.</p></li>
+          <li><b>Idea 2</b><p>A public, worldwide ledger of every large money transfer.</p></li>
+          <li><b>Idea 3</b><p>An international court for child-trafficking cases that no amount of money or power can influence.</p></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+  <div class="gov">
+    <h2 data-decode>Where the government comes in</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>Part of government</th><th>What it did in this case</th></tr></thead>
+      <tbody>
+        <tr><td>Local police (Palm Beach)</td><td>Opened the first investigation in <a href="https://www.nbcnews.com/news/amp/ncna1057226" rel="noopener">March 2005</a> after a parent reported abuse of a 14-year-old.</td></tr>
+        <tr><td>Florida prosecutors and sheriff</td><td>Took the 2008 state guilty plea; the sheriff's <a href="https://www.justice.gov/epstein/files/DataSet%208/EFTA00014110.pdf" rel="noopener">work-release program</a> let him leave jail during the day.</td></tr>
+        <tr><td>Federal prosecutors (DOJ, South Florida)</td><td>Signed the <a href="https://www.npr.org/2025/07/25/nx-s1-5478620/jeffrey-epstein-crimes-timeline-legal-case" rel="noopener">sealed 2008 non-prosecution agreement</a> and didn't tell victims.</td></tr>
+        <tr><td>Federal courts</td><td>2019: a judge ruled the deal <a href="https://www.cnbc.com/2019/02/21/labor-secretary-alex-acosta-violated-the-rights-of-jeffrey-epsteins-sex-crime-victims-judge.html" rel="noopener">broke the Crime Victims' Rights Act</a>. 2021: a jury <a href="https://www.npr.org/2021/12/29/1066219689/ghislaine-maxwell-verdict-trial-jeffrey-epstein" rel="noopener">convicted Maxwell</a>. 2026: a judge <a href="https://sjodaily.com/2026/07/07/justice-department-fights-judges-order-for-more-epstein-records-in-suit-by-journalist-katie-phang/" rel="noopener">ordered DOJ</a> to release more records or explain why not.</td></tr>
+        <tr><td>Federal prisons (Bureau of Prisons)</td><td>Staff failures before his 2019 death in jail, per the <a href="https://oig.justice.gov/news/doj-oig-releases-report-bops-custody-care-and-supervision-jeffrey-epstein-metropolitan" rel="noopener">DOJ inspector general</a>.</td></tr>
+        <tr><td>Congress</td><td>Passed the <a href="https://www.pbs.org/newshour/politics/fighting-it-for-months-trump-signs-bill-to-release-jeffrey-epstein-case-files" rel="noopener">Transparency Act 427&ndash;1</a> in 2025 and <a href="https://www.nbcnews.com/politics/congress/senate-passes-bill-epstein-files-trump-rcna612390" rel="noopener">the follow-up 419&ndash;4</a> in 2026.</td></tr>
+        <tr><td>DOJ, 2025&ndash;2026</td><td>Said it found <a href="https://www.cbsnews.com/news/jeffrey-epstein-client-list-died-by-suicide-justice-department-review/" rel="noopener">no "client list"</a>; released about 3.5M pages and <a href="https://uk.news.yahoo.com/doj-defends-decision-withhold-millions-013306911.html" rel="noopener">withheld about 2.5M</a>.</td></tr>
+        <tr><td>New York regulators</td><td>Fined Deutsche Bank $150M in 2020.</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <div class="end"><p class="endline">What stays sealed is decided by people.</p><a class="rep" href="https://www.house.gov/representatives/find-your-representative" rel="noopener">Find your representative</a></div>
+</section>
+
+<style>
+#sources{padding:clamp(44px,6vw,76px) max(4vw,16px) 120px;background:#141210;color:#d9d2c4}
+.fin{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(28px,4vw,60px);max-width:1240px;margin:0 auto}
+#sources h2{margin-bottom:16px;font-size:28px;font-weight:600;color:#f1ebe0}
+#sources h3{margin:26px 0 10px;font-size:20px;font-weight:600;color:#f1ebe0}
+.help ul{margin:0;padding-left:20px;line-height:1.5}
+.help li{margin-bottom:10px}
+.help b{color:#fff}
+#srclist{margin:0;padding-left:24px;font-size:15px;line-height:1.5;color:#c4bcaf}
+#srclist li{margin-bottom:6px}
+#srclist b{color:#f1ebe0}
+.more{margin:0;padding-left:20px;font-size:15px;line-height:1.5;color:#c4bcaf}
+.credit{max-width:1240px;margin:40px auto 0;font-size:14px;color:#958d80}
+</style>
+<footer id="sources" aria-labelledby="st2">
+  <div class="fin">
+    <div class="help">
+      <h2>If you need help</h2>
+      <ul>
+        <li><b>National Human Trafficking Hotline:</b> call 1-888-373-7888 or text 233733. <a href="https://humantraffickinghotline.org/en/report-trafficking" rel="noopener">humantraffickinghotline.org</a></li>
+        <li><b>RAINN National Sexual Assault Hotline:</b> call 800-656-4673 or text HOPE to 64673. <a href="https://rainn.org" rel="noopener">rainn.org</a></li>
+        <li><b>In an emergency,</b> call 911.</li>
+      </ul>
+    </div>
+    <div>
+      <h2 id="st2">Sources</h2>
+      <ol id="srclist"></ol>
+      <h3>More sources used on this site</h3>
+      <ul class="more">
+        <li><a href="https://www.yahoo.com/news/articles/us-judge-preliminarily-approves-35-171532124.html" rel="noopener">Reuters via Yahoo: the estate's other settlements</a></li>
+        <li><a href="https://www.pbs.org/newshour/nation/epstein-accusers-denied-compensation-in-victims-rights-case" rel="noopener">PBS: victims denied damages under the Crime Victims' Rights Act</a></li>
+        <li><a href="https://www.cbsnews.com/news/jeffrey-epstein-plea-deal-jail-term-doj-files" rel="noopener">CBS News: work-release hours in newly released files</a></li>
+        <li><a href="https://komonews.com/news/nation-world/how-epsteins-secret-deal-could-affect-sex-trafficking-case-07-11-2019" rel="noopener">KOMO News: the 2019 arrest and the old deal</a></li>
+        <li><a href="https://oig.justice.gov/news/doj-oig-releases-report-bops-custody-care-and-supervision-jeffrey-epstein-metropolitan" rel="noopener">DOJ Inspector General: report on the jail</a></li>
+        <li><a href="https://epsteinwiki.com/epstein-files-release-tracker/" rel="noopener">EpsteinWiki: files release tracker</a></li>
+        <li><a href="https://www.yahoo.com/news/politics/articles/epstein-files-everything-trump-said-162538160.html" rel="noopener">Yahoo News: status of Transparency Act II</a></li>
+        <li><a href="https://www.cnbc.com/2021/12/29/ghislaine-maxwell-trial-ends-jeffrey-epstein-sex-crime-case.html" rel="noopener">CNBC: Maxwell's conviction</a></li>
+        <li><a href="https://www.pbs.org/newshour/nation/federal-judge-rejects-ghislaine-maxwells-miscarriage-of-justice-claim-and-bid-for-prison-release" rel="noopener">PBS: Maxwell's 2026 appeal rejected</a></li>
+        <li><a href="https://amp.cbc.ca/lite/story/1.5246429" rel="noopener">CBC: New York Child Victims Act lawsuits</a></li>
+        <li><a href="https://www.justice.gov/epstein/files/DataSet%208/EFTA00014110.pdf" rel="noopener">DOJ: 2008 letter on work release</a></li>
+        <li><a href="https://sjodaily.com/2026/07/07/justice-department-fights-judges-order-for-more-epstein-records-in-suit-by-journalist-katie-phang/" rel="noopener">SJO Daily: judge's order for more records</a></li>
+        <li><a href="https://debbiewassermanschultz.com/?p=6572" rel="noopener">Rep. Wasserman Schultz: the Courtney Wild bill</a></li>
+      </ul>
+      <p class="more" style="padding:0;margin-top:14px">Face built from the 2017 New York State Sex Offender Registry photo. Physics by Matter.js.</p>
+    </div>
+  </div>
+  <p class="credit">Made by Tommy for the Honors Issues Project. Facts current as of December 13, 2026.</p>
+</footer>
+
+<style>
+#rail{position:fixed;right:8px;top:50%;z-index:30;display:grid;gap:2px;transform:translateY(-50%)}
+@media (max-width:600px){#rail{display:none}}
+#rail button{position:relative;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:none}
+#rail button::before{content:"";width:10px;height:10px;border-radius:50%;border:2px solid #b9b2a6;transition:background .3s,transform .3s}
+#rail button.on::before{background:var(--hot);border-color:var(--hot);transform:scale(1.25)}
+#rail span{position:absolute;right:44px;padding:4px 8px;border-radius:4px;background:rgba(0,0,0,.8);color:#eee;font-size:13px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s}
+#rail button:hover span,#rail button:focus-visible span{opacity:1}
+body.day #rail button::before{border-color:#6b6359}
+#ctrl{position:fixed;right:12px;bottom:12px;z-index:30;display:flex;gap:8px}
+#ctrl button{display:inline-flex;align-items:center;gap:8px;min-width:44px;min-height:44px;padding:8px 14px;border:1px solid #4a4640;border-radius:999px;background:rgba(10,10,10,.88);color:#e4ddd0;font-size:14px}
+#ctrl button[aria-pressed=true]{border-color:var(--hot)}
+#ctrl svg{width:18px;height:18px;flex:none}
+@media (max-width:600px){#ctrl .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#ctrl button{padding:8px 12px}}
+</style>
+<nav id="rail" aria-label="Rooms" hidden>
+  <button type="button" data-go="dark"><span class="tw">The Dark Room</span></button>
+  <button type="button" data-go="wall"><span class="tw">The Evidence Wall</span></button>
+  <button type="button" data-go="pile"><span class="tw">The Pile</span></button>
+  <button type="button" data-go="light"><span class="tw">Into the Light</span></button>
+  <button type="button" data-go="sources"><span class="tw">Sources and help</span></button>
+</nav>
+<div id="ctrl" class="tw" hidden>
+  <button id="mute" type="button" aria-pressed="false" title="Sound (M)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9c1.5 1.6 1.5 4.4 0 6M19 6c3 3.2 3 8.8 0 12"/></svg><span class="lbl">Sound on</span></button>
+  <button id="lamp" type="button" aria-pressed="false" title="Lights (L)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.8.6 1.5 1.6 1.5 2.6V17h4v-.5c0-1 .7-2 1.5-2.6A6 6 0 0 0 12 3z"/></svg><span class="lbl">Lights off</span></button>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const FINE = matchMedia('(pointer: fine)').matches;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+/* The face, baked from the 2017 registry photo: one darkness digit (0-9) per cell, row by row,
+   plus the eye positions as fractions of the grid. */
+const FACE = { d48: '000000000000000000001000000000010000000000001010000000001000000001001000100000000000100000000000010000001000000000000000010100000000000001000000100000000000000000000000000000000000000000000000000010010001000001000000000100000000000000000000000000010000000100100366454400001000000000000000000000100000000000003787332853000000000000000000010000000000004000347556332145433300000000001000000000000010097545564242332321577367000000000000000001000000594373331110133444338876700010000000000000000001764963220000000124533897580100011001000000000005966721000000000011244586797000000000000000000006977211000001110111123469996100000000000000000005993112210000011111322357989301000000011001000000871111100111122121223445989500000000000000000000941211111122232221224545897800000101000010001000632334332233243454454455796800000000000000000000373422110000131111146767695800000000000010000010087211111211141111234577873900000000010000000001085112443111140123464457963840000000000000000000073211112211271113454557973870000000000000000000061111111222481248774446993790000000000000100000642247578656882588444545783690000000001000000005824699999999863998898655795590010000000000100008649998999998854999999997796690000100000000000008379976578997226999999999996870000000000001100007279789999998114999988899997840100100000001000005179999999997113999999999998800000011010001000005257636766863213999999999998800001000000000001054632432367314213989778899998800001000000000000074321279994213113966766689898700000000000001000065521111324222102775699986799301000000000000000066433221332892112696457656899000000000000000000487455732217832112479544457898000000000000000000666556532269222333557744599998000000001000000000573678332593777888988844699996000000000100100000384557324961899899998865699993000000000000000001365656349921599999998786699970000000000000000000396684479622458999998697679930010000000000000001016683498223458999997689779910000000000000000000006783895568678999998779979800001100000000000000004574899999997889999999999400001000000000000000000763699999999999999999899000001000000000001000001725777667777899999999897000100000000010000000000625877334333456788999895000100001000001000000000726996547999999998898890000010001000001000000000835976687999999998999950000001000010000000000003963953476999999999989710000010100000000000000058974544344599999999669500000101000000001000006753757434323345777888668600010000000000000000007223746723233334455566769997401000000100100000006133755882532436465556699999986000000001000000006223564698346557576666899999888830100000000000005322555469857678778678999999777750101000000000000622656448987777777799999987776750100000000100000552546755899999999999999997675740010000000000000067444876689999999999999987765800000000000000000006753489778999999999999977766700000000000000000000385345799998999999999888668100010000000000000000005333457999988999999886567000000000', d32: '00000000000000000010001000010000100000000000000000000000000000000000000101010100000000000000000000000000001000354300000000100010001000000000037732640001100000000000010047445633323256460001100000000000666432102234368770000001000000038572100000123477770010000001000596211001101122489800100000000010941110011211234599400000000010007222322334322455876100000000000054331000112335668761001100000000471133212212345784700000001000103521121134134556938010000011000053223333743765459584000000000000636999999399776586750000000000074898899963999998878400000100000639889999149998999880000000000004399999971299999999600000010000055242464322998899896000000000000631368522128687798950000010000007422132740277587689000000000000675562275212585457990001000000006567326765778774699800000000000055573592899999857995000000000000576649625899997769900010001000000566783457999869898000000000000004759889889999999940000000010101007479999999999989000000000000001055783433578999871000000000000000659756999998999300000000000000008484679999999970000000100000005676533469999968400100000000000643665233335566689600000000000005236586434555567999984000000000143255596668786799997780000000000052565698888889999877701000000000364486799999999997756000000000000474588899999999976740000000100000053358999999998757000000', eyes: [[0.4005, 0.4472], [0.5987, 0.4466]] };
+
+/* DOJ page counts in millions, from its July 2, 2026 court filing. They set the black-bar share and The Pile. */
+const PAGES = { released: 3.5, withheld: 2.5 };
+const SHARE = PAGES.withheld / (PAGES.released + PAGES.withheld);
+
+const FACTS = [
+  { n: '1,000+', t: 'Victims Epstein harmed, according to a 2025 DOJ and FBI review', s: 'CBS News', u: 'https://www.cbsnews.com/news/jeffrey-epstein-client-list-died-by-suicide-justice-department-review/' },
+  { n: '14', t: 'Age of some of the youngest victims', s: 'Al Jazeera', u: 'https://www.aljazeera.com/economy/2021/8/9/epstein-victims-fund-ends-claims-process-after-awarding-125m' },
+  { n: '1985', t: 'When the abuse began, according to a 2019 lawsuit by survivors', s: 'Reuters via U.S. News', u: 'https://www.usnews.com/news/politics/articles/2026-12-01/us-house-to-vote-on-new-push-to-force-release-of-epstein-files' },
+  { n: '80', t: 'Survivors identified by Miami Herald reporter Julie K. Brown', s: 'NPR', u: 'https://www.npr.org/2021/07/20/1017968999/jeffrey-epsteins-victims-speak-out-in-perversion-of-justice-by-julie-k-brown' },
+  { n: '2005', t: 'Palm Beach police open the first investigation after a parent reports abuse of a 14-year-old', s: 'NBC News', u: 'https://www.nbcnews.com/news/amp/ncna1057226' },
+  { n: '18 months', t: 'His sentence after pleading guilty to two state charges, including procuring a minor for prostitution', s: 'ABA Journal', u: 'https://abajournal.com/news/article/billionaires_secret_sex_case_plea_deal_shows_what_a_good_defense_can_do' },
+  { n: '13 months', t: 'The time he actually served', s: 'ABA Journal', u: 'https://abajournal.com/news/article/billionaires_secret_sex_case_plea_deal_shows_what_a_good_defense_can_do' },
+  { n: '12 hours', t: 'Time out of jail each day on work release, six days a week', s: 'Florida Bulldog', u: 'https://www.floridabulldog.org/2026/08/jeffrey-epstein-breached-non-prosecution-agreement-five-times/' },
+  { n: '4 + "any"', t: 'The sealed federal deal shielded him, four co-conspirators and "any potential co-conspirators"', s: 'NPR', u: 'https://www.npr.org/2025/07/25/nx-s1-5478620/jeffrey-epstein-crimes-timeline-legal-case' },
+  { n: '2019', t: "A federal judge rules the secret deal broke the Crime Victims' Rights Act", s: 'CNBC', u: 'https://www.cnbc.com/2019/02/21/labor-secretary-alex-acosta-violated-the-rights-of-jeffrey-epsteins-sex-crime-victims-judge.html' },
+  { n: '$121M', t: "Paid by the estate's victims' fund to about 150 survivors, out of about 225 claims", s: 'NBC News', u: 'https://www.nbcnews.com/news/us-news/jeffrey-epstein-victims-fund-paid-out-121-million-about-150-n1276357' },
+  { n: '$290M', t: "JPMorgan's settlement with survivors, 2023", s: 'NPR', u: 'https://www.npr.org/2023/06/12/1181675580/epstein-jane-doe-1-290-million-settlement-jpmorgan-chase' },
+  { n: '$75M', t: "Deutsche Bank's settlement with survivors, 2023", s: 'NPR', u: 'https://www.npr.org/2023/06/12/1181675580/epstein-jane-doe-1-290-million-settlement-jpmorgan-chase' },
+  { n: '$150M', t: "New York's 2020 penalty on Deutsche Bank for failing to flag his transactions", s: 'NY Department of Financial Services', u: 'https://www.dfs.ny.gov/reports_and_publications/press_releases/pr202007071' },
+  { n: '$35M', t: 'Estate settlement over claims his former lawyer and accountant aided him, approved Dec 2, 2026; both reject the claims', s: 'The Hill', u: 'https://thehill.com/regulation/court-battles/6257689-jeffrey-epstein-estate-settlement/' },
+  { n: '66', t: 'His age when he was found dead in a Manhattan jail on Aug 10, 2019; ruled a suicide', s: 'PBS', u: 'https://www.pbs.org/newshour/nation/jpmorgan-reaches-settlement-with-victims-of-jeffrey-epstein' },
+  { n: '4', t: 'Jail employees the DOJ inspector general flagged for potential crimes, such as falsifying records', s: 'CBS News', u: 'https://www.cbsnews.com/news/jeffrey-epsteins-suicide-justice-dept-watchdog-report-finds' },
+  { n: '8', t: 'Inspector general recommendations, all accepted by the Bureau of Prisons', s: 'Fortune', u: 'https://fortune.com/2023/06/27/jeffrey-epstein-doj-inspector-general-suicide-prison-jail-negligence/' },
+  { n: '427–1', t: 'House vote for the Epstein Files Transparency Act, Nov 18, 2025', s: 'PBS', u: 'https://www.pbs.org/newshour/politics/fighting-it-for-months-trump-signs-bill-to-release-jeffrey-epstein-case-files' },
+  { n: '3.5M', t: 'Pages DOJ has released', s: 'USA Today via Yahoo', u: 'https://uk.news.yahoo.com/doj-defends-decision-withhold-millions-013306911.html' },
+  { n: '2.5M', t: 'Pages DOJ still withholds, per its July 2, 2026 court filing', s: 'USA Today via Yahoo', u: 'https://uk.news.yahoo.com/doj-defends-decision-withhold-millions-013306911.html' },
+  { n: '419–4', t: 'House vote for the Transparency Act II, Dec 1, 2026; the Senate passed it unanimously', s: 'NBC News', u: 'https://www.nbcnews.com/politics/congress/senate-passes-bill-epstein-files-trump-rcna612390' },
+  { n: '20 years', t: "Ghislaine Maxwell's prison sentence; a jury convicted her on 5 of 6 counts in 2021", s: 'U.S. News', u: 'https://www.usnews.com/news/world/articles/2026-08-25/ghislaine-maxwell-loses-bid-to-throw-out-conviction-for-aiding-jeffrey-epstein' },
+  { n: 'No list', t: 'The 2025 DOJ and FBI review found no "client list" and no evidence to open cases against anyone else', s: 'CBS News', u: 'https://www.cbsnews.com/news/jeffrey-epstein-client-list-died-by-suicide-justice-department-review/' }
+];
+FACTS.forEach((f, i) => { f.i = i + 1; });
+
+const FOLDERS = [
+  { id: 's', name: 'Survivors', facts: [0, 1, 2, 3, 4] },
+  { id: 'd', name: 'The 2008 Deal', facts: [5, 6, 7, 8, 9] },
+  { id: 'm', name: 'The Money', facts: [10, 11, 12, 13, 14] },
+  { id: 'j', name: 'The Jail', facts: [15, 16, 17] },
+  { id: 'f', name: 'The Files', facts: [18, 19, 20, 21] },
+  { id: 'a', name: 'Accountability', facts: [22, 23] }
+];
+
+const EXTRA = {
+  s: [{ t: "New York's Child Victims Act drew 427 lawsuits on its first day in 2019, including suits against Epstein's estate", s: 'CBC', u: 'https://amp.cbc.ca/lite/story/1.5246429' }],
+  d: [
+    { t: "In September 2019 the same judge ruled victims could not collect damages under the Crime Victims' Rights Act", s: 'PBS', u: 'https://www.pbs.org/newshour/nation/epstein-accusers-denied-compensation-in-victims-rights-case' },
+    { t: "Work-release hours differ by source: DOJ's 2020 review says 12 hours a day, while CBS reported in 2026 that newly released files show up to 16", s: 'CBS News', u: 'https://www.cbsnews.com/news/jeffrey-epstein-plea-deal-jail-term-doj-files' }
+  ],
+  m: [{ t: 'The estate also paid $49M in other settlements to victims', s: 'Reuters via Yahoo', u: 'https://www.yahoo.com/news/articles/us-judge-preliminarily-approves-35-171532124.html' }],
+  j: [
+    { t: 'Arrested in July 2019 on federal sex-trafficking charges', s: 'KOMO News', u: 'https://komonews.com/news/nation-world/how-epsteins-secret-deal-could-affect-sex-trafficking-case-07-11-2019' },
+    { t: "The inspector general found serious failures by jail staff, but no evidence contradicting the FBI's finding of no crime in his death", s: 'DOJ Inspector General', u: 'https://oig.justice.gov/news/doj-oig-releases-report-bops-custody-care-and-supervision-jeffrey-epstein-metropolitan' }
+  ],
+  f: [
+    { t: 'A New York Times review in December 2026 found dozens of records DOJ never released', s: 'EpsteinWiki tracker', u: 'https://epsteinwiki.com/epstein-files-release-tracker/' },
+    { t: 'Transparency Act II reached the president on Dec 4, 2026, and was still unsigned as of Dec 11', s: 'Yahoo News', u: 'https://www.yahoo.com/news/politics/articles/epstein-files-everything-trump-said-162538160.html' }
+  ],
+  a: [
+    { t: 'Maxwell was the first person other than Epstein charged over his abuse of girls', s: 'CNBC', u: 'https://www.cnbc.com/2021/12/29/ghislaine-maxwell-trial-ends-jeffrey-epstein-sex-crime-case.html' },
+    { t: 'A judge rejected her bid to overturn the conviction on Aug 25, 2026', s: 'PBS', u: 'https://www.pbs.org/newshour/nation/federal-judge-rejects-ghislaine-maxwells-miscarriage-of-justice-claim-and-bid-for-prison-release' }
+  ]
+};
+
+/* Lines that surface in the dark. Every factual one comes from the facts above. */
+const WHISPERS = ['You are not the first to look.', 'About 2,500,000 pages are still in the dark.', 'The victims were not told about the deal.', 'He was let out 12 hours a day.', 'Page 1 of about 6,000,000.', 'TIME', 'Keep looking.'];
+
+const TEXT = FACTS.map(f => f.n + ' — ' + f.t + '.').join(' ');
+
+function rng(a){ return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function shuffle(a, r){ for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(r() * (i + 1)); const x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const mmss = ms => { const s = Math.floor(ms / 1000); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+function vnoise(x){ const i = Math.floor(x), f = x - i, u = f * f * (3 - 2 * f), h = n => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); }; return h(i) * (1 - u) + h(i + 1) * u; }
+const showNext = () => { $('#next1').hidden = false; };
+
+/* ---------- Sound: everything is generated live with Web Audio ---------- */
+const Sound = (() => {
+  let ac = null, out = null, droneBus = null, padBus = null, white = null, brown = null;
+  let muted = false, day = false, droneOn = false, lastKey = 0;
+  function buf(sec, isBrown){
+    const n = Math.floor(ac.sampleRate * sec), b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0);
+    let last = 0;
+    for (let i = 0; i < n; i++){ const w = Math.random() * 2 - 1; if (isBrown){ last = (last + 0.02 * w) / 1.02; d[i] = last * 3.2; } else d[i] = w; }
+    return b;
+  }
+  function init(){
+    if (ac){ if (ac.state === 'suspended') ac.resume().catch(() => {}); return; }
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    try { ac = new AC(); } catch (e){ ac = null; return; }
+    out = ac.createGain(); out.gain.value = muted ? 0 : 0.8; out.connect(ac.destination);
+    white = buf(1, false); brown = buf(6, true);
+  }
+  const ok = () => !!ac && ac.state !== 'closed';
+  function env(g, t, a, peak, dec){ g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(Math.max(0.0002, peak), t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + dec); }
+  function noise(t, dur, type, f, q, peak, dec, f2){
+    const s = ac.createBufferSource(); s.buffer = white;
+    const fl = ac.createBiquadFilter(); fl.type = type; fl.frequency.setValueAtTime(f, t); if (f2) fl.frequency.exponentialRampToValueAtTime(f2, t + dur); fl.Q.value = q;
+    const g = ac.createGain(); env(g, t, 0.004, peak, dec);
+    s.connect(fl).connect(g).connect(out); s.start(t, Math.random() * 0.5); s.stop(t + dur + 0.05);
+  }
+  function tone(t, type, f, f2, peak, a, dec){
+    const o = ac.createOscillator(); o.type = type; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + a + dec);
+    const g = ac.createGain(); env(g, t, a, peak, dec);
+    o.connect(g).connect(out); o.start(t); o.stop(t + a + dec + 0.05);
+  }
+  function mode(){
+    if (!droneBus) return;
+    const t = ac.currentTime;
+    droneBus.gain.setTargetAtTime(day ? 0.0001 : 0.6, t, day ? 0.8 : 1.2);
+    padBus.gain.setTargetAtTime(day ? 0.5 : 0.0001, t, day ? 1.2 : 0.6);
+  }
+  return {
+    init,
+    get muted(){ return muted; },
+    mute(m){ muted = m; if (ac) out.gain.setTargetAtTime(m ? 0 : 0.8, ac.currentTime, 0.05); },
+    light(on){ day = on; mode(); },
+    beep(){ if (!ok()) return; const t = ac.currentTime; tone(t, 'sine', 880, 0, 0.12, 0.005, 0.12); tone(t + 0.09, 'sine', 1320, 0, 0.08, 0.005, 0.1); },
+    clack(){ if (!ok()) return; const t = ac.currentTime; noise(t, 0.06, 'bandpass', 2600, 3, 0.5, 0.06); tone(t, 'square', 190, 120, 0.05, 0.002, 0.04); },
+    notch(){ if (!ok()) return; const t = ac.currentTime; noise(t, 0.03, 'bandpass', 3800, 4, 0.14, 0.03); tone(t, 'square', 520, 260, 0.03, 0.002, 0.03); },
+    thunk(){ if (!ok()) return; const t = ac.currentTime; tone(t, 'sine', 120, 42, 0.6, 0.005, 0.45); noise(t, 0.6, 'lowpass', 300, 0.7, 0.35, 0.6, 80); },
+    creak(){
+      if (!ok()) return;
+      const t = ac.currentTime, o = ac.createOscillator(), lfo = ac.createOscillator(), lg = ac.createGain(), bp = ac.createBiquadFilter(), g = ac.createGain();
+      o.type = 'sawtooth'; o.frequency.setValueAtTime(72, t); o.frequency.linearRampToValueAtTime(54, t + 1.1);
+      lfo.frequency.value = 11; lg.gain.value = 14; lfo.connect(lg).connect(o.frequency);
+      bp.type = 'bandpass'; bp.frequency.value = 700; bp.Q.value = 6;
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.12, t + 0.2); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.2);
+      o.connect(bp).connect(g).connect(out); o.start(t); lfo.start(t); o.stop(t + 1.25); lfo.stop(t + 1.25);
+    },
+    rip(){ if (!ok()) return; noise(ac.currentTime, 0.32, 'highpass', 700, 0.8, 0.22, 0.3, 4200); },
+    rustle(d){ if (!ok()) return; const t = ac.currentTime; noise(t, d, 'bandpass', 2600, 0.7, 0.06, d, 1400); noise(t + 0.1, d * 0.8, 'highpass', 4000, 0.7, 0.03, d * 0.8); },
+    key(){ if (!ok()) return; const t = ac.currentTime; if (t - lastKey < 0.035) return; lastKey = t; noise(t, 0.03, 'highpass', 2800 + Math.random() * 1500, 0.9, 0.09, 0.025); },
+    buzz(){
+      if (!ok()) return;
+      const t = ac.currentTime, o = ac.createOscillator(), lp = ac.createBiquadFilter(), g = ac.createGain();
+      o.type = 'square'; o.frequency.value = 98; lp.type = 'lowpass'; lp.frequency.value = 900;
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.09, t + 0.01); g.gain.setValueAtTime(0.09, t + 0.2); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.26);
+      o.connect(lp).connect(g).connect(out); o.start(t); o.stop(t + 0.3);
+    },
+    stamp(){ if (!ok()) return; const t = ac.currentTime + 0.12; tone(t, 'sine', 90, 40, 0.55, 0.003, 0.2); noise(t, 0.08, 'lowpass', 900, 0.7, 0.4, 0.08); },
+    twang(i){ if (!ok()) return; const t = ac.currentTime, f = [196, 220, 247, 262, 294, 330][i % 6]; tone(t, 'triangle', f * 1.02, f, 0.12, 0.004, 0.7); tone(t, 'sine', f * 2, 0, 0.04, 0.004, 0.4); },
+    glitch(){ if (!ok()) return; noise(ac.currentTime, 0.09, 'bandpass', 5200, 2, 0.06, 0.08); },
+    crackle(v){ if (!ok()) return; const t = ac.currentTime; for (let i = 0; i < 3; i++) noise(t + Math.random() * 0.06, 0.02, 'bandpass', 1200 + Math.random() * 3800, 1.5, 0.07 * v, 0.015 + Math.random() * 0.02); },
+    heart(v){ if (!ok()) return; const t = ac.currentTime; tone(t, 'sine', 62, 38, 0.55 * v, 0.006, 0.16); tone(t + 0.2, 'sine', 58, 36, 0.4 * v, 0.006, 0.18); noise(t, 0.12, 'lowpass', 160, 0.7, 0.25 * v, 0.12); },
+    marker(){ if (!ok()) return; const t = ac.currentTime; noise(t, 0.6, 'bandpass', 1700, 6, 0.07, 0.6, 2600); noise(t + 0.05, 0.5, 'bandpass', 3200, 9, 0.04, 0.5, 2400); },
+    whisper(){ if (!ok()) return; const t = ac.currentTime; [700, 1150, 2400].forEach((f, i) => noise(t + i * 0.03, 1.1, 'bandpass', f, 9, 0.05, 1.05, f * 0.8)); },
+    scan(){
+      if (!ok()) return;
+      const t = ac.currentTime, o = ac.createOscillator(), bp = ac.createBiquadFilter(), g = ac.createGain();
+      o.type = 'sawtooth'; o.frequency.value = 110;
+      bp.type = 'bandpass'; bp.Q.value = 5; bp.frequency.setValueAtTime(300, t); bp.frequency.exponentialRampToValueAtTime(1500, t + 0.8); bp.frequency.exponentialRampToValueAtTime(300, t + 1.6);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.05, t + 0.15); g.gain.setValueAtTime(0.05, t + 1.4); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.7);
+      o.connect(bp).connect(g).connect(out); o.start(t); o.stop(t + 1.75);
+      noise(t, 1.6, 'highpass', 5000, 0.7, 0.025, 1.6);
+    },
+    drone(){
+      if (!ok() || droneOn) return;
+      droneOn = true;
+      const t = ac.currentTime;
+      droneBus = ac.createGain(); droneBus.gain.value = 0.0001; droneBus.connect(out);
+      const s = ac.createBufferSource(); s.buffer = brown; s.loop = true;
+      const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 150;
+      const sw = ac.createGain(); sw.gain.value = 0.7;
+      const lfo = ac.createOscillator(); lfo.frequency.value = 0.06;
+      const la = ac.createGain(); la.gain.value = 0.3; lfo.connect(la).connect(sw.gain);
+      const o = ac.createOscillator(); o.frequency.value = 46;
+      const o2 = ac.createOscillator(); o2.frequency.value = 46.7;
+      const og = ac.createGain(); og.gain.value = 0.16;
+      s.connect(lp).connect(sw); o.connect(og); o2.connect(og); og.connect(sw); sw.connect(droneBus);
+      s.start(t); o.start(t); o2.start(t); lfo.start(t);
+      padBus = ac.createGain(); padBus.gain.value = 0.0001; padBus.connect(out);
+      const plp = ac.createBiquadFilter(); plp.type = 'lowpass'; plp.frequency.value = 1400; plp.connect(padBus);
+      [261.63, 329.63, 392, 587.33].forEach((f, i) => { const p = ac.createOscillator(), pg = ac.createGain(); p.frequency.value = f; p.detune.value = (i - 1.5) * 4; pg.gain.value = 0.05; p.connect(pg).connect(plp); p.start(t); });
+      mode();
+    }
+  };
+})();
+
+/* ---------- The face grid ---------- */
+function makeGrid(cols, rows, str){
+  const d = new Float32Array(cols * rows);
+  if (str && str.length === cols * rows){
+    for (let i = 0; i < d.length; i++) d[i] = (str.charCodeAt(i) - 48) / 9;
+    return { cols, rows, d, ph: false };
+  }
+  for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++){
+    const u = (x + 0.5) / cols * 2 - 1, v = (y + 0.5) / rows * 2 - 1, hx = u / 0.5, hy = (v + 0.12) / 0.62, e = hx * hx + hy * hy;
+    d[y * cols + x] = e < 1 ? 0.18 + 0.46 * Math.pow(e, 2.4) : v > 0.7 + 0.25 * u * u ? 0.6 : 0;
+  }
+  return { cols, rows, d, ph: true };
+}
+
+/* ---------- Fact cards, stamps and whispers ---------- */
+const Card = (() => {
+  const el = $('#card'), num = $('#cnum'), line = $('#cline'), src = $('#csrc'), idx = $('#cidx'), sr = $('#csr');
+  let tm = 0;
+  function type(node, text, ms, done){
+    let i = 0;
+    const step = () => { i++; node.textContent = text.slice(0, i); if (text[i - 1] !== ' ') Sound.key(); if (i < text.length) tm = setTimeout(step, ms); else if (done) tm = setTimeout(done, 120); };
+    step();
+  }
+  function show(f, b, W){
+    clearTimeout(tm);
+    idx.textContent = 'Fact ' + f.i + ' of 24';
+    src.textContent = 'Source: ' + f.s; src.href = f.u;
+    sr.textContent = f.n + '. ' + f.t + '. Source: ' + f.s + '.';
+    num.textContent = f.n; line.textContent = f.t + '.';
+    el.hidden = false; el.classList.remove('in'); void el.offsetWidth; el.classList.add('in');
+    if (W >= 700){
+      const cw = el.offsetWidth, ch = el.offsetHeight, H = el.parentElement.clientHeight;
+      let x = b.cx + 36; if (x + cw > W - 60) x = b.cx - 36 - cw;
+      x = Math.max(16, x);
+      const y = Math.max(70, Math.min(b.cy - ch / 2, H - ch - 100));
+      el.style.left = x + 'px'; el.style.top = y + 'px';
+    }
+    if (RM) return;
+    num.textContent = ''; line.textContent = '';
+    type(num, f.n, 45, () => type(line, f.t + '.', 15));
+  }
+  function hide(){ clearTimeout(tm); el.hidden = true; }
+  $('#cx').addEventListener('click', hide);
+  return { show, hide, get open(){ return !el.hidden; } };
+})();
+
+const Stamp = (() => {
+  const st = $('#stamp'), cap = $('#stampcap');
+  let tm = 0;
+  function show(x, y){
+    clearTimeout(tm);
+    const W = st.parentElement.clientWidth, H = st.parentElement.clientHeight;
+    const cx = Math.min(Math.max(x, 160), W - 160), cy = y + 120 > H - 40 ? y - 110 : y + 36;
+    st.style.left = x + 'px'; st.style.top = y + 'px';
+    cap.style.left = cx + 'px'; cap.style.top = cy + 'px';
+    st.hidden = false; cap.hidden = false;
+    st.classList.remove('in'); void st.offsetWidth; st.classList.add('in');
+    Sound.buzz(); Sound.stamp();
+    tm = setTimeout(() => { st.hidden = true; cap.hidden = true; }, 2600);
+  }
+  return { show };
+})();
+
+const Whisper = (() => {
+  const el = $('#whisper');
+  let tm = 0, tt = 0;
+  function say(text, x, y){
+    clearTimeout(tm); clearTimeout(tt);
+    const W = el.parentElement.clientWidth, H = el.parentElement.clientHeight;
+    el.style.left = clamp(x, 12, W - 262) + 'px'; el.style.top = clamp(y, 70, H - 170) + 'px';
+    el.textContent = ''; el.classList.add('on');
+    Sound.whisper();
+    if (RM) el.textContent = text;
+    else { let i = 0; const step = () => { i++; el.textContent = text.slice(0, i); if (i < text.length) tt = setTimeout(step, 55); }; step(); }
+    tm = setTimeout(() => el.classList.remove('on'), 4200 + text.length * 55);
+  }
+  return { say };
+})();
+
+/* ---------- The Dark Room: bars, paper, flashlight, burn, and the things in the dark ---------- */
+const Face = (() => {
+  const cv = $('#face'), g = cv.getContext('2d');
+  const opened = new Set(), active = new Set();
+  const lt = { x: 0, y: 0, tx: 0, ty: 0, r: 90, moved: false };
+  let W = 0, H = 0, dpr = 1, grid = null, L = null, bars = [], cell = null, evid = [], paper = null, lit = null, dust = [], debris = [], sparks = [];
+  let on = false, vis = false, live = false, raf = 0, focus = -1, gl = 0, down = null, lastT = 0;
+  let flickAt = 0, flickT = -1e9, glitchAt = 0, lastMove = 0, startAt = 0;
+  let scanAt = 0, scanT = -1e9, redAt = 0, red = null, beatAt = 0, eyeHitAt = -1e9, blinkAt = 0, blinkUntil = 0, whisperAt = 0, wi = 0;
+  let burn = 0, burnPrev = 0, crackAt = 0;
+  const hud = [$('#status'), $('#intro')], nextBtn = $('#next1');
+  const flame = (() => {
+    const c = document.createElement('canvas'); c.width = 32; c.height = 64;
+    const p = c.getContext('2d'), gr = p.createLinearGradient(0, 64, 0, 0);
+    gr.addColorStop(0, 'rgba(255,240,190,1)'); gr.addColorStop(0.25, 'rgba(255,170,60,.9)'); gr.addColorStop(0.7, 'rgba(255,80,10,.45)'); gr.addColorStop(1, 'rgba(255,40,0,0)');
+    p.fillStyle = gr; p.beginPath();
+    p.moveTo(16, 0); p.bezierCurveTo(22, 22, 31, 38, 28, 52); p.quadraticCurveTo(24, 64, 16, 64);
+    p.quadraticCurveTo(8, 64, 4, 52); p.bezierCurveTo(1, 38, 10, 22, 16, 0); p.fill();
+    return c;
+  })();
+
+  function breath(b, t){ return RM ? 1 : 1 + 0.045 * Math.sin(t / 820 + b.ph); }
+  function frontY(x, t){ return H * (1 - burn * 1.2) + (vnoise(x * 0.011 + t * 0.00035) - 0.5) * 46 + (vnoise(x * 0.045 - t * 0.0011 + 9.7) - 0.5) * 14; }
+
+  function makeBars(){
+    const { cols, rows, d } = grid, s = L.s, r = rng(1985);
+    bars = []; cell = new Int32Array(cols * rows).fill(-1);
+    for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++){
+      const k = d[y * cols + x];
+      if (k < 0.07) continue;
+      const bh = s * (0.16 + 0.78 * k), bw = Math.min(s * 1.06, s * (0.42 + 0.64 * k));
+      const cx = L.gx + x * s + s / 2 + (r() - 0.5) * s * 0.12 * (1 - k), cy = L.gy + y * s + s / 2;
+      cell[y * cols + x] = bars.length;
+      bars.push({ x: cx - bw / 2, y: cy - bh / 2, w: bw, h: bh, cx, cy, k, c: x, r: y, kind: 0, f: -1, open: false, ph: r() * 6.283, ox: 0, oy: 0, vx: 0, vy: 0 });
+    }
+    const cand = shuffle(bars.map((b, i) => i).filter(i => bars[i].k > 0.3 && bars[i].k < 0.85 && bars[i].r > rows * 0.08 && bars[i].r < rows * 0.94), rng(2008));
+    evid = [];
+    for (let gap = cols >= 48 ? 5 : 4; gap >= 1 && evid.length < 24; gap--){
+      for (const i of cand){
+        if (evid.length >= 24) break;
+        if (evid.includes(i)) continue;
+        const b = bars[i];
+        if (evid.every(j => Math.max(Math.abs(bars[j].c - b.c), Math.abs(bars[j].r - b.r)) >= gap)) evid.push(i);
+      }
+    }
+    evid.sort((a, b) => bars[a].r - bars[b].r || bars[a].c - bars[b].c);
+    const order = shuffle([...Array(24).keys()], rng(2019));
+    evid.forEach((i, n) => { const b = bars[i]; b.kind = 2; b.f = order[n % 24]; b.open = opened.has(b.f); });
+    const rest = shuffle(bars.map((b, i) => i).filter(i => bars[i].kind !== 2), rng(2025));
+    const nW = Math.round(SHARE * bars.length);
+    for (let n = 0; n < nW && n < rest.length; n++) bars[rest[n]].kind = 1;
+  }
+
+  function makePaper(){
+    const c = document.createElement('canvas');
+    c.width = Math.round(L.pw * dpr); c.height = Math.round(L.ph * dpr);
+    const p = c.getContext('2d'), s = L.s, pw = L.pw, ph = L.ph;
+    p.scale(dpr, dpr);
+    p.fillStyle = '#e4dccc'; p.fillRect(0, 0, pw, ph);
+    const vg = p.createRadialGradient(pw / 2, ph / 2, ph * 0.18, pw / 2, ph / 2, ph * 0.78);
+    vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(70,45,15,.3)');
+    p.fillStyle = vg; p.fillRect(0, 0, pw, ph);
+    const r = rng(3);
+    p.fillStyle = 'rgba(70,55,30,.1)';
+    for (let i = 0; i < pw * ph / 70; i++) p.fillRect(r() * pw, r() * ph, 1, 1);
+    for (let i = 0; i < 5; i++){ p.fillStyle = 'rgba(110,80,40,.05)'; p.beginPath(); p.arc(r() * pw, r() * ph, 8 + r() * 40, 0, 6.283); p.fill(); }
+    p.textBaseline = 'middle';
+    p.fillStyle = '#4a453e';
+    p.font = Math.max(9, s * 0.95) + 'px "Special Elite","Courier New",monospace';
+    p.fillText('UNDER SEAL — EXHIBIT A', 2 * s, 1.6 * s);
+    const hd = 'PAGE 1 OF ABOUT 6,000,000';
+    p.fillText(hd, pw - 2 * s - p.measureText(hd).width, 1.6 * s);
+    p.fillRect(2 * s, 2.35 * s, pw - 4 * s, Math.max(1, s * 0.07));
+    p.fillStyle = '#5b554c';
+    p.font = Math.max(6, s * 0.62) + 'px "Special Elite","Courier New",monospace';
+    const words = TEXT.split(' '), gw = grid.cols * s;
+    let k = 0;
+    for (let y = 0; y < grid.rows; y++){
+      let line = '';
+      for (let guard = 0; guard < 80; guard++){
+        const w = words[k % words.length], t = line ? line + ' ' + w : w;
+        if (p.measureText(t).width > gw) break;
+        line = t; k++;
+      }
+      p.fillText(line, 2 * s, 3 * s + y * s + s / 2);
+    }
+    paper = c;
+  }
+
+  function makeLit(){
+    if (!paper) return;
+    const c = document.createElement('canvas');
+    c.width = paper.width; c.height = paper.height;
+    const p = c.getContext('2d');
+    p.drawImage(paper, 0, 0);
+    p.setTransform(dpr, 0, 0, dpr, -L.px * dpr, -L.py * dpr);
+    p.fillStyle = '#000'; p.beginPath();
+    for (const b of bars) if (!(b.kind === 2 && b.open)) p.rect(b.x, b.y, b.w, b.h);
+    p.fill();
+    lit = c;
+  }
+
+  function build(){
+    grid = innerWidth < 700 ? makeGrid(32, 40, FACE.d32) : makeGrid(48, 60, FACE.d48);
+    const rc = cv.getBoundingClientRect();
+    W = rc.width; H = rc.height; dpr = Math.min(2, devicePixelRatio || 1);
+    if (!W || !H) return;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    const small = W < 700, y0 = small ? 64 : 70, yb = small ? 142 : 100;
+    const s = Math.max(4, Math.floor(Math.min(W * 0.94 / (grid.cols + 4), (H - y0 - yb) / (grid.rows + 5))));
+    const pw = s * (grid.cols + 4), ph = s * (grid.rows + 5);
+    const px = Math.round((W - pw) / 2), py = Math.round(y0 + Math.max(0, (H - y0 - yb - ph) / 2));
+    L = { s, pw, ph, px, py, gx: px + 2 * s, gy: py + 3 * s };
+    lt.r = Math.max(70, Math.min(125, Math.min(W, H) * 0.12));
+    if (!lt.moved){ lt.x = lt.tx = W / 2; lt.y = lt.ty = L.gy + grid.rows * s * 0.3; }
+    makeBars(); makePaper(); makeLit();
+    const r = rng(77);
+    dust = Array.from({ length: 80 }, () => ({ x: r() * W, y: r() * H, a: r() * 6.283, b: r() * 6.283, s: 0.6 + r() * 1.3 }));
+    $('#evlist').innerHTML = evid.map((b, n) => '<button type="button" data-n="' + n + '">Evidence bar ' + (n + 1) + ' of 24</button>').join('');
+    $('#wpct').textContent = Math.round(SHARE * 100);
+    red = null; debris = []; sparks = []; active.clear();
+    draw(performance.now(), 1, 0);
+  }
+
+  function eyesAt(k, cx, cy){
+    if (!FACE.eyes || grid.ph) return [];
+    return FACE.eyes.map(e => {
+      const x = L.gx + e[0] * grid.cols * L.s, y = L.gy + e[1] * grid.rows * L.s;
+      return { x: cx + (x - cx) * k, y: cy + (y - cy) * k };
+    });
+  }
+
+  function draw(t, f, idle){
+    if (!L) return;
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+    g.clearRect(0, 0, W, H);
+    g.fillStyle = '#070707'; g.fillRect(0, 0, W, H);
+    const R = lt.r * (on ? 1 : 1 - 0.32 * idle), lx = lt.x, ly = lt.y, R2 = R * R * 1.1, inner = R * 0.28, span = R * 0.66;
+    const kz = RM ? 1 : 1 + 0.006 * Math.sin(t / 2600), cx = L.px + L.pw / 2, cy = L.py + L.ph / 2;
+    g.translate(cx, cy); g.scale(kz, kz); g.translate(-cx, -cy);
+    if (paper) g.drawImage(paper, L.px, L.py, L.pw, L.ph);
+    const bk = [[], [], [], []];
+    g.fillStyle = '#000'; g.beginPath();
+    for (let i = 0; i < bars.length; i++){
+      const b = bars[i];
+      if (b.kind === 2 && b.open) continue;
+      if (on){ if (b.kind === 1) g.rect(b.x + b.ox, b.y + b.oy, b.w, b.h); else bk[3].push(i); continue; }
+      const dx = b.cx - lx, dy = b.cy - ly, d2 = dx * dx + dy * dy;
+      if (d2 > R2){ g.rect(b.x + b.ox, b.y + b.oy, b.w, b.h); continue; }
+      if (b.kind === 1){ const w = b.w * breath(b, t); g.rect(b.cx + b.ox - w / 2, b.y + b.oy, w, b.h); continue; }
+      const a = Math.min(1, Math.max(0, (Math.sqrt(d2) - inner) / span));
+      bk[Math.min(3, Math.floor(a * 4))].push(i);
+    }
+    g.fill();
+    const al = on ? [1, 1, 1, 1] : [0.36, 0.52, 0.72, 0.92];
+    for (let q = 0; q < 4; q++){
+      if (!bk[q].length) continue;
+      g.globalAlpha = al[q]; g.beginPath();
+      for (const i of bk[q]){ const b = bars[i], w = on ? b.w : b.w * breath(b, t); g.rect(b.cx + b.ox - w / 2, b.y + b.oy, w, b.h); }
+      g.fill();
+    }
+    g.globalAlpha = 1;
+    if (red){
+      const e = t - red.t0, b = bars[red.i];
+      if (e > 6500 || !b) red = null;
+      else {
+        const p = clamp(e / 700, 0, 1), a = e > 5700 ? Math.max(0, 1 - (e - 5700) / 800) : 1;
+        g.globalAlpha = a; g.fillStyle = '#000';
+        g.fillRect(b.x - 2, b.y - 1, (b.w + 4) * p, b.h + 2);
+        g.globalAlpha = 1;
+      }
+    }
+    for (const i of evid){
+      const b = bars[i], dx = b.cx - lx, dy = b.cy - ly;
+      if (!on && dx * dx + dy * dy > R * R) continue;
+      g.save();
+      g.strokeStyle = b.open ? 'rgba(179,18,27,.95)' : '#ff2a35';
+      g.lineWidth = b.open ? 1.25 : 1.75;
+      if (!b.open && !on){ g.shadowColor = 'rgba(255,40,50,.95)'; g.shadowBlur = 9 + (RM ? 0 : 4 * Math.sin(t / 260)); }
+      g.strokeRect(b.x - 2, b.y - 2, b.w + 4, b.h + 4);
+      g.restore();
+    }
+    if (focus >= 0 && evid[focus] != null){
+      const b = bars[evid[focus]];
+      g.strokeStyle = '#ffffff'; g.lineWidth = 2; g.setLineDash([4, 3]);
+      g.strokeRect(b.x - 6, b.y - 6, b.w + 12, b.h + 12); g.setLineDash([]);
+    }
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (!on){
+      const D = 0.965, ki = (1 - f) * D;
+      const gr = g.createRadialGradient(lx, ly, R * 0.12, lx, ly, R * 1.05);
+      gr.addColorStop(0, 'rgba(0,0,0,' + ki + ')'); gr.addColorStop(0.6, 'rgba(0,0,0,' + Math.max(ki, 0.1) + ')'); gr.addColorStop(1, 'rgba(0,0,0,' + D + ')');
+      const se = t - scanT, scanning = !RM && se >= 0 && se < 1600;
+      g.fillStyle = gr;
+      if (scanning){
+        const sy = L.py - 30 + (L.ph + 60) * (se / 1600), t0 = sy - 34, t1 = sy + 34;
+        g.save(); g.beginPath(); g.rect(0, 0, W, Math.max(0, t0)); g.rect(0, t1, W, Math.max(0, H - t1)); g.clip(); g.fillRect(0, 0, W, H); g.restore();
+        const sg = g.createLinearGradient(0, t0, 0, t1);
+        sg.addColorStop(0, 'rgba(0,0,0,' + D + ')'); sg.addColorStop(0.5, 'rgba(0,0,0,.2)'); sg.addColorStop(1, 'rgba(0,0,0,' + D + ')');
+        g.fillStyle = sg; g.fillRect(0, t0, W, t1 - t0);
+        g.save(); g.shadowColor = 'rgba(150,255,210,.9)'; g.shadowBlur = 14; g.fillStyle = 'rgba(200,255,230,.6)';
+        g.fillRect(L.px - 14, sy - 1, L.pw + 28, 2); g.restore();
+      } else g.fillRect(0, 0, W, H);
+      if (f > 0.5){
+        g.globalCompositeOperation = 'soft-light';
+        const tg = g.createRadialGradient(lx, ly, 0, lx, ly, R);
+        tg.addColorStop(0, 'rgba(255,226,170,.42)'); tg.addColorStop(1, 'rgba(255,226,170,0)');
+        g.fillStyle = tg; g.fillRect(lx - R, ly - R, R * 2, R * 2);
+        g.globalCompositeOperation = 'source-over';
+        if (!RM){
+          g.fillStyle = 'rgba(255,238,210,1)';
+          for (const p of dust){
+            const dx = p.x - lx, dy = p.y - ly, d = Math.sqrt(dx * dx + dy * dy);
+            if (d > R) continue;
+            g.globalAlpha = 0.5 * (1 - d / R);
+            g.fillRect(p.x, p.y, p.s, p.s);
+          }
+          g.globalAlpha = 1;
+        }
+      }
+      const eyes = eyesAt(kz, cx, cy);
+      if (eyes.length && t > blinkUntil && (burn < 0.002 || eyes[0].y < frontY(eyes[0].x, t) - 30)){
+        const mx = (eyes[0].x + eyes[1].x) / 2, my = (eyes[0].y + eyes[1].y) / 2;
+        const dl = Math.hypot(lx - mx, ly - my), vis2 = clamp((dl - R * 1.05) / R, 0, 1);
+        const I = (0.3 + 0.12 * Math.sin(t / 1700)) * (1 + 1.1 * idle + 2 * burn) * vis2;
+        if (I > 0.01){
+          const ang = Math.atan2(ly - my, lx - mx), off = Math.min(2.6, L.s * 0.3), ox = Math.cos(ang) * off, oy = Math.sin(ang) * off;
+          g.globalCompositeOperation = 'lighter';
+          for (const e of eyes){
+            const ex = e.x + ox, ey = e.y + oy, rr = L.s * 1.5;
+            const eg = g.createRadialGradient(ex, ey, 0, ex, ey, rr);
+            eg.addColorStop(0, 'rgba(255,236,222,' + Math.min(1, I * 1.6) + ')'); eg.addColorStop(0.18, 'rgba(255,70,60,' + Math.min(1, I) + ')'); eg.addColorStop(1, 'rgba(255,0,0,0)');
+            g.fillStyle = eg; g.fillRect(ex - rr, ey - rr, rr * 2, rr * 2);
+          }
+          g.globalCompositeOperation = 'source-over';
+        }
+      }
+    }
+    for (const d of debris){
+      g.save(); g.translate(d.x, d.y); g.rotate(d.a); if (d.z !== 1) g.scale(d.z, d.z);
+      if (d.k){ g.fillStyle = 'rgba(232,224,208,.9)'; g.fillRect(-d.w / 2, -d.h / 2, d.w, d.h); }
+      else {
+        g.fillStyle = '#0c0c0c'; g.fillRect(-d.w / 2, -d.h / 2, d.w, d.h);
+        g.strokeStyle = 'rgba(255,42,53,.9)'; g.lineWidth = 1.2 / d.z; g.strokeRect(-d.w / 2, -d.h / 2, d.w, d.h);
+      }
+      g.restore();
+    }
+    if (burn > 0.002 && !RM){
+      const P = [];
+      for (let x = -10; x <= W + 10; x += 10) P.push(x, frontY(x, t));
+      let top = Infinity, bot = -Infinity;
+      for (let i = 1; i < P.length; i += 2){ top = Math.min(top, P[i]); bot = Math.max(bot, P[i]); }
+      const band = 170;
+      if (lit){
+        g.save(); g.beginPath(); g.moveTo(P[0], P[1] - band);
+        for (let i = 2; i < P.length; i += 2) g.lineTo(P[i], P[i + 1] - band);
+        for (let i = P.length - 2; i >= 0; i -= 2) g.lineTo(P[i], P[i + 1]);
+        g.closePath(); g.clip();
+        g.globalAlpha = 0.85; g.drawImage(lit, L.px, L.py, L.pw, L.ph); g.globalAlpha = 1;
+        const fg = g.createLinearGradient(0, top - band, 0, bot);
+        fg.addColorStop(0, 'rgba(7,7,7,1)'); fg.addColorStop(0.55, 'rgba(7,7,7,.5)'); fg.addColorStop(1, 'rgba(7,7,7,0)');
+        g.fillStyle = fg; g.fillRect(0, top - band, W, bot - top + band);
+        g.globalCompositeOperation = 'soft-light';
+        const og = g.createLinearGradient(0, top - band, 0, bot);
+        og.addColorStop(0, 'rgba(255,110,20,0)'); og.addColorStop(1, 'rgba(255,120,30,.9)');
+        g.fillStyle = og; g.fillRect(0, top - band, W, bot - top + band);
+        g.restore();
+      }
+      const cg = g.createLinearGradient(0, top - 26, 0, bot);
+      cg.addColorStop(0, 'rgba(22,9,3,0)'); cg.addColorStop(0.35, 'rgba(22,9,3,.95)'); cg.addColorStop(1, 'rgba(10,4,2,1)');
+      g.fillStyle = cg;
+      g.beginPath(); g.moveTo(P[0], P[1] - 18);
+      for (let i = 2; i < P.length; i += 2) g.lineTo(P[i], P[i + 1] - 12 - 12 * vnoise(P[i] * 0.08 + t * 0.002));
+      for (let i = P.length - 2; i >= 0; i -= 2) g.lineTo(P[i], P[i + 1]);
+      g.closePath(); g.fill();
+      const below = new Path2D();
+      below.moveTo(P[0], H + 10);
+      for (let i = 0; i < P.length; i += 2) below.lineTo(P[i], P[i + 1]);
+      below.lineTo(P[P.length - 2], H + 10); below.closePath();
+      g.fillStyle = '#000';
+      g.globalCompositeOperation = 'destination-out'; g.fill(below);
+      g.globalCompositeOperation = 'source-over';
+      const hg = g.createLinearGradient(0, top, 0, bot + 170);
+      hg.addColorStop(0, 'rgba(255,96,24,.3)'); hg.addColorStop(1, 'rgba(255,96,24,0)');
+      g.fillStyle = hg; g.fill(below);
+      g.save(); g.lineJoin = 'round';
+      g.beginPath(); g.moveTo(P[0], P[1]);
+      for (let i = 2; i < P.length; i += 2) g.lineTo(P[i], P[i + 1]);
+      g.shadowColor = 'rgba(255,80,10,1)'; g.shadowBlur = 16; g.strokeStyle = 'rgba(255,150,40,.95)'; g.lineWidth = 3 + Math.sin(t / 90) * 0.6; g.stroke();
+      g.shadowBlur = 0; g.strokeStyle = 'rgba(255,236,170,.9)'; g.lineWidth = 1; g.stroke();
+      g.restore();
+      g.globalCompositeOperation = 'lighter';
+      const fs = W < 700 ? 10 : 12;
+      for (let x = -fs; x <= W + fs; x += fs){
+        const n = vnoise(x * 0.09 + t * 0.0062), m = vnoise(x * 0.31 - t * 0.011 + 4.1);
+        const h = 6 + 30 * n * n + 8 * m, w = 5 + h * 0.38;
+        g.globalAlpha = 0.45 + 0.4 * m;
+        g.drawImage(flame, x - w / 2, frontY(x, t) - h + 4, w, h);
+      }
+      g.globalAlpha = 1;
+      for (const s of sparks){ g.fillStyle = 'rgba(255,' + (120 + (s.h * 100 | 0)) + ',40,' + clamp(s.life / s.max, 0, 1) + ')'; g.fillRect(s.x, s.y, 2, 2); }
+      g.globalCompositeOperation = 'source-over';
+    }
+    if (gl > 0){
+      gl--;
+      for (let i = 0; i < 6; i++){
+        const y = Math.random() * H * 0.95, h = Math.min(4 + Math.random() * 26, H - y - 1), o = (Math.random() - 0.5) * 28;
+        if (h > 1) g.drawImage(cv, 0, Math.floor(y * dpr), cv.width, Math.floor(h * dpr), o, y, W, h);
+      }
+      g.globalCompositeOperation = 'screen'; g.fillStyle = 'rgba(255,20,50,.07)'; g.fillRect(0, 0, W, H);
+      g.globalCompositeOperation = 'source-over';
+    }
+  }
+
+  function haunt(t, idle){
+    if (RM || on || burn > 0.15) return;
+    if (t > scanAt){ if (scanAt){ scanT = t; Sound.scan(); } scanAt = t + (scanAt ? 26000 + Math.random() * 10000 : 17000); }
+    if (t > redAt){
+      if (redAt){
+        const near = bars.map((b, i) => i).filter(i => bars[i].kind === 0 && Math.hypot(bars[i].cx - lt.x, bars[i].cy - lt.y) < lt.r * 0.8);
+        const pool = near.length ? near : bars.map((b, i) => i).filter(i => bars[i].kind === 0);
+        if (pool.length){ red = { i: pool[Math.floor(Math.random() * pool.length)], t0: t }; Sound.marker(); }
+      }
+      redAt = t + (redAt ? 14000 + Math.random() * 8000 : 11000);
+    }
+    if (t > blinkAt){ if (blinkAt) blinkUntil = t + 140; blinkAt = t + 6000 + Math.random() * 8000; }
+    const k = RM ? 1 : 1 + 0.006 * Math.sin(t / 2600), eyes = eyesAt(k, L.px + L.pw / 2, L.py + L.ph / 2);
+    if (eyes.length){
+      const mx = (eyes[0].x + eyes[1].x) / 2, my = (eyes[0].y + eyes[1].y) / 2, dl = Math.hypot(lt.x - mx, lt.y - my);
+      const prox = clamp(1 - (dl - lt.r * 0.4) / (lt.r * 2.4), 0, 1);
+      if (prox > 0.05 && t - beatAt > 1150 - 520 * prox){ beatAt = t; Sound.heart(0.25 + 0.65 * prox); }
+      if (dl < lt.r * 0.45 && t - eyeHitAt > 25000){
+        eyeHitAt = t; flickT = t;
+        setTimeout(() => Whisper.say("Don't stare.", mx + lt.r * 1.1, my - 20), 450);
+        whisperAt = Math.max(whisperAt, t + 9000);
+      }
+    }
+    if (t > whisperAt){
+      if (whisperAt && !Card.open){
+        const line = WHISPERS[wi % WHISPERS.length]; wi++;
+        const text = line === 'TIME' ? 'You have been in the dark for ' + mmss(t - startAt) + '. One survivor fought in court for more than 10 years.' : line;
+        let x, y;
+        if (L.px > 290){ const left = Math.random() < 0.5; x = left ? 24 + Math.random() * (L.px - 290) : L.px + L.pw + 24 + Math.random() * Math.max(0, W - L.px - L.pw - 330); y = 110 + Math.random() * (H - 320); }
+        else { x = 16 + Math.random() * (W - 280); y = L.py + Math.random() * L.ph * 0.8; }
+        Whisper.say(text, x, y);
+      }
+      whisperAt = t + (whisperAt ? 16000 + Math.random() * 8000 : 12000);
+    }
+  }
+
+  function frame(t){
+    raf = 0;
+    if (!vis || !live) return;
+    raf = requestAnimationFrame(frame);
+    const dt = Math.min(0.05, (t - (lastT || t)) / 1000); lastT = t;
+    const k = RM ? 1 : 0.2;
+    lt.x += (lt.tx - lt.x) * k; lt.y += (lt.ty - lt.y) * k;
+    if (!RM) for (const p of dust){
+      p.x += Math.sin(t * 0.00031 + p.a) * 0.22 + 0.03; p.y += Math.cos(t * 0.00027 + p.b) * 0.16 - 0.02;
+      if (p.x > W) p.x -= W; if (p.x < 0) p.x += W; if (p.y > H) p.y -= H; if (p.y < 0) p.y += H;
+    }
+    for (const i of active){
+      const b = bars[i];
+      b.vx += (-260 * b.ox - 16 * b.vx) * dt; b.vy += (-260 * b.oy - 16 * b.vy) * dt;
+      b.ox += b.vx * dt; b.oy += b.vy * dt;
+      if (Math.abs(b.ox) + Math.abs(b.oy) + (Math.abs(b.vx) + Math.abs(b.vy)) * 0.01 < 0.05){ b.ox = b.oy = b.vx = b.vy = 0; active.delete(i); }
+    }
+    debris = debris.filter(d => {
+      d.vy += (d.k ? 700 : 1500) * dt; if (d.k) d.vx *= 0.985;
+      d.x += d.vx * dt; d.y += d.vy * dt; d.a += d.va * dt;
+      if (d.zv){ d.z += d.zv * dt; d.zv = Math.max(0, d.zv - 14 * dt); }
+      return d.y < H + 80;
+    });
+    if (burn > 0.002 && burn < 0.995 && !RM){
+      const n = Math.min(6, 1 + Math.floor(Math.abs(burn - burnPrev) * 900));
+      for (let i = 0; i < n; i++){ const x = Math.random() * W; sparks.push({ x, y: frontY(x, t), vx: (Math.random() - 0.5) * 60, vy: -60 - Math.random() * 140, life: 0.5 + Math.random() * 0.9, max: 1.4, h: Math.random() }); }
+      if (t - crackAt > 80 && (burn !== burnPrev || Math.random() < 0.08)){ crackAt = t; Sound.crackle(clamp(0.35 + Math.abs(burn - burnPrev) * 60, 0, 1)); }
+    }
+    sparks = sparks.filter(s => { s.vy -= 30 * dt; s.x += s.vx * dt; s.y += s.vy * dt; s.life -= dt; return s.life > 0; });
+    if (sparks.length > 400) sparks.splice(0, sparks.length - 400);
+    burnPrev = burn;
+    const idle = RM ? 0 : clamp((t - lastMove - 10000) / 4000, 0, 1);
+    let f = 1;
+    if (!RM && !on){
+      if (t > flickAt){ if (flickAt) flickT = t; flickAt = t + 20000 + Math.random() * 20000; }
+      const e = t - flickT;
+      if (e < 110) f = 0; else if (e < 170) f = 0.7; else if (e < 250) f = 0;
+      if (t > glitchAt){ if (glitchAt && burn < 0.05){ gl = 5; Sound.glitch(); } glitchAt = t + 20000 + Math.random() * 20000; }
+    }
+    haunt(t, idle);
+    draw(t, f, idle);
+  }
+  function kick(){ if (vis && live && !raf){ lastT = 0; raf = requestAnimationFrame(frame); } }
+
+  function openFact(b){
+    if (!b.open){
+      b.open = true; opened.add(b.f);
+      $('#cnt').textContent = opened.size;
+      if (opened.size >= 3) showNext();
+      if (!RM){
+        const R = Math.random;
+        debris.push({ x: b.cx, y: b.cy, w: b.w, h: b.h, vx: (R() - 0.5) * 160, vy: -320 - R() * 120, a: 0, va: (R() - 0.5) * 9, z: 1, zv: 5.5, k: 0 });
+        for (let i = 0; i < 3; i++) debris.push({ x: b.cx + (R() - 0.5) * b.w, y: b.cy, w: b.w * (0.3 + R() * 0.3), h: b.h * (0.4 + R() * 0.3), vx: (R() - 0.5) * 380, vy: -180 - R() * 260, a: R() * 3, va: (R() - 0.5) * 18, z: 1, zv: 0, k: 0 });
+        for (let i = 0; i < 7; i++) debris.push({ x: b.cx, y: b.cy, w: 2 + R() * 3, h: 2 + R() * 3, vx: (R() - 0.5) * 300, vy: -120 - R() * 240, a: 0, va: (R() - 0.5) * 20, z: 1, zv: 0, k: 1 });
+      }
+      makeLit();
+    }
+    Card.show(FACTS[b.f], b, W);
+    Sound.rip();
+  }
+
+  function jolt(x, y){
+    cv.classList.remove('shake'); void cv.offsetWidth; cv.classList.add('shake');
+    if (RM) return;
+    const R = L.s * 4.5;
+    for (let i = 0; i < bars.length; i++){
+      const b = bars[i], dx = b.cx - x, dy = b.cy - y, d = Math.hypot(dx, dy);
+      if (d > R || d < 0.01) continue;
+      const k = (1 - d / R) * 340;
+      b.vx += dx / d * k; b.vy += dy / d * k; active.add(i);
+    }
+  }
+
+  function hit(x, y){
+    if (!L) return;
+    const c = Math.floor((x - L.gx) / L.s), r = Math.floor((y - L.gy) / L.s);
+    let best = -1;
+    for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++){
+      const cc = c + dx, rr = r + dy;
+      if (cc < 0 || rr < 0 || cc >= grid.cols || rr >= grid.rows) continue;
+      const i = cell[rr * grid.cols + cc];
+      if (i < 0) continue;
+      const b = bars[i];
+      if (b.kind === 2 && b.open) continue;
+      if (x >= b.x - 3 && x <= b.x + b.w + 3 && y >= b.y - 4 && y <= b.y + b.h + 4 && (best < 0 || b.kind === 2)) best = i;
+    }
+    if (best < 0){ Card.hide(); return; }
+    const b = bars[best];
+    if (b.kind === 2) openFact(b);
+    else if (b.kind === 1){ Card.hide(); Stamp.show(x, y); jolt(x, y); }
+    else Card.hide();
+  }
+
+  const at = e => { const r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+  cv.addEventListener('pointermove', e => { const p = at(e); lt.tx = p.x; lt.ty = p.y; lt.moved = true; focus = -1; lastMove = performance.now(); });
+  cv.addEventListener('pointerdown', e => {
+    const p = at(e);
+    down = { x: p.x, y: p.y, t: performance.now() };
+    lt.tx = p.x; lt.ty = p.y; lt.moved = true; lastMove = down.t;
+    if (e.pointerType !== 'mouse'){ lt.x = p.x; lt.y = p.y; }
+  });
+  cv.addEventListener('pointerup', e => {
+    if (!down) return;
+    const p = at(e);
+    if (Math.hypot(p.x - down.x, p.y - down.y) < 12 && performance.now() - down.t < 700) hit(p.x, p.y);
+    down = null;
+  });
+  const list = $('#evlist');
+  list.addEventListener('focusin', e => {
+    const n = Number(e.target.dataset.n);
+    if (Number.isNaN(n)) return;
+    focus = n; lastMove = performance.now();
+    const b = bars[evid[n]];
+    lt.tx = b.cx; lt.ty = b.cy; lt.moved = true;
+    if (!raf) draw(performance.now(), 1, 0);
+  });
+  list.addEventListener('focusout', () => { focus = -1; });
+  list.addEventListener('click', e => { const n = Number(e.target.dataset.n); if (!Number.isNaN(n) && evid[n] != null && !bars[evid[n]].open) openFact(bars[evid[n]]); });
+
+  return {
+    build,
+    start(){ live = true; lastMove = startAt = performance.now(); kick(); },
+    setVis(v){ vis = v; kick(); },
+    setBurn(p){
+      burn = RM ? 0 : p;
+      const o = clamp(1 - burn * 3, 0, 1).toFixed(2);
+      hud.forEach(el => { el.style.opacity = o; });
+      nextBtn.style.filter = o === '1.00' ? '' : 'opacity(' + o + ')';
+      nextBtn.style.visibility = o === '0.00' ? 'hidden' : '';
+      if (burn > 0.06) Card.hide();
+      kick();
+    },
+    lights(v){ on = v; if (!raf) draw(performance.now(), 1, 0); },
+    get lightsOn(){ return on; }
+  };
+})();
+
+function thumb(){
+  const c = $('#thumb'), rc = c.getBoundingClientRect(), w = rc.width, h = rc.height, dpr = Math.min(2, devicePixelRatio || 1);
+  if (!w || !h) return;
+  c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
+  const p = c.getContext('2d'), gr = makeGrid(48, 60, FACE.d48);
+  p.scale(dpr, dpr);
+  const s = Math.min(w / (gr.cols + 2), h / (gr.rows + 2)), ox = (w - s * gr.cols) / 2, oy = (h - s * gr.rows) / 2;
+  p.fillStyle = '#e8e1d3'; p.fillRect(0, 0, w, h);
+  p.fillStyle = '#111'; p.beginPath();
+  for (let y = 0; y < gr.rows; y++) for (let x = 0; x < gr.cols; x++){
+    const k = gr.d[y * gr.cols + x];
+    if (k < 0.07) continue;
+    const bh = s * (0.16 + 0.78 * k), bw = Math.min(s * 1.06, s * (0.42 + 0.64 * k));
+    p.rect(ox + x * s + s / 2 - bw / 2, oy + y * s + s / 2 - bh / 2, bw, bh);
+  }
+  p.fill();
+}
+
+/* ---------- The Evidence Wall: ropes, springs and folders ---------- */
+const Wall = (() => {
+  const board = $('#board'), svg = $('#strings'), mug = $('.mug');
+  const F = FOLDERS.map(f => ({ id: f.id, el: $('#f-' + f.id), x: 0, y: 0, vx: 0, vy: 0, a: 0, va: 0, rest: { x: 0, y: 0 }, drag: null, moved: false, ignore: 0 }));
+  const M = { a: 0, va: 0, h: 0 };
+  let ropes = [], paths = [], vis = false, raf = 0, lastT = 0, acc = 0, quiet = 0, revealed = false;
+  function layout(){
+    F.forEach(f => { f.el.style.transform = ''; });
+    mug.style.transform = '';
+    const br = board.getBoundingClientRect(), mr = mug.getBoundingClientRect();
+    if (!br.width) return;
+    M.h = mr.height;
+    svg.setAttribute('viewBox', '0 0 ' + Math.round(br.width) + ' ' + Math.round(br.height));
+    svg.innerHTML = F.map(() => '<path/>').join('');
+    paths = $$('#strings path');
+    ropes = F.map(f => {
+      const r = f.el.getBoundingClientRect(), pr = f.el.querySelector('.pin').getBoundingClientRect();
+      f.rest = { x: pr.left + pr.width / 2 - br.left, y: pr.top + pr.height / 2 - br.top };
+      const below = r.top > mr.bottom - 10;
+      const A = { x: mr.left + mr.width / 2 - br.left, y: below ? mr.bottom - br.top - 6 : mr.top - br.top };
+      const N = 14, len = Math.hypot(f.rest.x - A.x, f.rest.y - A.y), P = [];
+      for (let k = 0; k < N; k++){ const s = k / (N - 1), x = A.x + (f.rest.x - A.x) * s, y = A.y + (f.rest.y - A.y) * s; P.push({ x, y, px: x, py: y }); }
+      return { A, P, seg: len * 1.06 / (N - 1), below, on: revealed || RM };
+    });
+    paint();
+  }
+  function step(dt){
+    let energy = 0;
+    for (const f of F){
+      if (!f.drag){
+        f.vx += (-60 * f.x - 7 * f.vx) * dt; f.vy += (-60 * f.y - 7 * f.vy) * dt;
+        f.x += f.vx * dt; f.y += f.vy * dt;
+      }
+      const ta = clamp(f.vx * 0.0008, -0.3, 0.3);
+      f.va += ((ta - f.a) * 90 - f.va * 9) * dt; f.a += f.va * dt;
+      energy += Math.abs(f.x) + Math.abs(f.y) + (Math.abs(f.vx) + Math.abs(f.vy)) * 0.05 + Math.abs(f.a) * 20;
+    }
+    M.va += (-30 * M.a - 2.4 * M.va) * dt; M.a += M.va * dt;
+    energy += Math.abs(M.a) * 40 + Math.abs(M.va) * 5;
+    const ax = Math.sin(M.a) * M.h;
+    for (let i = 0; i < ropes.length; i++){
+      const r = ropes[i], f = F[i], P = r.P, N = P.length;
+      if (!r.on) continue;
+      const Ax = r.A.x - (r.below ? ax : 0), Ay = r.A.y, Bx = f.rest.x + f.x, By = f.rest.y + f.y;
+      for (let k = 1; k < N - 1; k++){
+        const p = P[k], vx = (p.x - p.px) * 0.97, vy = (p.y - p.py) * 0.97;
+        p.px = p.x; p.py = p.y; p.x += vx; p.y += vy + 900 * dt * dt;
+        energy += Math.abs(vx) + Math.abs(vy);
+      }
+      P[0].x = Ax; P[0].y = Ay; P[N - 1].x = Bx; P[N - 1].y = By;
+      for (let it = 0; it < 10; it++) for (let k = 0; k < N - 1; k++){
+        const a = P[k], b = P[k + 1], dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1, df = (d - r.seg) / d;
+        const wa = k === 0 ? 0 : 0.5, wb = k + 1 === N - 1 ? 0 : 0.5, w = wa + wb;
+        if (!w) continue;
+        a.x += dx * df * wa / w; a.y += dy * df * wa / w; b.x -= dx * df * wb / w; b.y -= dy * df * wb / w;
+      }
+    }
+    return energy;
+  }
+  function paint(){
+    F.forEach(f => { f.el.style.transform = (f.x || f.y || f.a) ? 'translate(' + f.x.toFixed(1) + 'px,' + f.y.toFixed(1) + 'px) rotate(' + f.a.toFixed(4) + 'rad)' : ''; });
+    mug.style.transform = 'rotate(' + (-0.026 + M.a).toFixed(4) + 'rad)';
+    ropes.forEach((r, i) => { if (paths[i]) paths[i].setAttribute('d', r.on ? 'M' + r.P.map(p => p.x.toFixed(1) + ' ' + p.y.toFixed(1)).join(' L') : ''); });
+  }
+  /* Fixed 60 Hz steps, so the ropes come fully to rest and the loop can sleep. */
+  function loop(t){
+    raf = 0;
+    if (!vis) return;
+    acc += Math.min(100, t - (lastT || t)); lastT = t;
+    let e = 0, n = 0;
+    while (acc >= 16.667 && n < 4){ e = step(1 / 60); acc -= 16.667; n++; }
+    if (n === 4) acc = 0;
+    paint();
+    if (n) quiet = e < 0.6 ? quiet + n / 60 : 0;
+    if (quiet < 1.5 || F.some(f => f.drag)) raf = requestAnimationFrame(loop); else { lastT = 0; acc = 0; }
+  }
+  function kick(){ quiet = 0; if (vis && !raf && !RM){ lastT = 0; acc = 0; raf = requestAnimationFrame(loop); } }
+  function reveal(){
+    if (revealed) return;
+    revealed = true;
+    ropes.forEach((r, i) => {
+      if (RM){ r.on = true; return; }
+      setTimeout(() => { r.on = true; r.P.forEach(p => { p.x = p.px = r.A.x; p.y = p.py = r.A.y; }); kick(); Sound.twang(i); }, 250 + i * 200);
+    });
+    paint();
+  }
+  F.forEach((f, i) => {
+    const el = f.el;
+    el.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && !f.drag && !RM){ f.vx += (e.movementX >= 0 ? 1 : -1) * 130; kick(); } });
+    el.addEventListener('pointerdown', e => {
+      if (!FINE || RM || e.button !== 0) return;
+      f.drag = { sx: e.clientX, sy: e.clientY, ox: f.x, oy: f.y, lx: e.clientX, ly: e.clientY, lt: performance.now() }; f.moved = false;
+      try { el.setPointerCapture(e.pointerId); } catch (_){ }
+      kick();
+    });
+    el.addEventListener('pointermove', e => {
+      const d = f.drag;
+      if (!d) return;
+      const dx = e.clientX - d.sx, dy = e.clientY - d.sy;
+      if (!f.moved && Math.hypot(dx, dy) > 6){ f.moved = true; el.classList.add('held'); }
+      if (!f.moved) return;
+      const now = performance.now(), tt = Math.max(8, now - d.lt);
+      f.vx = (e.clientX - d.lx) / tt * 1000; f.vy = (e.clientY - d.ly) / tt * 1000;
+      d.lx = e.clientX; d.ly = e.clientY; d.lt = now;
+      f.x = clamp(d.ox + dx, -260, 260); f.y = clamp(d.oy + dy, -200, 260);
+    });
+    const end = () => { if (!f.drag) return; f.drag = null; el.classList.remove('held'); if (f.moved){ f.ignore = performance.now(); Sound.twang(i); } kick(); };
+    el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+    el.addEventListener('click', () => { if (!FINE && !RM){ f.vx += 160; kick(); } });
+  });
+  return {
+    layout, reveal,
+    setVis(v){ vis = v; if (v) kick(); },
+    nudge(dy){ if (RM || !vis) return; const k = clamp(dy, -60, 60); if (Math.abs(k) < 1) return; F.forEach(f => { f.vy += k * 4; f.vx += k * (Math.random() - 0.5) * 3; }); M.va += k * 0.004; kick(); },
+    dragged(id){ const f = F.find(x => x.id === id); return !!f && performance.now() - f.ignore < 300; }
+  };
+})();
+
+const row = (l, v, max, lab, cls) => '<div class="r ' + cls + '"><span>' + esc(l) + '</span><span class="tr"><i style="width:' + (100 * v / max).toFixed(1) + '%"></i></span><b>' + esc(lab) + '</b></div>';
+const CHARTS = {
+  s(){ return { title: "About 2 in 3 claims to the victims' fund qualified", html: '<div class="rows">' + row('Claims filed', 225, 225, 'about 225', '') + row('Found eligible', 150, 225, 'about 150', 'hot') + '</div>' }; },
+  d(){ return { title: 'Out of jail half of every day, six days a week', html: '<div class="clock" role="img" aria-label="12 of 24 hours out of jail"><span>12 of 24<br>hours out</span></div>' }; },
+  m(){
+    const banks = 290 + 75, estate = 121 + 49 + 35, pen = 150, mx = Math.max(banks, estate, pen);
+    return { title: 'Banks paid survivors more than his estate did', html: '<div class="rows">' + row('Banks to survivors: JPMorgan and Deutsche Bank', banks, mx, '$' + banks + 'M', 'hot') + row('Estate to survivors: fund and settlements', estate, mx, '$' + estate + 'M', '') + row('Penalty paid to New York by Deutsche Bank', pen, mx, '$' + pen + 'M', 'pen') + '</div>' };
+  },
+  j(){
+    const ticks = [2019, 2020, 2021, 2022, 2023, 2024].map((y, i) => '<span class="tk" style="left:' + i * 20 + '%">' + y + '</span>').join('');
+    return { title: 'He died in custody before trial; the jail report came four years later', html: '<div class="tl" role="img" aria-label="Arrested July 2019, found dead August 10, 2019, inspector general report June 2023"><div class="ax"></div>' + ticks + '<i class="m" style="left:10.8%"></i><i class="m hot" style="left:12.2%"></i><i class="m" style="left:89.2%"></i><span class="lb" style="left:0;top:0">July 2019<br>Arrested</span><span class="lb" style="left:14%;top:104px">Aug 10, 2019<br>Found dead in jail</span><span class="lb" style="right:0;top:0;text-align:right">June 2023<br>Inspector general report</span></div>' };
+  },
+  f(){
+    const w = Math.round(SHARE * 100);
+    return { title: 'About 4 in 10 pages are still withheld', html: '<div class="split" role="img" aria-label="' + (100 - w) + ' percent released, ' + w + ' percent withheld"><span class="rel" style="width:' + (100 - SHARE * 100).toFixed(1) + '%">Released<br><b>' + (100 - w) + '%</b></span><span class="wit" style="width:' + (SHARE * 100).toFixed(1) + '%">Withheld<br><b>' + w + '%</b></span></div>' };
+  },
+  a(){
+    const rs = [['Ghislaine Maxwell', 'Convicted at trial in 2021; in prison'], ['JPMorgan', 'Settled with survivors in 2023'], ['Deutsche Bank', 'Settled with survivors; penalized by New York'], ["Epstein's estate", 'Paid survivors through a fund and settlements'], ['Anyone else', 'DOJ and FBI, 2025: no evidence to open cases']];
+    return { title: 'Maxwell is serving 20 years; banks and the estate settled', html: '<table class="ledger"><thead><tr><th>Who</th><th>Outcome</th></tr></thead><tbody>' + rs.map(r => '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>').join('') + '</tbody></table>' };
+  }
+};
+
+const Panel = (() => {
+  const el = $('#panel'), scrim = $('#scrim');
+  let back = null, cur = null;
+  function open(id){
+    const f = FOLDERS.find(x => x.id === id);
+    if (!f) return;
+    cur = f; back = document.activeElement;
+    $('#pkick').textContent = 'Case folder, facts ' + (f.facts[0] + 1) + ' to ' + (f.facts[f.facts.length - 1] + 1);
+    $('#ptitle').textContent = f.name;
+    $('#pfacts').innerHTML = f.facts.map(i => { const x = FACTS[i]; return '<li><b class="st">' + esc(x.n) + '</b><span>' + esc(x.t) + '.</span><a href="' + esc(x.u) + '" rel="noopener">' + esc(x.s) + '</a></li>'; }).join('');
+    const c = CHARTS[f.id]();
+    $('#pctitle').textContent = c.title; $('#pchart').innerHTML = c.html;
+    const ex = EXTRA[f.id] || [];
+    $('#pextra').innerHTML = ex.map(x => '<li>' + esc(x.t) + '. <a href="' + esc(x.u) + '" rel="noopener">' + esc(x.s) + '</a></li>').join('');
+    $('#pmore').hidden = !ex.length;
+    el.hidden = false; scrim.hidden = false; el.scrollTop = 0;
+    document.body.classList.add('modal');
+    $('#pclose').focus();
+    Sound.rip();
+  }
+  function close(){
+    if (el.hidden) return;
+    el.hidden = true; scrim.hidden = true;
+    document.body.classList.remove('modal');
+    if (cur) $('#f-' + cur.id).classList.add('done');
+    if (back && back.focus) back.focus();
+  }
+  $('#pclose').addEventListener('click', close);
+  scrim.addEventListener('click', close);
+  $$('.folder').forEach(b => b.addEventListener('click', () => { if (Wall.dragged(b.dataset.f)) return; open(b.dataset.f); }));
+  return { open, close, isOpen: () => !el.hidden };
+})();
+
+/* Headings arrive scrambled, like a decoder settling on the words. */
+function decode(el){
+  if (el.dataset.done) return;
+  el.dataset.done = '1';
+  if (RM) return;
+  const txt = el.textContent, glyphs = '█▓▒░#%&@$';
+  el.setAttribute('aria-label', txt);
+  const t0 = performance.now(), dur = 1100;
+  const step = t => {
+    const p = clamp((t - t0) / dur, 0, 1), n = Math.floor(p * txt.length);
+    el.textContent = txt.slice(0, n) + txt.slice(n).replace(/\S/g, () => glyphs[Math.floor(Math.random() * glyphs.length)]);
+    if (p < 1) requestAnimationFrame(step); else el.textContent = txt;
+  };
+  requestAnimationFrame(step);
+}
+
+/* ---------- The Pile: Matter.js rigid bodies, one sheet per 20,000 pages ---------- */
+const Pile = (() => {
+  const cv = $('#pilecv'), g = cv.getContext('2d'), MJ = window.Matter;
+  let W = 0, H = 0, dpr = 1, eng = null, sheets = [], walls = [], queue = [], vis = false, raf = 0, started = false, lastT = 0, acc = 0, grab = null, tap = null, spec = null, nw = 0, nb = 0, still = false;
+  function cfg(){ const small = innerWidth < 700, per = small ? 50000 : 20000; return { per, white: Math.round(PAGES.released * 1e6 / per), black: Math.round(PAGES.withheld * 1e6 / per), w: small ? 22 : 27, h: small ? 29 : 35 }; }
+  function counts(){ $('#pw').textContent = (nw * spec.per).toLocaleString('en-US'); $('#pb').textContent = (nb * spec.per).toLocaleString('en-US'); }
+  function sheet(x, y, a, w, h, k){
+    g.save(); g.translate(x, y); g.rotate(a);
+    if (k){ g.fillStyle = '#050505'; g.fillRect(-w / 2, -h / 2, w, h); g.fillStyle = 'rgba(255,255,255,.07)'; g.fillRect(-w / 2, -h / 2, w, 2); }
+    else { g.fillStyle = '#ece5d7'; g.fillRect(-w / 2, -h / 2, w, h); g.fillStyle = 'rgba(60,50,40,.35)'; for (let i = 0; i < 4; i++) g.fillRect(-w / 2 + 4, -h / 2 + 6 + i * (h - 10) / 4, w - 8 - (i === 3 ? w * 0.3 : 0), 1); }
+    g.strokeStyle = k ? '#2a2a2a' : '#a39a88'; g.lineWidth = 0.75; g.strokeRect(-w / 2, -h / 2, w, h);
+    g.restore();
+  }
+  function draw(){
+    if (!W) return;
+    g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+    if (!started) return;
+    if (still){
+      const r = rng(9), all = shuffle([...Array(spec.white).fill(0), ...Array(spec.black).fill(1)], rng(6));
+      let i = 0, rowN = 0;
+      while (i < all.length){
+        const gap = spec.w * 1.05, width = W * Math.max(0.25, 0.94 - rowN * 0.06), n = Math.max(3, Math.floor(width / gap)), x0 = (W - n * gap) / 2;
+        for (let c = 0; c < n && i < all.length; c++, i++) sheet(x0 + (c + 0.5) * gap + (r() - 0.5) * 6, H - spec.h * 0.5 - rowN * spec.h * 0.62 + (r() - 0.5) * 4, (r() - 0.5) * 0.5 + (r() < 0.3 ? Math.PI / 2 : 0), spec.w, spec.h, all[i]);
+        rowN++;
+      }
+      return;
+    }
+    for (const b of sheets) sheet(b.position.x, b.position.y, b.angle, spec.w, spec.h, b.kind);
+  }
+  function build(){
+    const rc = cv.getBoundingClientRect();
+    W = rc.width; H = rc.height; dpr = Math.min(2, devicePixelRatio || 1);
+    if (!W || !H) return;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    if (!started) spec = cfg();
+    $('#per').textContent = spec.per.toLocaleString('en-US');
+    still = RM || !MJ;
+    $('#shake').hidden = still;
+    if (!still){
+      if (!eng){ eng = MJ.Engine.create({ enableSleeping: true }); eng.gravity.y = 1; }
+      walls.forEach(w => MJ.Composite.remove(eng.world, w));
+      const T = 80;
+      walls = [MJ.Bodies.rectangle(W / 2, H + T / 2, W + T * 4, T, { isStatic: true }), MJ.Bodies.rectangle(-T / 2, -H, T, H * 4, { isStatic: true }), MJ.Bodies.rectangle(W + T / 2, -H, T, H * 4, { isStatic: true })];
+      MJ.Composite.add(eng.world, walls);
+      sheets.forEach(b => { if (b.position.x > W - 12 || b.position.x < 12 || b.position.y > H){ MJ.Sleeping.set(b, false); MJ.Body.setPosition(b, { x: clamp(b.position.x, 24, W - 24), y: Math.min(b.position.y, H - 40) }); } });
+    }
+    draw();
+  }
+  function spawn(){
+    const k = queue.pop();
+    if (k === undefined) return;
+    const b = MJ.Bodies.rectangle(W * 0.12 + Math.random() * W * 0.76, -30 - Math.random() * 80, spec.w, spec.h, { angle: Math.random() * Math.PI, friction: 0.6, frictionAir: 0.03, restitution: 0.04, density: 0.0012, chamfer: { radius: 1.5 } });
+    b.kind = k; sheets.push(b); MJ.Composite.add(eng.world, b);
+    if (k) nb++; else nw++;
+    counts();
+  }
+  function loop(t){
+    raf = 0;
+    if (!vis) return;
+    const dt = Math.min(50, t - (lastT || t)); lastT = t;
+    if (!still){
+      for (let i = 0; i < 3 && queue.length; i++) spawn();
+      acc += dt;
+      let n = 0;
+      while (acc >= 16.667 && n < 3){ MJ.Engine.update(eng, 16.667); acc -= 16.667; n++; }
+      if (n === 3) acc = 0;
+      if (grab) MJ.Sleeping.set(grab.body, false);
+    }
+    draw();
+    raf = requestAnimationFrame(loop);
+  }
+  function kick(){ if (vis && !raf){ lastT = 0; raf = requestAnimationFrame(loop); } }
+  function start(){
+    if (started) return;
+    started = true;
+    spec = spec || cfg();
+    queue = shuffle([...Array(spec.white).fill(0), ...Array(spec.black).fill(1)], rng(6));
+    if (still){ nw = spec.white; nb = spec.black; counts(); draw(); return; }
+    Sound.rustle(2.4);
+    kick();
+  }
+  function burst(x, y){
+    for (const b of sheets){
+      const dx = b.position.x - x, dy = b.position.y - y, d = Math.hypot(dx, dy);
+      if (d > 130) continue;
+      const k = 1 - d / 130;
+      MJ.Sleeping.set(b, false);
+      MJ.Body.setVelocity(b, { x: b.velocity.x + dx / (d || 1) * 7 * k, y: b.velocity.y - 10 * k - 2 });
+      MJ.Body.setAngularVelocity(b, (Math.random() - 0.5) * 0.4);
+    }
+    Sound.rustle(0.5); kick();
+  }
+  const at = e => { const r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+  cv.addEventListener('pointerdown', e => {
+    if (still || !started) return;
+    const p = at(e);
+    if (FINE && e.pointerType === 'mouse'){
+      const hits = MJ.Query.point(sheets, p);
+      if (!hits.length) return;
+      const body = hits[hits.length - 1];
+      const c = MJ.Constraint.create({ pointA: p, bodyB: body, pointB: { x: p.x - body.position.x, y: p.y - body.position.y }, stiffness: 0.12, damping: 0.08, length: 0 });
+      MJ.Composite.add(eng.world, c); MJ.Sleeping.set(body, false);
+      grab = { c, body };
+      try { cv.setPointerCapture(e.pointerId); } catch (_){ }
+      cv.classList.add('held'); kick();
+    } else tap = { x: p.x, y: p.y };
+  });
+  cv.addEventListener('pointermove', e => { if (grab) grab.c.pointA = at(e); });
+  cv.addEventListener('pointerup', e => {
+    if (grab){ MJ.Composite.remove(eng.world, grab.c); grab = null; cv.classList.remove('held'); }
+    if (tap){ const p = at(e); if (Math.hypot(p.x - tap.x, p.y - tap.y) < 10) burst(p.x, p.y); tap = null; }
+  });
+  cv.addEventListener('pointercancel', () => { if (grab){ MJ.Composite.remove(eng.world, grab.c); grab = null; cv.classList.remove('held'); } tap = null; });
+  $('#shake').addEventListener('click', () => {
+    if (still || !started) return;
+    for (const b of sheets){ MJ.Sleeping.set(b, false); MJ.Body.setVelocity(b, { x: (Math.random() - 0.5) * 10, y: -6 - Math.random() * 12 }); MJ.Body.setAngularVelocity(b, (Math.random() - 0.5) * 0.5); }
+    Sound.rustle(1.2); kick();
+  });
+  return { build, start, setVis(v){ vis = v; if (v) kick(); } };
+})();
+
+/* ---------- Into the Light: lantern particles and falling tape ---------- */
+const Light = (() => {
+  const band = $('.lband'), cv = $('#lights'), g = cv.getContext('2d'), out = $('#lcount');
+  const N = 1000, T = 7000;
+  let W = 0, H = 0, dpr = 1, pts = [], spr = null, tapes = [], t0 = 0, vis = false, raf = 0, started = false, lastT = 0, ptr = null;
+  function build(){
+    const rc = cv.getBoundingClientRect();
+    W = rc.width; H = rc.height; dpr = Math.min(2, devicePixelRatio || 1);
+    if (!W || !H) return;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    const r = rng(1000);
+    if (!pts.length) pts = Array.from({ length: N }, () => ({ x: r() * W, y: H * (0.06 + r() * 0.78), vx: 0, vy: 0, p: r() * 6.283, s: 0.7 + r() * 0.6, rise: 6 + r() * 12 }));
+    else pts.forEach(p => { p.x = Math.min(p.x, W); p.y = Math.min(p.y, H * 0.86); });
+    if (!started) tapes = Array.from({ length: 10 }, (_, i) => { const q = rng(400 + i); return { y: H * (i * 0.104 - 0.02), h: H * 0.118, a: (q() - 0.5) * 0.05, x: 0, vx: (q() - 0.5) * 140, vy: 0, va: (q() - 0.5) * 1.8, delay: i * 70 }; });
+    const sz = Math.max(10, Math.min(26, Math.sqrt(W * H * 0.8 / N) * 1.6));
+    spr = document.createElement('canvas'); spr.width = spr.height = Math.ceil(sz * dpr);
+    const s = spr.getContext('2d'), m = spr.width / 2, gr = s.createRadialGradient(m, m, 0, m, m, m);
+    gr.addColorStop(0, 'rgba(255,246,226,1)'); gr.addColorStop(0.18, 'rgba(255,214,150,.9)'); gr.addColorStop(0.45, 'rgba(255,176,90,.28)'); gr.addColorStop(1, 'rgba(255,160,70,0)');
+    s.fillStyle = gr; s.fillRect(0, 0, spr.width, spr.height);
+    if (!raf) paint(performance.now(), 0);
+  }
+  function paint(t, dt){
+    if (!spr) return;
+    g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+    const e = !started ? 0 : RM ? T : Math.max(0, t - t0);
+    const n = Math.min(N, Math.floor(N * Math.pow(Math.min(1, e / T), 2.1)));
+    const sz = spr.width / dpr, R = Math.min(170, W * 0.24), damp = Math.pow(0.15, dt);
+    for (let i = 0; i < n; i++){
+      const p = pts[i];
+      if (!RM && dt){
+        let ax = Math.sin(t / 1600 + p.p) * 10, ay = -p.rise;
+        if (ptr){ const dx = ptr.x - p.x, dy = ptr.y - p.y, d = Math.hypot(dx, dy); if (d < R && d > 1){ const k = (1 - d / R) * 260; ax += dx / d * k; ay += dy / d * k; } }
+        p.vx = (p.vx + ax * dt) * damp; p.vy = (p.vy + ay * dt) * damp;
+        p.x += p.vx * dt; p.y += p.vy * dt;
+        if (p.y < -12){ p.y = H * (0.8 + Math.random() * 0.06); p.x = Math.random() * W; p.vx = p.vy = 0; }
+        if (p.x < -12) p.x += W + 24; else if (p.x > W + 12) p.x -= W + 24;
+      }
+      const z = sz * p.s, fade = clamp((H * 0.9 - p.y) / (H * 0.1), 0, 1);
+      g.globalAlpha = (RM ? 0.9 : 0.62 + 0.38 * Math.sin(t / 1300 + p.p)) * fade;
+      g.drawImage(spr, p.x - z / 2, p.y - z / 2, z, z);
+    }
+    g.globalAlpha = 1;
+    if (!RM) for (const tp of tapes){
+      if (started && t - t0 + 900 > tp.delay){ tp.vy += 1700 * dt; tp.y += tp.vy * dt; tp.a += tp.va * dt; tp.x += tp.vx * dt; }
+      if (tp.y > H + 200) continue;
+      g.save(); g.translate(W / 2 + tp.x, tp.y + tp.h / 2); g.rotate(tp.a);
+      g.fillStyle = '#040404'; g.fillRect(-W * 0.58, -tp.h / 2, W * 1.16, tp.h);
+      g.fillStyle = 'rgba(255,255,255,.05)'; g.fillRect(-W * 0.58, tp.h / 2 - 2, W * 1.16, 2);
+      g.restore();
+    }
+    out.textContent = started ? n.toLocaleString('en-US') + ' of 1,000' : '';
+  }
+  function loop(t){ raf = 0; if (!vis) return; const dt = Math.min(0.05, (t - (lastT || t)) / 1000); lastT = t; paint(t, dt); raf = requestAnimationFrame(loop); }
+  function start(){
+    if (started) return;
+    started = true;
+    if (!RM) [0, 260, 560].forEach(ms => setTimeout(() => Sound.rip(), ms));
+    t0 = performance.now() + (RM ? 0 : 900);
+    if (!raf) paint(performance.now(), 0);
+  }
+  const at = e => { const r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+  band.addEventListener('pointermove', e => { ptr = at(e); });
+  band.addEventListener('pointerdown', e => { ptr = at(e); });
+  band.addEventListener('pointerleave', () => { ptr = null; });
+  band.addEventListener('pointercancel', () => { ptr = null; });
+  return { build, start, setVis(v){ vis = v; if (v && !raf){ lastT = 0; raf = requestAnimationFrame(loop); } } };
+})();
+
+/* ---------- Controls, rail and keys ---------- */
+const Ctrl = (() => {
+  const mb = $('#mute'), lb = $('#lamp');
+  function setMute(m){ Sound.mute(m); mb.setAttribute('aria-pressed', String(m)); mb.querySelector('.lbl').textContent = m ? 'Sound off' : 'Sound on'; }
+  function setLights(v){ Face.lights(v); lb.setAttribute('aria-pressed', String(v)); lb.querySelector('.lbl').textContent = v ? 'Lights on' : 'Lights off'; }
+  mb.addEventListener('click', () => setMute(!Sound.muted));
+  lb.addEventListener('click', () => setLights(!Face.lightsOn));
+  return { toggleMute: () => setMute(!Sound.muted), toggleLights: () => setLights(!Face.lightsOn), showLamp(v){ lb.hidden = !v; } };
+})();
+
+const ROOMS = ['dark', 'wall', 'pile', 'light', 'sources'];
+let room = 'dark', isDay = false, ticking = false, lastY = scrollY;
+function go(id){ const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' }); }
+$$('[data-go]').forEach(b => b.addEventListener('click', () => go(b.dataset.go)));
+function onScroll(){
+  if (ticking) return;
+  ticking = true;
+  requestAnimationFrame(() => {
+    ticking = false;
+    const mid = innerHeight * 0.5;
+    let cur = 'dark';
+    for (const id of ROOMS) if (document.getElementById(id).getBoundingClientRect().top <= mid) cur = id;
+    room = cur;
+    $$('#rail button').forEach(b => b.classList.toggle('on', b.dataset.go === cur));
+    Ctrl.showLamp(cur === 'dark');
+    const dr = $('#dark').getBoundingClientRect();
+    Face.setBurn(clamp(-dr.top / (dr.height * 0.8), 0, 1));
+    const dy = scrollY - lastY; lastY = scrollY;
+    Wall.nudge(dy);
+    const d = $('.lcap').getBoundingClientRect().top < mid;
+    if (d !== isDay){ isDay = d; document.body.classList.toggle('day', d); Sound.light(d); }
+  });
+}
+addEventListener('scroll', onScroll, { passive: true });
+document.addEventListener('visibilitychange', () => { document.title = document.hidden ? 'Come back.' : 'Under Seal'; });
+
+/* ---------- The Vault: spin it open, or press Enter ---------- */
+const Vault = (() => {
+  const v = $('#vault'), frame = $('#frame'), door = $('#door'), dial = $('#dialface'), year = $('#year'), cap = $('#ycap'), btn = $('#enter'), wheel = $('#wheel'), vt = $('#vt');
+  const steps = [['2005', 'Police are called.'], ['2008', 'The deal is sealed.'], ['2019', 'He is arrested.'], ['2025', 'The files are ordered out.']];
+  const timers = [], sp = { on: false, ang: 0, vel: 0, total: 0, prev: 0, lastT: 0, raf: 0, stage: 0 };
+  let running = false, done = false, idleT = 0, shT = 0, glT = 0;
+  $('#rivets').innerHTML = Array.from({ length: 20 }, (_, i) => '<i style="--a:' + i * 18 + 'deg"></i>').join('');
+  $('#bolts').innerHTML = Array.from({ length: 8 }, (_, i) => '<i style="--a:' + (22.5 + i * 45) + 'deg"></i>').join('');
+  if (!RM){
+    idleT = setInterval(() => { const a = year.textContent.split(''); a[Math.floor(Math.random() * 4)] = String(Math.floor(Math.random() * 10)); year.textContent = a.join(''); }, 170);
+    const shudder = () => { door.classList.remove('shudder'); void door.offsetWidth; door.classList.add('shudder'); shT = setTimeout(shudder, 7000 + Math.random() * 4000); };
+    shT = setTimeout(shudder, 3500);
+    const glitchTitle = () => {
+      const s = 'UnderSeal', i = Math.floor(Math.random() * s.length), a = s.split(''); a[i] = '█';
+      vt.innerHTML = a.slice(0, 5).join('') + '<br>' + a.slice(5).join('');
+      setTimeout(() => { vt.innerHTML = 'Under<br>Seal'; }, 130);
+      glT = setTimeout(glitchTitle, 5000 + Math.random() * 4000);
+    };
+    glT = setTimeout(glitchTitle, 2500);
+  }
+  const at = (ms, fn) => timers.push(setTimeout(fn, ms));
+  function calm(){ clearInterval(idleT); clearTimeout(shT); clearTimeout(glT); door.classList.remove('shudder'); vt.innerHTML = 'Under<br>Seal'; }
+  function showStage(i){ const st = steps[i]; year.textContent = st[0]; cap.textContent = st[0] + '. ' + st[1]; Sound.clack(); }
+  function finish(){
+    if (done) return;
+    done = true;
+    calm(); timers.forEach(clearTimeout); cancelAnimationFrame(sp.raf);
+    v.classList.add('gone');
+    document.body.classList.remove('locked');
+    document.body.classList.add('started');
+    Sound.drone();
+    setTimeout(() => { v.hidden = true; }, RM ? 0 : 650);
+    $('#rail').hidden = false; $('#ctrl').hidden = false;
+    Face.start();
+    onScroll();
+    setTimeout(showNext, 30000);
+  }
+  function unlock(){
+    if (running) return;
+    running = true; sp.on = false;
+    btn.classList.add('ok'); btn.disabled = true;
+    frame.style.setProperty('--p', 1);
+    at(150, () => { v.classList.add('unbolt'); Sound.thunk(); });
+    at(650, () => { door.classList.add('open'); Sound.creak(); });
+    at(1350, finish);
+  }
+  function open(){
+    if (running) return;
+    running = true;
+    calm();
+    Sound.init(); Sound.beep();
+    btn.classList.add('ok'); btn.disabled = true;
+    if (RM){ at(200, finish); return; }
+    wheel.style.transition = ''; dial.style.transition = '';
+    steps.forEach((st, i) => at(300 + i * 500, () => { showStage(i); dial.style.transform = 'rotate(' + (sp.ang * 1.6 + (i + 1) * 97) + 'deg)'; frame.style.setProperty('--p', (i + 1) / 4); }));
+    at(2300, () => { v.classList.add('unbolt'); Sound.thunk(); });
+    at(2800, () => { wheel.style.transform = 'rotate(' + (sp.ang + 540) + 'deg)'; door.classList.add('open'); Sound.creak(); });
+    at(3500, finish);
+  }
+  function turn(d){
+    sp.ang += d;
+    const before = sp.total;
+    sp.total += Math.abs(d);
+    wheel.style.transform = 'rotate(' + sp.ang.toFixed(1) + 'deg)';
+    dial.style.transform = 'rotate(' + (sp.ang * 1.6).toFixed(1) + 'deg)';
+    frame.style.setProperty('--p', Math.min(1, sp.total / 720).toFixed(3));
+    if (Math.floor(sp.total / 90) > Math.floor(before / 90)) Sound.notch();
+    const stage = Math.min(4, Math.floor(sp.total / 180));
+    while (sp.stage < stage){ showStage(sp.stage); sp.stage++; }
+    if (sp.total >= 720) unlock();
+  }
+  function angleOf(e){ const r = door.getBoundingClientRect(); return Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * 180 / Math.PI; }
+  function coast(){
+    sp.raf = 0;
+    if (sp.on || running) return;
+    sp.vel *= Math.exp(-16 / 520);
+    if (Math.abs(sp.vel) < 0.02) return;
+    turn(sp.vel * 16);
+    sp.raf = requestAnimationFrame(coast);
+  }
+  door.addEventListener('pointerdown', e => {
+    if (running) return;
+    Sound.init(); calm();
+    sp.on = true; sp.prev = angleOf(e); sp.lastT = performance.now(); sp.vel = 0;
+    wheel.style.transition = 'none'; dial.style.transition = 'none';
+    door.classList.add('grab');
+    try { door.setPointerCapture(e.pointerId); } catch (_){ }
+  });
+  door.addEventListener('pointermove', e => {
+    if (!sp.on) return;
+    const a = angleOf(e);
+    let d = a - sp.prev;
+    if (d > 180) d -= 360; if (d < -180) d += 360;
+    sp.prev = a;
+    const now = performance.now(), dt = Math.max(8, now - sp.lastT); sp.lastT = now;
+    sp.vel = sp.vel * 0.6 + d / dt * 0.4;
+    turn(d);
+  });
+  const release = () => { if (!sp.on) return; sp.on = false; door.classList.remove('grab'); if (!sp.raf && !RM) sp.raf = requestAnimationFrame(coast); };
+  door.addEventListener('pointerup', release); door.addEventListener('pointercancel', release);
+  btn.addEventListener('click', open);
+  addEventListener('keydown', e => {
+    if (done) return;
+    if (e.key === 'Enter' && e.target !== btn){ e.preventDefault(); open(); }
+    else if (e.key === 'Escape'){ Sound.init(); running = true; finish(); }
+  });
+  return { get done(){ return done; } };
+})();
+
+addEventListener('keydown', e => {
+  if (!Vault.done || e.metaKey || e.ctrlKey || e.altKey) return;
+  const k = e.key;
+  if (k === 'm' || k === 'M') Ctrl.toggleMute();
+  else if (k === 'l' || k === 'L') Ctrl.toggleLights();
+  else if (k === 'Escape'){ Panel.close(); Card.hide(); }
+  else if ((k === 'ArrowDown' || k === 'PageDown') && !Panel.isOpen() && (room === 'dark' || room === 'wall' || room === 'pile')){ e.preventDefault(); go(ROOMS[ROOMS.indexOf(room) + 1]); }
+  else if ((k === 'ArrowUp' || k === 'PageUp') && !Panel.isOpen() && (room === 'wall' || room === 'pile') && document.getElementById(room).getBoundingClientRect().top > -40){ e.preventDefault(); go(ROOMS[ROOMS.indexOf(room) - 1]); }
+});
+
+/* ---------- Start ---------- */
+if (!FINE){ $('#wallnote').textContent = 'Tap a folder to open it.'; $('#lhint').textContent = 'Touch and hold to draw the lights in.'; }
+$('#srclist').innerHTML = FACTS.map(f => '<li><b>' + esc(f.n) + '</b> ' + esc(f.t) + '. <a href="' + esc(f.u) + '" rel="noopener">' + esc(f.s) + '</a></li>').join('');
+(() => {
+  const c = document.createElement('canvas'); c.width = c.height = 140;
+  const p = c.getContext('2d'), im = p.createImageData(140, 140);
+  for (let i = 0; i < im.data.length; i += 4){ const v = Math.random() * 255; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; }
+  p.putImageData(im, 0, 0);
+  $('#grain').style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+})();
+
+const io = new IntersectionObserver(entries => entries.forEach(e => {
+  const t = e.target;
+  if (t.id === 'dark') Face.setVis(e.isIntersecting);
+  else if (t.id === 'board'){ Wall.setVis(e.isIntersecting); if (e.isIntersecting && e.intersectionRatio >= 0.3 && Vault.done) Wall.reveal(); }
+  else if (t.id === 'pilecv'){ Pile.setVis(e.isIntersecting); if (e.isIntersecting && e.intersectionRatio >= 0.3 && Vault.done) Pile.start(); }
+  else if (t.classList.contains('lband')){ Light.setVis(e.isIntersecting); if (e.isIntersecting && e.intersectionRatio >= 0.2 && Vault.done) Light.start(); }
+  else if (t.hasAttribute('data-decode') && e.isIntersecting && Vault.done) decode(t);
+}), { threshold: [0, 0.2, 0.3, 0.5] });
+['#dark', '#board', '#pilecv', '.lband'].forEach(s => io.observe($(s)));
+$$('[data-decode]').forEach(h => io.observe(h));
+
+function rebuild(){ Face.build(); Wall.layout(); Pile.build(); Light.build(); thumb(); }
+rebuild();
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { Face.build(); Wall.layout(); });
+let rz = 0;
+addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(rebuild, 160); });
+}
+</script>
+</body>
+</html>
