@@ -478,6 +478,15 @@ li.open .sstamp{opacity:.92;animation:sst .3s cubic-bezier(.2,1.5,.5,1) .5s back
 #srclist b{color:#f1ebe0}
 .more{margin:0;padding-left:20px;font-size:15px;line-height:1.5;color:#c4bcaf}
 .credit{max-width:1240px;margin:40px auto 0;font-size:14px;color:#958d80}
+.shut{display:grid;justify-items:center;gap:18px;max-width:1240px;margin:64px auto 0;text-align:center}
+.sfr{position:relative;width:150px;height:150px;border-radius:50%;perspective:900px;background:radial-gradient(circle,#000 62%,#1a1816 72%);box-shadow:0 0 0 6px #2c2a27,0 0 0 9px #0c0b0a}
+.sdr{position:absolute;inset:5%;border-radius:50%;transform-origin:0 50%;transform:rotateY(-104deg);transition:transform 1.6s cubic-bezier(.5,0,.2,1);background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.2),transparent 46%),repeating-conic-gradient(rgba(255,255,255,.035) 0 .6deg,rgba(0,0,0,.05) .6deg 1.2deg),radial-gradient(circle,#5b6064 0,#3d4145 58%,#26292c 100%);box-shadow:inset 0 0 0 3px #2b2e31,inset 0 0 0 5px #5f6468}
+.sdr i{position:absolute;left:50%;top:50%;width:44px;height:6px;margin:-3px -22px;border-radius:3px;background:linear-gradient(#b8bdc1,#4b4f52);box-shadow:0 0 0 2px #1c1e20;transition:transform 1s ease 1.5s}
+.sdr i::after{content:"";position:absolute;inset:0;border-radius:3px;background:inherit;box-shadow:inherit;transform:rotate(90deg)}
+.shut.in .sdr{transform:none}.shut.in .sdr i{transform:rotate(405deg)}
+.shut p{margin:0;font-size:19px;color:#f1ebe0;opacity:0;transition:opacity .9s ease 2s}.shut.in p{opacity:1}
+.shut b{font-weight:400;color:#ff4a52}
+#again{min-height:44px;padding:8px 18px;border:1px solid #4a4640;border-radius:999px;background:none;color:#c4bcaf;font-size:14px}
 </style>
 <footer id="sources" aria-labelledby="st2">
   <div class="fin">
@@ -512,6 +521,11 @@ li.open .sstamp{opacity:.92;animation:sst .3s cubic-bezier(.2,1.5,.5,1) .5s back
     </div>
   </div>
   <p class="credit">Made by Tommy for the Honors Issues Project. Facts current as of December 13, 2026.</p>
+  <div class="shut" id="shut">
+    <div class="sfr" aria-hidden="true"><div class="sdr"><i></i></div></div>
+    <p class="tw"><b id="shutn"></b> pages are still inside.</p>
+    <button id="again" class="tw" type="button">Start over</button>
+  </div>
 </footer>
 
 <style>
@@ -629,6 +643,21 @@ const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const mmss = ms => { const s = Math.floor(ms / 1000); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
 function vnoise(x){ const i = Math.floor(x), f = x - i, u = f * f * (3 - 2 * f), h = n => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); }; return h(i) * (1 - u) + h(i + 1) * u; }
 const showNext = () => { $('#next1').hidden = false; Tilt.hideOffer(); };
+
+/* ---------- Memory: the facts you unsealed stay unsealed on your next visit. Kept only in this browser; add ?fresh to the address to ignore it. ---------- */
+const Mem = (() => {
+  const KEY = 'underseal', fresh = /[?&]fresh\b/.test(location.search);
+  let d = { v: 0, o: [] };
+  try { if (!fresh){ const x = JSON.parse(localStorage.getItem(KEY) || 'null'); if (x && Array.isArray(x.o)) d = { v: Number(x.v) || 0, o: x.o.filter(n => Number.isInteger(n) && n >= 0 && n < 24) }; } } catch (e){}
+  const save = () => { if (fresh) return; try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e){} };
+  return {
+    get visits(){ return d.v; },
+    get opened(){ return d.o; },
+    visit(){ d.v++; save(); },
+    open(f){ if (!d.o.includes(f)){ d.o.push(f); save(); } },
+    reset(){ try { localStorage.removeItem(KEY); } catch (e){} }
+  };
+})();
 
 /* ---------- Sound: everything is generated live with Web Audio ---------- */
 const Sound = (() => {
@@ -987,7 +1016,7 @@ const Face = (() => {
   const post = RM ? null : GLPost.make(view);
   if (!post && !view.getContext('2d')){ const fresh = view.cloneNode(false); view.replaceWith(fresh); view = fresh; }
   const cv = post ? document.createElement('canvas') : view, g = cv.getContext('2d');
-  const opened = new Set(), active = new Set();
+  const opened = new Set(Mem.opened), active = new Set();
   const lt = { x: 0, y: 0, tx: 0, ty: 0, r: 90, moved: false };
   const ASM = 2500, HOLD = 950, CUT = 430, CREEP_MAX = innerWidth < 700 ? 1.22 : 1.3;
   let W = 0, H = 0, dpr = 1, gdpr = 1, grid = null, L = null, bars = [], cell = null, evid = [], paper = null, lit = null, dust = [], debris = [], sparks = [], tears = [];
@@ -1135,6 +1164,7 @@ const Face = (() => {
     if (intro) prepIntro();
     $('#evlist').innerHTML = evid.map((b, n) => '<button type="button" data-n="' + n + '">Evidence bar ' + (n + 1) + ' of 24</button>').join('');
     $('#wpct').textContent = Math.round(SHARE * 100);
+    $('#cnt').textContent = opened.size;
     red = null; debris = []; sparks = []; active.clear();
     draw(performance.now(), 1, 0, 0);
   }
@@ -1605,7 +1635,7 @@ const Face = (() => {
   function openFact(b){
     const p = toScreen(b.cx + b.dx, b.cy + b.dy, zoom(performance.now()));
     if (!b.open){
-      b.open = true; opened.add(b.f);
+      b.open = true; opened.add(b.f); Mem.open(b.f);
       const now = performance.now();
       for (const o of bars) if (o.kind === 0 && o.g === b.f && !o.gone){ if (RM) o.gone = 1; else { o.goneT = now + 140 + o.gd * 55; o.sp = 0; } }
       if (!RM) Sound.rustle(1.1);
@@ -1703,6 +1733,7 @@ const Face = (() => {
     build,
     start(){
       live = true; lastMove = startAt = performance.now();
+      if (opened.size === 24) setTimeout(allOut, RM ? 0 : 6500); else if (opened.size >= 3) setTimeout(showNext, RM ? 0 : 6500);
       if (!RM && L && !grid.ph) startIntro(startAt);
       else { document.body.classList.add('ready'); Tilt.offer(); }
       kick();
@@ -2406,7 +2437,7 @@ const Ctrl = (() => {
 const Pre = (() => {
   const el = $('#pre'), vault = $('#vault'), l1 = $('#pl1'), pn = $('#pn'), tm = [];
   const total = (PAGES.released + PAGES.withheld) * 1e6, fmt = n => Math.round(n).toLocaleString('en-US');
-  const TITLE = 'Retrieving case file';
+  const TITLE = Mem.visits ? 'You came back. The file is still sealed.' : 'Retrieving case file';
   let on = true, shown = false, raf = 0;
   $('#pnr').textContent = fmt(PAGES.released * 1e6); $('#pnw').textContent = fmt(PAGES.withheld * 1e6);
   vault.inert = true;
@@ -2422,7 +2453,7 @@ const Pre = (() => {
   function choose(sound){
     if (!on) return;
     on = false; end();
-    Sound.init(); Voice.prime();
+    Sound.init(); Voice.prime(); Mem.visit();
     if (!sound) Ctrl.toggleMute(); else Sound.thunk();
     vault.inert = false;
     el.classList.add('out');
@@ -2665,6 +2696,18 @@ addEventListener('keydown', e => {
     o.disconnect(); el.classList.add('in');
     if (!RM && Vault.done) [300, 520, 740].forEach(ms => setTimeout(() => Sound.clunk(), ms));
   }), { threshold: 0.2 }).observe(el);
+})();
+
+/* ---------- The last thing on the page: the door swings shut on what is still inside ---------- */
+(() => {
+  const el = $('#shut');
+  $('#shutn').textContent = 'About ' + (PAGES.withheld * 1e6).toLocaleString('en-US');
+  new IntersectionObserver((es, o) => es.forEach(e => {
+    if (!e.isIntersecting || !Vault.done) return;
+    o.disconnect(); el.classList.add('in');
+    if (!RM){ setTimeout(() => Sound.creak(), 100); setTimeout(() => Sound.thunk(), 1550); }
+  }), { threshold: 0.6 }).observe(el);
+  $('#again').addEventListener('click', () => { Mem.reset(); try { history.scrollRestoration = 'manual'; } catch (e){} scrollTo(0, 0); location.reload(); });
 })();
 
 /* ---------- Start ---------- */
