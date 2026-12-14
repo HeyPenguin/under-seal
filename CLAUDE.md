@@ -13,9 +13,11 @@ Tommy's Honors Issues Project final: an interactive statistics website about the
 
 ## How the site flows
 
+0. **The opening.** A black screen "retrieves the case file": a page counter runs to about 6,000,000, the released and withheld counts appear, and an Under Seal stamp lands. The visitor picks "Enter with sound" or "Enter in silence", and the screen opens onto the vault. A returning visitor sees "You came back. The file is still sealed."
 1. **The Vault.** A steel door labeled "Under Seal". You spin it two full turns, or press Enter, while the years 2005, 2008, 2019 and 2025 click past on the dial. The bolts pull back, the door swings open, and the camera pushes through the doorway into the dark.
 2. **The Dark Room.** In dim fluorescent light, about 1,500 redaction bars rain down and assemble into the face. The eyes open red, then the lights cut out and you search the page with a flashlight.
    - Red-outlined bars open the 24 sourced facts. Each one rips off the page and falls with paper bits.
+   - Every released bar belongs to its nearest fact. Unsealing a fact burns those bars away as dust, for good. At 24 of 24 only the withheld bars (about 42%) are left, and the room says so.
    - Solid black bars are withheld pages (about 42%). Clicking one stamps WITHHELD, jolts the nearby bars and sends a shockwave through the image.
    - The face behaves like it is alive:
      - It turns its head toward your light.
@@ -27,10 +29,13 @@ Tommy's Honors Issues Project final: an interactive statistics website about the
    - If the mouse heads for the browser tabs, the eyes flare and it says "Leaving already?".
    - Scrolling down sets the page on fire from the bottom (flames, sparks, heat haze), and ash drifts down onto the next room.
 3. **The Evidence Wall.** Six case folders hang from the Exhibit A portrait on red strings with rope physics. You can drag and throw the folders, and clicking one opens a panel with facts, a chart and extra sources. Exhibit A's red eyes follow you.
+   - **The Docket** comes next: a pinned timeline that scrolls sideways through 16 dated entries from 1985 to December 2026. Each card is filed as it arrives, a split-flap board shows its date, and the two House votes are seated one dot per vote. Every sentence restates a fact from `FACTS`, `EXTRA` or the government table. Under 900px wide, or with reduced motion, it is a plain vertical list.
 4. **The Pile.** Matter.js paper sheets fill a bin. Desktop: each sheet is 20,000 pages, with 175 white (released) and 125 black (withheld). Phones: 50,000 pages per sheet, with 70 white and 50 black. You can grab, throw, tap to scatter or shake the sheets, and on phones they slide with tilt.
 5. **Into the Light.** Black tape falls away and 1,000 lights (one per victim, as counted by the DOJ and FBI) rise. They gather toward the cursor, and when you hold still they form "1,000+".
-   - Below the lights: solutions by others (5, linked), "My solutions" (3), "Insanely impossible, but solutions" (3), a table of what each part of government did, and a "Find your representative" link. Tommy approved the wording of his solutions.
-6. **Sources and help.** National Human Trafficking Hotline, RAINN, 911, the numbered source list and the credits.
+   - Below the lights: solutions by others (5, linked), "My solutions" (3), "Insanely impossible, but solutions" (3), what each part of government did, and a "Find your representative" link. Tommy approved the wording of his solutions.
+   - Solutions by others sit in sealed envelopes. Holding the wax seal (or two taps, or Enter) opens one and stamps its status. The status words come from each item's own small print.
+   - The government rows are the original table's rows, re-sorted by script under three pillars: makes the laws, enforces the laws, interprets the laws. The table stays in the HTML as the source and the fallback.
+6. **Sources and help.** National Human Trafficking Hotline, RAINN, 911, the numbered source list and the credits. At the very bottom a small vault door swings shut on "About 2,500,000 pages are still inside", with a "Start over" button.
 
 ## Design
 
@@ -61,7 +66,14 @@ Tommy's Honors Issues Project final: an interactive statistics website about the
 
 ## Code map (inside `<script>` in index.html)
 
-`FACE`, `PAGES`, `FACTS` (24), `FOLDERS`, `EXTRA`, `WHISPERS` → helpers (`rng`, `shuffle`, `vnoise`) → `Sound` → `Voice` → `Tilt` → `makeGrid` → `Card`, `Stamp`, `Whisper` → `GLPost` → `Face` → `Portrait` → `Wall` → `CHARTS`, `Panel` → `decode` → `Pile` → `Light` → `Ash` → `Ctrl` → rooms and `onScroll` → exit intent → `Vault` → keys → `IntersectionObserver` → `rebuild()`.
+`FACE`, `PAGES`, `FACTS` (24), `FOLDERS`, `EXTRA`, `WHISPERS` → helpers (`rng`, `shuffle`, `vnoise`) → `Mem` → `Sound` → `Voice` → `Tilt` → `makeGrid` → `Card`, `Stamp`, `Whisper` → `GLPost` → `Face` → `Portrait` → `Wall` → `CHARTS`, `Panel` → `sealHead`, `decode` → `Skim` → `Docket` → `Pile` → `Light` → `Ash` → `Ctrl` → `Pre` → rooms and `onScroll` → exit intent → `Vault` → keys → envelopes → branches → closing door → `IntersectionObserver` → `rebuild()`.
+
+Version 4 notes:
+
+- Headings with `data-decode` start as black bars (`sealHead`) that peel off word by word (`decode`).
+- `Skim`: on desktop, text scrolled past faster than about 4,500px a second is redacted until the visitor holds still.
+- `Mem` keeps the unsealed facts and a visit count in `localStorage` under `underseal`. Adding `?fresh` to the address ignores and never writes it: use that when presenting.
+- No GSAP or Lenis. Everything new is vanilla, so a blocked CDN cannot break it.
 
 ## Data
 
@@ -83,6 +95,7 @@ Tommy's Honors Issues Project final: an interactive statistics website about the
 
 ## Testing checklist
 
+- Load the page with `?fresh`, click "Enter in silence" (`#preq`) and then `#enter`. Headless Chromium only advances CSS transitions when a frame is drawn, so take a screenshot before judging one.
 - Use Playwright at 390×844 (touch, dpr 2), 768×1024, 1366×768 and 1440×900. Also run with reduced motion, with WebGL disabled (`--disable-webgl`), and with cdnjs blocked.
 - For headless WebGL, launch with `--use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader`. Ignore "GPU stall due to ReadPixels" warnings: they come from taking screenshots.
 - To test tilt, stub `DeviceOrientationEvent.requestPermission = () => Promise.resolve('granted')`, then dispatch `deviceorientation` events. Headless Chromium denies the real permission.
@@ -94,6 +107,7 @@ Tommy's Honors Issues Project final: an interactive statistics website about the
   - folder drag and the panels
   - pile counts 3,500,000 / 2,500,000
   - lights reaching 1,000 and forming "1,000+"
+  - the Docket filing all 16 cards, and an envelope opening by hold and by keyboard
 
 ## What's left
 

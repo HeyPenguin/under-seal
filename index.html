@@ -312,7 +312,9 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 #dkbar{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--hot);transform:scaleX(0);transform-origin:0 50%}
 #docket.flat .dkpin{position:static;height:auto;min-height:0;overflow:visible;padding-bottom:56px}
 #docket.flat #dktrack{flex-direction:column;align-items:center;gap:26px;width:auto;padding:34px 16px 0}
-#docket.flat .dk{margin-top:0}
+#docket.flat{overflow:hidden}
+#docket.flat .dk{--rot:0deg;width:100%;max-width:470px;margin-top:0}
+#docket.flat .dkend{width:100%;max-width:470px}
 #docket.flat .flap,#docket.flat #dkbar,#docket.flat .dkhint{display:none}
 </style>
 <section id="docket" aria-labelledby="dkt">
