@@ -3359,6 +3359,9 @@ const Stage = (() => {
   return { report };
 })();
 
+/* For testing only: ?debug exposes a few modules so a test can trigger the blackout on demand. */
+if (/[?&]debug\b/.test(location.search)) window.__us = { Face, MODE };
+
 /* ---------- Start ---------- */
 if (!FINE){ $('#wallnote').textContent = 'Tap a folder to open it.'; $('#lhint').textContent = 'Touch and hold to draw the lights in.'; }
 $('#srclist').innerHTML = FACTS.map(f => '<li><b>' + esc(f.n) + '</b> ' + esc(f.t) + '. <a href="' + esc(f.u) + '" rel="noopener">' + esc(f.s) + '</a></li>').join('');
