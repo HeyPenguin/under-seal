@@ -1,0 +1,115 @@
+# Under Seal
+
+Tommy's Honors Issues Project final: an interactive statistics website about the Epstein case and the files the government still keeps sealed. The centerpiece is Jeffrey Epstein's face built out of redaction bars, which you search with a flashlight.
+
+- Live site: https://heypenguin.github.io/under-seal/ (GitHub Pages, deployed from `main`, root folder)
+- The teacher approved a website for this project, and the link has already been submitted. Treat `main` as live: anything pushed shows up on the submitted link within a minute or two.
+
+## Files
+
+- `index.html` is the whole site. Its HTML, CSS and JavaScript are in one file and there is no build step.
+- External resources: Google Fonts (Stardos Stencil, Special Elite, Source Serif 4) and Matter.js 0.19.0 from cdnjs. If Matter.js is blocked (school networks), The Pile falls back to a still heap with the same page counts.
+- The face data is baked into the `FACE` constant (see Data). The original photo and the baking scripts are not in this repo.
+
+## How the site flows
+
+1. **The Vault.** A steel door labeled "Under Seal". You spin it two full turns, or press Enter, while the years 2005, 2008, 2019 and 2025 click past on the dial. The bolts pull back, the door swings open, and the camera pushes through the doorway into the dark.
+2. **The Dark Room.** In dim fluorescent light, about 1,500 redaction bars rain down and assemble into the face. The eyes open red, then the lights cut out and you search the page with a flashlight.
+   - Red-outlined bars open the 24 sourced facts. Each one rips off the page and falls with paper bits.
+   - Solid black bars are withheld pages (about 42%). Clicking one stamps WITHHELD, jolts the nearby bars and sends a shockwave through the image.
+   - The face behaves like it is alive:
+     - It turns its head toward your light.
+     - It creeps closer while you look away.
+     - Black ink tears run from its eyes.
+     - The mouth slowly opens in a silent scream when your light is elsewhere, and snaps shut when you shine on it.
+     - Your light leaves a pale afterimage of the bars.
+     - Glowing eyes, a heartbeat, a scan beam, live redactions and whispers in a low synthetic voice (the mouth moves when it talks).
+   - If the mouse heads for the browser tabs, the eyes flare and it says "Leaving already?".
+   - Scrolling down sets the page on fire from the bottom (flames, sparks, heat haze), and ash drifts down onto the next room.
+3. **The Evidence Wall.** Six case folders hang from the Exhibit A portrait on red strings with rope physics. You can drag and throw the folders, and clicking one opens a panel with facts, a chart and extra sources. Exhibit A's red eyes follow you.
+4. **The Pile.** Matter.js paper sheets fill a bin. Desktop: each sheet is 20,000 pages, with 175 white (released) and 125 black (withheld). Phones: 50,000 pages per sheet, with 70 white and 50 black. You can grab, throw, tap to scatter or shake the sheets, and on phones they slide with tilt.
+5. **Into the Light.** Black tape falls away and 1,000 lights (one per victim, as counted by the DOJ and FBI) rise. They gather toward the cursor, and when you hold still they form "1,000+".
+   - Below the lights: solutions by others (5, linked), "My solutions" (3), "Insanely impossible, but solutions" (3), a table of what each part of government did, and a "Find your representative" link. Tommy approved the wording of his solutions.
+6. **Sources and help.** National Human Trafficking Hotline, RAINN, 911, the numbered source list and the credits.
+
+## Design
+
+- **Concept.** A sealed case file. Black bars mean withheld and clear bars mean released, and that split uses the real share: 2.5M of 6M pages, about 42%.
+- **Palette.**
+
+  | Name | Value |
+  |---|---|
+  | void | `#070707` |
+  | paper | `#e8e1d3` |
+  | ash | `#8a857c` |
+  | red | `#b3121b` |
+  | hot red | `#e0202b` |
+  | day | `#f6f3ec` |
+  | ink | `#1d1a17` |
+  | cork wall | warm browns `#33251a` to `#20160e` |
+
+- **Type.** Stardos Stencil for display, Special Elite for typewriter UI, Source Serif 4 for body text. Labels are sentence case, never all-caps labels.
+- **Motion.** Most motion answers what the person does. The big moments are choreographed: the vault push, the face assembling, the burn and the "1,000+" ending.
+  - Flashes never strobe: at most one or two in a second.
+  - Every loop pauses off screen (IntersectionObserver) or when at rest.
+- **Reduced motion.** The site skips the intro, shader, burn, ash and creepy behaviors. The pile is a still heap and the lights are static.
+- **Shader.** WebGL post-pass on the Dark Room (`GLPost`): barrel lens, chromatic aberration, bloom, heat haze above the fire, shockwave ripples, glitch bands, fog in the flashlight beam, film grain. If WebGL is missing it falls back to plain 2D.
+- **Sound.** Everything is synthesized live with Web Audio: drone, clacks, heartbeat, crackle, whoosh, hum and so on. The voice uses `speechSynthesis` at pitch 0.1 and rate 0.72, and it is primed on the vault gesture so iOS allows it. M toggles sound and L toggles the room lights.
+- **Tilt.** Phones only. A "Tilt your phone to search" button appears after the intro, and there is also a Tilt toggle in the control bar.
+  - On iOS it asks for motion permission. If permission is blocked, the button says so.
+  - With tilt on, the flashlight follows the phone like a marble and the pile's gravity follows real down. You can also scroll over the face.
+
+## Code map (inside `<script>` in index.html)
+
+`FACE`, `PAGES`, `FACTS` (24), `FOLDERS`, `EXTRA`, `WHISPERS` → helpers (`rng`, `shuffle`, `vnoise`) → `Sound` → `Voice` → `Tilt` → `makeGrid` → `Card`, `Stamp`, `Whisper` → `GLPost` → `Face` → `Portrait` → `Wall` → `CHARTS`, `Panel` → `decode` → `Pile` → `Light` → `Ash` → `Ctrl` → rooms and `onScroll` → exit intent → `Vault` → keys → `IntersectionObserver` → `rebuild()`.
+
+## Data
+
+- `PAGES = { released: 3.5, withheld: 2.5 }` in millions. Source: the DOJ court filing of July 2, 2026, reported by USA Today.
+- `FACE` holds:
+  - `d48`: 48×60 darkness digits 0–9 (desktop)
+  - `d32`: 32×40 (phones)
+  - `eyes`: `[[0.4005, 0.4472], [0.5987, 0.4466]]`
+  - `mouth`: `[0.49, 0.735]`
+
+  All positions are fractions of the grid. The face was built from the 2017 New York State Sex Offender Registry photo using a GrabCut mask, high-pass detail plus a silhouette edge, and power-mean pooling.
+
+## Content rules (keep these)
+
+- Every number on the site has a linked source in `FACTS` or `EXTRA`. Don't add a number without one.
+- No graphic detail. Name people only for their documented role, and survivors only if they're already public.
+- Keep it politically neutral.
+- Facts are current as of December 13, 2026. Update the footer date whenever facts change.
+
+## Testing checklist
+
+- Use Playwright at 390×844 (touch, dpr 2), 768×1024, 1366×768 and 1440×900. Also run with reduced motion, with WebGL disabled (`--disable-webgl`), and with cdnjs blocked.
+- For headless WebGL, launch with `--use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader`. Ignore "GPU stall due to ReadPixels" warnings: they come from taking screenshots.
+- To test tilt, stub `DeviceOrientationEvent.requestPermission = () => Promise.resolve('granted')`, then dispatch `deviceorientation` events. Headless Chromium denies the real permission.
+- Pass when there are no console errors, no sideways scroll (scrollWidth equals the viewport width) and these all work:
+  - vault spin and Enter
+  - intro assembly
+  - opening a fact and stamping a withheld bar
+  - burn and ash
+  - folder drag and the panels
+  - pile counts 3,500,000 / 2,500,000
+  - lights reaching 1,000 and forming "1,000+"
+
+## What's left
+
+- [ ] Recheck the Epstein Files Transparency Act II. It was awaiting the president as of Dec 11, 2026. If it's signed, update the solutions list, the government table and the `EXTRA.f` note.
+- [ ] Ideas Tommy hasn't approved yet:
+  - lights snap on (one flash, once per visit)
+  - sound that pans left and right with the face
+  - something crawling in the pile
+  - red strings that pulse like veins
+  - tilt for the wall and the lights
+  - a link preview and padlock favicon (Open Graph tags need this final URL)
+  - a class or projector mode
+  - a closing quiz
+- [ ] Optional: add Open Graph and Twitter meta tags with a preview image now that the address is final.
+- Known limits:
+  - The voice depends on the voices installed on each device.
+  - iOS needs a tap before speech and motion work. Both are handled by the Enter gesture and the tilt button.
+  - The 2D fallback is chosen once at load. If WebGL is lost mid-visit, the shader restores itself when the browser restores the context.
+- A private Claude artifact copy named "Under Seal" also exists. It is not the live site.
