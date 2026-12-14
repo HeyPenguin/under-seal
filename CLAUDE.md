@@ -82,6 +82,12 @@ Version 4 notes:
 - `Mem` keeps the unsealed facts and a visit count in `localStorage` under `underseal`. Adding `?fresh` to the address ignores and never writes it: use that when presenting.
 - Stage tools: C toggles class mode (larger text), S turns the scares off, and P opens the presenter view, a second window with notes, a timer and buttons that drive the site through `postMessage`. The presenter notes are the `ROOMS` list in the first `<script>`; edit them there. `?class` starts in class mode.
 - Also new: a loupe on the Evidence Wall that reads each folder's sources, one lights-snap per visit in the Dark Room, red eyes that open at the edge of the later rooms, a tab icon that becomes an eye while the tab is hidden, a "days since the deadline" line on the Docket's last card (30 days after Nov 19, 2025), haptics on Android, and a print stylesheet that prints a plain case brief.
+- The same eyes appear outside the Dark Room through the shared `paintEye` and `paintPair` helpers: in the vault doorway as the door swings open, on Exhibit A, at the edge of later rooms, and behind the closing door at the end.
+- The Docket draws a dashed stretch labelled "N years later" wherever two entries are two or more years apart, longer for a longer gap.
+- The Pile opens with one page alone in the bin (`pileIntro`), which shrinks to the size of a sheet before the sheets fall.
+- Presenting: the screen is kept awake (`stayAwake`), and K calms everything at once (sound off, scares off, lights on).
+- `preview.jpg` is the link preview image named in the Open Graph tags. Regenerate it if the vault's look changes.
+- `?debug` exposes `window.__us = { Face, MODE }` for tests only, for example `__us.Face.flashNow()`.
 - No GSAP or Lenis. Everything new is vanilla, so a blocked CDN cannot break it.
 
 ## Data
@@ -104,6 +110,7 @@ Version 4 notes:
 
 ## Testing checklist
 
+- Timed effects are hard to catch in headless screenshots. With WebGL disabled the Dark Room canvas is 2D, so a test can read its pixels each frame and measure when the screen is lit. That is how the blackout (three flashes about 0.17 seconds long, two seconds apart, one in class mode) and the one-second light cut were checked.
 - Load the page with `?fresh`, click "Enter in silence" (`#preq`) and then `#enter`. Headless Chromium only advances CSS transitions when a frame is drawn, so take a screenshot before judging one.
 - Use Playwright at 390×844 (touch, dpr 2), 768×1024, 1366×768 and 1440×900. Also run with reduced motion, with WebGL disabled (`--disable-webgl`), and with cdnjs blocked.
 - For headless WebGL, launch with `--use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader`. Ignore "GPU stall due to ReadPixels" warnings: they come from taking screenshots.
@@ -121,7 +128,8 @@ Version 4 notes:
 ## What's left
 
 - [ ] Recheck the Epstein Files Transparency Act II. It was awaiting the president as of Dec 11, 2026. If it's signed, update the solutions list, the government table and the `EXTRA.f` note.
-- [ ] Not built yet from the version 4 plan: smooth inertial scrolling, sources as evidence tags, a room-by-room soundtrack, a link preview image (Open Graph), and a phone polish pass.
+- [ ] Waiting on Tommy: a clip of Epstein's own voice from the February 2010 deposition (his answer asserting his rights, not the question), from the DOJ release, for the 18-fact moment. Not a cloned voice.
+- [ ] Not built yet from the version 4 plan: smooth inertial scrolling, sources as evidence tags, and a room-by-room soundtrack.
 - [ ] Ideas Tommy hasn't approved yet:
   - sound that pans left and right with the face
   - something crawling in the pile

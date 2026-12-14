@@ -429,7 +429,7 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 </style>
 <section id="pile" aria-labelledby="pt">
   <div class="pilehead"><h2 id="pt" class="st" data-decode>The Pile</h2><p class="tw">Each sheet stands for <span id="per">20,000</span> pages of the Epstein files. White sheets have been released. Black sheets are still withheld.</p></div>
-  <div class="bin"><canvas id="pilecv" role="img" aria-label="A bin filling with paper sheets. White sheets stand for released pages and black sheets for withheld pages; the totals are below."></canvas></div>
+  <div class="bin"><div id="onepage" hidden aria-hidden="true"><div class="opg tw"><span>Page 1 of about 6,000,000</span><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p class="opc tw">One page. Each sheet that falls stands for <span id="per2"></span> like it.</p></div><canvas id="pilecv" role="img" aria-label="A bin filling with paper sheets. White sheets stand for released pages and black sheets for withheld pages; the totals are below."></canvas></div>
   <div class="pilebar tw"><span><i class="sw"></i><b id="pw">0</b> pages released</span><span><i class="sw k"></i><b id="pb">0</b> pages withheld</span><button id="shake" type="button">Shake the pile</button></div>
   <p class="pilenote tw">Grab and throw the sheets, or tap to scatter them. Page counts are from DOJ's July 2, 2026 court filing, reported by <a href="https://uk.news.yahoo.com/doj-defends-decision-withhold-millions-013306911.html" rel="noopener">USA Today</a>.</p>
 </section>
@@ -656,7 +656,15 @@ body.day #rail button::before{border-color:#6b6359}
   #brief ol,#brief ul{margin:0;padding-left:18pt}#brief li{margin-bottom:4pt;break-inside:avoid}
   #brief small{color:#444;font-size:9pt}#brief a{color:#000}
 }
-@media (max-width:600px){#clsb{display:none}#shake{margin-left:0}}
+@media (max-width:600px){#ctrl #clsb{display:none}#shake{margin-left:0}}
+@media (max-width:900px){.pil{height:96px;margin:18px auto 28px}}
+#onepage{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:16px;pointer-events:none}
+.opg{width:min(200px,42%);aspect-ratio:27/35;padding:14px;background:#ece5d7;color:#4a453e;font-size:10px;line-height:1.2;box-shadow:0 14px 40px rgba(0,0,0,.7);opacity:0;transform:translateY(-34px) rotate(-2deg);transition:opacity .5s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.opg i{display:block;height:2px;margin-top:9%;background:rgba(60,50,40,.4)}.opg i:last-child{width:58%}
+#onepage.show .opg{opacity:1;transform:none}
+#onepage.shrink .opg{opacity:0;transform:scale(.13) translateY(130%);transition:transform .6s cubic-bezier(.6,0,.8,.2),opacity .3s ease .35s}
+.opc{max-width:80%;margin:0;text-align:center;font-size:16px;color:#d0c7b7;opacity:0;transition:opacity .5s ease .5s}
+#onepage.show .opc{opacity:1}#onepage.shrink .opc{opacity:0;transition-delay:0s}
 @media (max-width:699px){#dark #status{bottom:66px;max-width:calc(100% - 32px)}#dark .next:not(#tiltcta){bottom:132px}#dark .card{bottom:186px}}
 body.cls #grain{display:none}
 body.cls .wallhead,body.cls .pilehead,body.cls .dkhead>div,body.cls .mkpage,body.cls .mkst,body.cls #mkres,body.cls .lcap,body.cls .sol,body.cls .gov,body.cls #sources .fin,body.cls .panel{zoom:1.2}
@@ -3438,11 +3446,25 @@ $('#srclist').innerHTML = FACTS.map(f => '<li><b>' + esc(f.n) + '</b> ' + esc(f.
   $('#grain').style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
 })();
 
+/* Before the pile fills, one page sits alone in the bin. Then it shrinks to the size of a single sheet and the rest pour in. */
+let pileIntroDone = false;
+function pileIntro(){
+  if (pileIntroDone) return;
+  pileIntroDone = true;
+  const el = $('#onepage');
+  if (RM){ Pile.start(); return; }
+  $('#per2').textContent = $('#per').textContent + ' pages';
+  el.hidden = false; void el.offsetWidth; el.classList.add('show');
+  setTimeout(() => { el.classList.add('shrink'); Sound.rustle(0.8); }, 2400);
+  setTimeout(() => Pile.start(), 3000);
+  setTimeout(() => { el.hidden = true; }, 3700);
+}
+
 const io = new IntersectionObserver(entries => entries.forEach(e => {
   const t = e.target;
   if (t.id === 'dark') Face.setVis(e.isIntersecting);
   else if (t.id === 'board'){ Wall.setVis(e.isIntersecting); Portrait.setVis(e.isIntersecting); if (e.isIntersecting && e.intersectionRatio >= 0.3 && Vault.done) Wall.reveal(); }
-  else if (t.id === 'pilecv'){ Pile.setVis(e.isIntersecting); if (e.isIntersecting && e.intersectionRatio >= 0.3 && Vault.done) Pile.start(); }
+  else if (t.id === 'pilecv'){ Pile.setVis(e.isIntersecting); if (e.isIntersecting && e.intersectionRatio >= 0.3 && Vault.done) pileIntro(); }
   else if (t.classList.contains('lband')){ Light.setVis(e.isIntersecting); if (e.isIntersecting && e.intersectionRatio >= 0.2 && Vault.done) Light.start(); }
   else if (t.hasAttribute('data-decode') && e.isIntersecting && Vault.done) decode(t);
 }), { threshold: [0, 0.2, 0.3, 0.5] });
